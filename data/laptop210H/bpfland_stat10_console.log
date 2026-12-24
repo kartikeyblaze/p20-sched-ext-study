@@ -1,0 +1,221 @@
+
+===== laptop_bpfland_stat10_sweep_h12_r1 =====
+# 2026-12-08T23:10:54+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=1
+	  50.0th: 3          (0 samples)
+	  90.0th: 6          (4264 samples)
+	* 99.0th: 9          (695 samples)
+	  99.9th: 1001       (81 samples)
+	  min=1, max=1565
+Request Latencies percentiles (usec) runtime 30 (s) (10130 total samples)
+	  50.0th: 5640       (3011 samples)
+	  90.0th: 6520       (3990 samples)
+	* 99.0th: 10320      (902 samples)
+	  99.9th: 12272      (91 samples)
+	  min=4119, max=13720
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 331        (7 samples)
+	* 50.0th: 336        (9 samples)
+	  90.0th: 345        (13 samples)
+	  min=316, max=346
+average rps: 337.67
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_bpfland_stat10_sweep_h12_r2 =====
+# 2026-12-08T23:11:34+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=2
+	  50.0th: 4          (2328 samples)
+	  90.0th: 7          (2732 samples)
+	* 99.0th: 999        (454 samples)
+	  99.9th: 1003       (57 samples)
+	  min=1, max=2001
+Request Latencies percentiles (usec) runtime 30 (s) (10066 total samples)
+	  50.0th: 5608       (3029 samples)
+	  90.0th: 6520       (4018 samples)
+	* 99.0th: 10128      (875 samples)
+	  99.9th: 12560      (90 samples)
+	  min=3947, max=14212
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 329        (7 samples)
+	* 50.0th: 336        (9 samples)
+	  90.0th: 341        (13 samples)
+	  min=307, max=344
+average rps: 335.53
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== laptop_bpfland_stat10_sweep_h12_r3 =====
+# 2026-12-08T23:12:14+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=3
+	  50.0th: 4          (2092 samples)
+	  90.0th: 7          (2602 samples)
+	* 99.0th: 999        (488 samples)
+	  99.9th: 1005       (90 samples)
+	  min=1, max=2002
+Request Latencies percentiles (usec) runtime 30 (s) (9958 total samples)
+	  50.0th: 5656       (2937 samples)
+	  90.0th: 6584       (3961 samples)
+	* 99.0th: 10704      (886 samples)
+	  99.9th: 12400      (90 samples)
+	  min=3636, max=13005
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 326        (7 samples)
+	* 50.0th: 331        (10 samples)
+	  90.0th: 339        (11 samples)
+	  min=309, max=343
+average rps: 331.93
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=1 scx_stime_ticks=0
+
+===== laptop_bpfland_stat10_sweep_h12_r4 =====
+# 2026-12-08T23:12:54+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=4
+	  50.0th: 3          (0 samples)
+	  90.0th: 6          (4274 samples)
+	* 99.0th: 9          (567 samples)
+	  99.9th: 1003       (70 samples)
+	  min=1, max=1484
+Request Latencies percentiles (usec) runtime 30 (s) (10078 total samples)
+	  50.0th: 5656       (2990 samples)
+	  90.0th: 6536       (4001 samples)
+	* 99.0th: 10544      (888 samples)
+	  99.9th: 11984      (90 samples)
+	  min=3667, max=13562
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 331        (7 samples)
+	* 50.0th: 336        (13 samples)
+	  90.0th: 339        (10 samples)
+	  min=324, max=340
+average rps: 335.93
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== laptop_bpfland_stat10_sweep_h12_r5 =====
+# 2026-12-08T23:13:34+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=5
+	  50.0th: 4          (2119 samples)
+	  90.0th: 6          (2250 samples)
+	* 99.0th: 999        (876 samples)
+	  99.9th: 1005       (62 samples)
+	  min=2, max=2004
+Request Latencies percentiles (usec) runtime 30 (s) (9985 total samples)
+	  50.0th: 5640       (3012 samples)
+	  90.0th: 6552       (4011 samples)
+	* 99.0th: 10544      (863 samples)
+	  99.9th: 12112      (90 samples)
+	  min=3972, max=12973
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 325        (8 samples)
+	* 50.0th: 332        (8 samples)
+	  90.0th: 342        (13 samples)
+	  min=310, max=344
+average rps: 332.83
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_bpfland_stat10_sweep_h12_r6 =====
+# 2026-12-08T23:14:14+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=6
+	  50.0th: 4          (2198 samples)
+	  90.0th: 6          (2201 samples)
+	* 99.0th: 999        (825 samples)
+	  99.9th: 1005       (74 samples)
+	  min=1, max=2003
+Request Latencies percentiles (usec) runtime 30 (s) (10002 total samples)
+	  50.0th: 5656       (2980 samples)
+	  90.0th: 6552       (3980 samples)
+	* 99.0th: 10128      (875 samples)
+	  99.9th: 12112      (88 samples)
+	  min=4168, max=13845
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 327        (7 samples)
+	* 50.0th: 333        (9 samples)
+	  90.0th: 339        (12 samples)
+	  min=310, max=345
+average rps: 333.40
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=1 scx_stime_ticks=0
+
+===== laptop_bpfland_stat10_sweep_h12_r7 =====
+# 2026-12-08T23:14:54+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=7
+	  50.0th: 3          (0 samples)
+	  90.0th: 6          (4125 samples)
+	* 99.0th: 13         (714 samples)
+	  99.9th: 1003       (91 samples)
+	  min=1, max=2003
+Request Latencies percentiles (usec) runtime 30 (s) (10082 total samples)
+	  50.0th: 5592       (2973 samples)
+	  90.0th: 6520       (3999 samples)
+	* 99.0th: 10576      (906 samples)
+	  99.9th: 11920      (91 samples)
+	  min=3829, max=12773
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 330        (9 samples)
+	* 50.0th: 333        (7 samples)
+	  90.0th: 346        (12 samples)
+	  min=307, max=351
+average rps: 336.07
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== laptop_bpfland_stat10_sweep_h12_r8 =====
+# 2026-12-08T23:15:34+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=8
+	  50.0th: 3          (0 samples)
+	  90.0th: 6          (4197 samples)
+	* 99.0th: 10         (724 samples)
+	  99.9th: 1003       (82 samples)
+	  min=1, max=1999
+Request Latencies percentiles (usec) runtime 30 (s) (10142 total samples)
+	  50.0th: 5624       (2969 samples)
+	  90.0th: 6504       (4089 samples)
+	* 99.0th: 10000      (871 samples)
+	  99.9th: 11984      (91 samples)
+	  min=3598, max=12905
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 333        (7 samples)
+	* 50.0th: 337        (11 samples)
+	  90.0th: 344        (10 samples)
+	  min=320, max=346
+average rps: 338.07
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_bpfland_stat10_sweep_h12_r9 =====
+# 2026-12-08T23:16:14+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=9
+	  50.0th: 4          (2209 samples)
+	  90.0th: 7          (2770 samples)
+	* 99.0th: 999        (507 samples)
+	  99.9th: 1005       (74 samples)
+	  min=1, max=2001
+Request Latencies percentiles (usec) runtime 30 (s) (10040 total samples)
+	  50.0th: 5608       (2990 samples)
+	  90.0th: 6520       (4006 samples)
+	* 99.0th: 10320      (891 samples)
+	  99.9th: 11984      (88 samples)
+	  min=3867, max=12944
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 329        (7 samples)
+	* 50.0th: 336        (12 samples)
+	  90.0th: 340        (11 samples)
+	  min=303, max=343
+average rps: 334.67
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=1 scx_stime_ticks=0
+
+===== laptop_bpfland_stat10_sweep_h12_r10 =====
+# 2026-12-08T23:16:54+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=10
+	  50.0th: 3          (0 samples)
+	  90.0th: 6          (4055 samples)
+	* 99.0th: 9          (549 samples)
+	  99.9th: 1001       (75 samples)
+	  min=2, max=1997
+Request Latencies percentiles (usec) runtime 30 (s) (10116 total samples)
+	  50.0th: 5656       (3008 samples)
+	  90.0th: 6520       (4014 samples)
+	* 99.0th: 10352      (908 samples)
+	  99.9th: 12016      (90 samples)
+	  min=3458, max=13146
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 332        (7 samples)
+	* 50.0th: 337        (11 samples)
+	  90.0th: 341        (10 samples)
+	  min=316, max=342
+average rps: 337.20
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+wrote 260 rows to sweep_summary.csv

@@ -1,0 +1,12 @@
+run,mode,scheduler,kernel,sched_ext_state,frame_p50_ms,frame_p99_ms,frame_p99_9_ms,fps,gpu_idle_samples,gpu_samples,config
+d5600x_eevdf_glmark_r1,glmark,eevdf,7.3.9-1-cachyos,disabled,0.182,0.182,0.000,5492.0,0,0,default
+d5600x_eevdf_glmark_r2,glmark,eevdf,7.3.9-1-cachyos,disabled,0.181,0.181,0.000,5533.0,0,0,default
+d5600x_eevdf_glmark_r3,glmark,eevdf,7.3.9-1-cachyos,disabled,0.181,0.181,0.000,5531.0,0,0,default
+d5600x_eevdf_glmark_r4,glmark,eevdf,7.3.9-1-cachyos,disabled,0.183,0.183,0.000,5468.0,0,0,default
+d5600x_eevdf_glmark_r5,glmark,eevdf,7.3.9-1-cachyos,disabled,0.181,0.181,0.000,5517.0,0,0,default
+d5600x_cosmos_glmark_r1,glmark,cosmos,7.3.9-1-cachyos,enabled,1.034,1.034,0.000,967.0,0,0,default
+d5600x_cosmos_glmark_r2,glmark,cosmos,7.3.9-1-cachyos,enabled,1.048,1.048,0.000,955.0,0,0,default
+d5600x_cosmos_glmark_r3,glmark,cosmos,7.3.9-1-cachyos,enabled,1.012,1.012,0.000,989.0,0,0,default
+d5600x_cosmos_glmark_r4,glmark,cosmos,7.3.9-1-cachyos,enabled,1.014,1.014,0.000,986.0,0,0,default
+d5600x_cosmos_glmark_r5,glmark,cosmos,7.3.9-1-cachyos,enabled,1.067,1.067,0.000,938.0,0,0,default
+d5600x_cosmos_gpu_glmark_r1,glmark,cosmos,7.3.9-1-cachyos,enabled,1.057,1.057,0.000,947.0,0,0,default

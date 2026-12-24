@@ -1,0 +1,8 @@
+# 2026-12-24T00:22:19+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu hogs=0
+# Running 'sched/pipe' benchmark:
+# Executed 1000000 pipe operations between two processes
+
+     Total time: 1.136 [sec]
+
+       1.136646 usecs/op
+         879781 ops/sec

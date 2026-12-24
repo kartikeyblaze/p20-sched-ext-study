@@ -1,0 +1,5 @@
+d5600x_rusty_perfh0_r1: 3.88 usecs/op, 257851 ops/sec, hogs=0
+d5600x_rusty_perfh0_r2: 2.42 usecs/op, 412515 ops/sec, hogs=0
+d5600x_rusty_perfh0_r3: 4.01 usecs/op, 249193 ops/sec, hogs=0
+d5600x_rusty_perfh0_r4: 3.60 usecs/op, 278009 ops/sec, hogs=0
+d5600x_rusty_perfh0_r5: 3.90 usecs/op, 256184 ops/sec, hogs=0

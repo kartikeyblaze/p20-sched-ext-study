@@ -1,0 +1,11 @@
+run,machine,scheduler,kernel,sched_ext_state,wake_p50_us,wake_p99_us,wake_p99_9_us,req_p99_us,avg_rps
+desktop_bpfland_loaded_r1,desktop,bpfland,7.3.5-2-cachyos,enabled,7,1005,1007,10896,302.47
+desktop_bpfland_loaded_r2,desktop,bpfland,7.3.5-2-cachyos,enabled,7,1005,1007,11184,299.90
+desktop_bpfland_loaded_r3,desktop,bpfland,7.3.5-2-cachyos,enabled,7,1005,1009,11056,300.73
+desktop_bpfland_loaded_r4,desktop,bpfland,7.3.5-2-cachyos,enabled,7,1005,1009,11152,300.43
+desktop_bpfland_loaded_r5,desktop,bpfland,7.3.5-2-cachyos,enabled,7,1005,1007,11056,301.97
+desktop_eevdf_loaded_r1,desktop,eevdf,7.3.5-2-cachyos,disabled,4,1690,2652,22880,153.90
+desktop_eevdf_loaded_r2,desktop,eevdf,7.3.5-2-cachyos,disabled,4,1742,2668,22240,150.83
+desktop_eevdf_loaded_r3,desktop,eevdf,7.3.5-2-cachyos,disabled,443,1850,2436,20832,183.67
+desktop_eevdf_loaded_r4,desktop,eevdf,7.3.5-2-cachyos,disabled,7,1790,2412,21728,164.47
+desktop_eevdf_loaded_r5,desktop,eevdf,7.3.5-2-cachyos,disabled,555,1922,3220,20192,189.43

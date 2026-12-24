@@ -1,0 +1,15 @@
+# 2026-11-26T13:05:34+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none mode=glmark
+=======================================================
+    glmark2 2023.01
+=======================================================
+    OpenGL Information
+    GL_VENDOR:      NVIDIA Corporation
+    GL_RENDERER:    NVIDIA GeForce RTX 2070 SUPER/PCIe/SSE2
+    GL_VERSION:     4.6.0 NVIDIA 620.73.04
+    Surface Config: buf=32 r=8 g=8 b=8 a=8 depth=24 stencil=0 samples=0
+    Surface Size:   1280x720 windowed
+=======================================================
+[jellyfish] duration=20: FPS: 21050 FrameTime: 0.048 ms
+=======================================================
+                                  glmark2 Score: 21049 
+=======================================================

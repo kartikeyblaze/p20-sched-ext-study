@@ -1,0 +1,1954 @@
+[2m2026-11-27T13:56:11.174607Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m147:[0m Running scx_p2dq (build ID: 1.1.4 x86_64-unknown-linux-gnu)
+[2m2026-11-27T13:56:11.186929Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::compat[0m[2m:[0m [2mrust/scx_utils/src/compat.rs[0m[2m:[0m[2m564:[0m kernel features: arena_fetch_bitops=no prog_stream_fds=no
+[2m2026-11-27T13:56:11.186983Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/lib.rs[0m[2m:[0m[2m124:[0m Single LLC detected - disabling multi-LLC optimizations
+[2m2026-11-27T13:56:11.186987Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m179:[0m DSQ[0] slice_ns 500000
+[2m2026-11-27T13:56:11.186992Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m179:[0m DSQ[1] slice_ns 2500000
+[2m2026-11-27T13:56:11.186993Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m179:[0m DSQ[2] slice_ns 5000000
+[2m2026-11-27T13:56:11.224339Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::libbpf_logger[0m[2m:[0m [2mrust/scx_utils/src/libbpf_logger.rs[0m[2m:[0m[2m11:[0m libbpf: struct_ops p2dq: member sub_cid_sched_updated not found in kernel, skipping it as it's set to zero
+
+[2m2026-11-27T13:56:11.224357Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::libbpf_logger[0m[2m:[0m [2mrust/scx_utils/src/libbpf_logger.rs[0m[2m:[0m[2m11:[0m libbpf: struct_ops p2dq: member sub_child_ecaps_updated not found in kernel, skipping it as it's set to zero
+
+[2m2026-11-27T13:56:11.323817Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq::energy[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/energy.rs[0m[2m:[0m[2m50:[0m Kernel energy model not available, using frequency-based estimates
+[2m2026-11-27T13:56:11.354777Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m339:[0m P2DQ scheduler started! Run `scx_p2dq --monitor` for metrics.
+direct/idle/keep 0/4/0
+	dsq same/migrate 2/2
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+	EAS little/big/fallback 0/0/0
+direct/idle/keep 376/2513/0
+	dsq same/migrate 3265/80
+	enq cpu/llc/intr 0/443/0
+	wake prev 2
+	EAS little/big/fallback 142/147/147
+direct/idle/keep 410/2754/0
+	dsq same/migrate 3249/53
+	enq cpu/llc/intr 0/121/0
+	wake prev 0
+	EAS little/big/fallback 107/94/94
+direct/idle/keep 500/2919/0
+	dsq same/migrate 3873/43
+	enq cpu/llc/intr 0/470/0
+	wake prev 0
+	EAS little/big/fallback 144/150/150
+direct/idle/keep 466/2998/0
+	dsq same/migrate 3567/56
+	enq cpu/llc/intr 0/145/0
+	wake prev 0
+	EAS little/big/fallback 116/97/97
+direct/idle/keep 304/2207/0
+	dsq same/migrate 2782/63
+	enq cpu/llc/intr 0/325/0
+	wake prev 0
+	EAS little/big/fallback 125/86/86
+direct/idle/keep 295/3519/0
+	dsq same/migrate 4339/148
+	enq cpu/llc/intr 0/706/0
+	wake prev 0
+	EAS little/big/fallback 227/173/173
+direct/idle/keep 751/5384/0
+	dsq same/migrate 7139/105
+	enq cpu/llc/intr 0/1093/0
+	wake prev 0
+	EAS little/big/fallback 483/542/542
+direct/idle/keep 1283/4447/0
+	dsq same/migrate 15221/4559
+	enq cpu/llc/intr 35/14636/0
+	wake prev 0
+	EAS little/big/fallback 323/379/379
+direct/idle/keep 2635/4153/0
+	dsq same/migrate 31672/13057
+	enq cpu/llc/intr 0/41564/0
+	wake prev 0
+	EAS little/big/fallback 248/307/307
+direct/idle/keep 2445/3014/0
+	dsq same/migrate 27648/14148
+	enq cpu/llc/intr 0/41290/0
+	wake prev 0
+	EAS little/big/fallback 147/189/189
+direct/idle/keep 2456/2851/0
+	dsq same/migrate 27709/14477
+	enq cpu/llc/intr 0/41456/0
+	wake prev 0
+	EAS little/big/fallback 130/237/237
+direct/idle/keep 2236/2991/0
+	dsq same/migrate 27141/14518
+	enq cpu/llc/intr 0/41014/0
+	wake prev 0
+	EAS little/big/fallback 137/221/221
+direct/idle/keep 2206/3220/0
+	dsq same/migrate 26295/14206
+	enq cpu/llc/intr 0/39616/0
+	wake prev 0
+	EAS little/big/fallback 141/150/150
+direct/idle/keep 2226/2669/0
+	dsq same/migrate 26074/13929
+	enq cpu/llc/intr 48/39598/0
+	wake prev 0
+	EAS little/big/fallback 149/191/191
+direct/idle/keep 2113/3158/0
+	dsq same/migrate 25764/13061
+	enq cpu/llc/intr 35/36722/0
+	wake prev 0
+	EAS little/big/fallback 221/268/268
+direct/idle/keep 2200/3464/0
+	dsq same/migrate 25256/12334
+	enq cpu/llc/intr 0/35003/0
+	wake prev 0
+	EAS little/big/fallback 139/123/123
+direct/idle/keep 2217/2282/0
+	dsq same/migrate 25085/13854
+	enq cpu/llc/intr 0/39117/0
+	wake prev 0
+	EAS little/big/fallback 89/198/198
+direct/idle/keep 2237/2884/0
+	dsq same/migrate 25618/13844
+	enq cpu/llc/intr 0/38728/0
+	wake prev 0
+	EAS little/big/fallback 121/190/190
+direct/idle/keep 2182/2780/0
+	dsq same/migrate 25836/13858
+	enq cpu/llc/intr 0/39177/0
+	wake prev 0
+	EAS little/big/fallback 129/202/202
+direct/idle/keep 2190/1134/0
+	dsq same/migrate 23833/13249
+	enq cpu/llc/intr 0/38446/0
+	wake prev 0
+	EAS little/big/fallback 82/134/134
+direct/idle/keep 2232/2312/0
+	dsq same/migrate 24749/13553
+	enq cpu/llc/intr 48/38349/0
+	wake prev 0
+	EAS little/big/fallback 129/152/152
+direct/idle/keep 2095/2737/0
+	dsq same/migrate 24783/12840
+	enq cpu/llc/intr 35/35992/0
+	wake prev 0
+	EAS little/big/fallback 186/200/200
+direct/idle/keep 2311/4049/0
+	dsq same/migrate 26600/12482
+	enq cpu/llc/intr 0/35642/0
+	wake prev 0
+	EAS little/big/fallback 153/155/155
+direct/idle/keep 2344/3035/0
+	dsq same/migrate 26812/14502
+	enq cpu/llc/intr 0/40803/0
+	wake prev 1
+	EAS little/big/fallback 121/196/196
+direct/idle/keep 2234/3275/0
+	dsq same/migrate 25638/13943
+	enq cpu/llc/intr 0/38580/0
+	wake prev 0
+	EAS little/big/fallback 142/148/148
+direct/idle/keep 2239/2431/0
+	dsq same/migrate 25422/13884
+	enq cpu/llc/intr 0/39238/0
+	wake prev 0
+	EAS little/big/fallback 130/176/176
+direct/idle/keep 2232/2720/0
+	dsq same/migrate 25415/13791
+	enq cpu/llc/intr 0/38694/0
+	wake prev 0
+	EAS little/big/fallback 101/212/212
+direct/idle/keep 2277/2765/0
+	dsq same/migrate 25115/13777
+	enq cpu/llc/intr 48/38249/0
+	wake prev 0
+	EAS little/big/fallback 129/178/178
+direct/idle/keep 2114/3516/0
+	dsq same/migrate 25292/13045
+	enq cpu/llc/intr 36/36134/0
+	wake prev 0
+	EAS little/big/fallback 211/289/289
+direct/idle/keep 2162/3656/0
+	dsq same/migrate 25538/12109
+	enq cpu/llc/intr 0/34686/0
+	wake prev 0
+	EAS little/big/fallback 84/168/168
+direct/idle/keep 2205/2573/0
+	dsq same/migrate 26538/14201
+	enq cpu/llc/intr 0/40743/0
+	wake prev 0
+	EAS little/big/fallback 143/192/192
+direct/idle/keep 2207/3163/0
+	dsq same/migrate 27066/14441
+	enq cpu/llc/intr 0/40999/0
+	wake prev 0
+	EAS little/big/fallback 113/193/193
+direct/idle/keep 2257/3066/0
+	dsq same/migrate 27675/14678
+	enq cpu/llc/intr 0/41688/0
+	wake prev 0
+	EAS little/big/fallback 115/238/238
+direct/idle/keep 2495/2983/0
+	dsq same/migrate 27762/14350
+	enq cpu/llc/intr 0/41219/0
+	wake prev 0
+	EAS little/big/fallback 107/219/219
+direct/idle/keep 2365/3394/0
+	dsq same/migrate 27031/14529
+	enq cpu/llc/intr 47/40415/0
+	wake prev 0
+	EAS little/big/fallback 165/183/183
+direct/idle/keep 2160/4139/0
+	dsq same/migrate 25955/13462
+	enq cpu/llc/intr 35/37017/0
+	wake prev 1
+	EAS little/big/fallback 208/303/303
+direct/idle/keep 2252/4382/0
+	dsq same/migrate 27091/12281
+	enq cpu/llc/intr 0/35125/0
+	wake prev 0
+	EAS little/big/fallback 161/182/182
+direct/idle/keep 2220/3153/0
+	dsq same/migrate 26978/14305
+	enq cpu/llc/intr 0/40714/0
+	wake prev 0
+	EAS little/big/fallback 118/192/192
+direct/idle/keep 2194/3199/0
+	dsq same/migrate 26726/14386
+	enq cpu/llc/intr 0/39971/0
+	wake prev 0
+	EAS little/big/fallback 124/205/205
+direct/idle/keep 2091/2982/0
+	dsq same/migrate 25667/13877
+	enq cpu/llc/intr 0/36845/0
+	wake prev 0
+	EAS little/big/fallback 119/213/213
+direct/idle/keep 1980/2451/0
+	dsq same/migrate 23318/12762
+	enq cpu/llc/intr 0/33835/0
+	wake prev 0
+	EAS little/big/fallback 146/157/157
+direct/idle/keep 1916/1823/0
+	dsq same/migrate 23682/12944
+	enq cpu/llc/intr 2/34181/0
+	wake prev 0
+	EAS little/big/fallback 87/177/177
+direct/idle/keep 1930/2985/0
+	dsq same/migrate 24893/13269
+	enq cpu/llc/intr 46/34631/0
+	wake prev 0
+	EAS little/big/fallback 148/243/243
+direct/idle/keep 2147/4211/0
+	dsq same/migrate 28514/12740
+	enq cpu/llc/intr 36/37026/0
+	wake prev 0
+	EAS little/big/fallback 214/201/201
+direct/idle/keep 2188/3588/0
+	dsq same/migrate 27506/14588
+	enq cpu/llc/intr 0/41204/0
+	wake prev 0
+	EAS little/big/fallback 145/195/195
+direct/idle/keep 2223/2910/0
+	dsq same/migrate 25656/13749
+	enq cpu/llc/intr 0/38562/0
+	wake prev 0
+	EAS little/big/fallback 138/174/174
+direct/idle/keep 2215/2832/0
+	dsq same/migrate 24612/13532
+	enq cpu/llc/intr 0/37525/0
+	wake prev 0
+	EAS little/big/fallback 126/183/183
+direct/idle/keep 2301/3633/0
+	dsq same/migrate 27357/14377
+	enq cpu/llc/intr 0/40335/0
+	wake prev 1
+	EAS little/big/fallback 164/216/216
+direct/idle/keep 2303/3101/0
+	dsq same/migrate 26755/14366
+	enq cpu/llc/intr 0/40331/0
+	wake prev 0
+	EAS little/big/fallback 124/214/214
+direct/idle/keep 2391/4090/0
+	dsq same/migrate 28016/14626
+	enq cpu/llc/intr 48/40736/0
+	wake prev 0
+	EAS little/big/fallback 105/235/235
+direct/idle/keep 850/5172/0
+	dsq same/migrate 8183/880
+	enq cpu/llc/intr 0/3202/0
+	wake prev 0
+	EAS little/big/fallback 462/610/610
+direct/idle/keep 652/4991/0
+	dsq same/migrate 6446/111
+	enq cpu/llc/intr 0/917/0
+	wake prev 0
+	EAS little/big/fallback 417/520/520
+direct/idle/keep 999/5755/0
+	dsq same/migrate 7625/112
+	enq cpu/llc/intr 0/982/0
+	wake prev 0
+	EAS little/big/fallback 412/524/524
+direct/idle/keep 938/6262/0
+	dsq same/migrate 8471/68
+	enq cpu/llc/intr 0/1339/0
+	wake prev 0
+	EAS little/big/fallback 550/533/533
+direct/idle/keep 622/4490/0
+	dsq same/migrate 6094/107
+	enq cpu/llc/intr 0/1124/0
+	wake prev 1
+	EAS little/big/fallback 388/471/471
+direct/idle/keep 100/1754/0
+	dsq same/migrate 2373/16
+	enq cpu/llc/intr 0/522/0
+	wake prev 1
+	EAS little/big/fallback 93/64/64
+direct/idle/keep 109/1288/0
+	dsq same/migrate 1864/13
+	enq cpu/llc/intr 0/462/0
+	wake prev 0
+	EAS little/big/fallback 51/48/48
+direct/idle/keep 189/1494/0
+	dsq same/migrate 2014/17
+	enq cpu/llc/intr 0/331/0
+	wake prev 0
+	EAS little/big/fallback 55/46/46
+direct/idle/keep 1252/3328/0
+	dsq same/migrate 4741/53
+	enq cpu/llc/intr 0/223/0
+	wake prev 0
+	EAS little/big/fallback 62/60/60
+direct/idle/keep 82/1481/0
+	dsq same/migrate 1724/11
+	enq cpu/llc/intr 0/178/0
+	wake prev 0
+	EAS little/big/fallback 67/47/47
+direct/idle/keep 116/1347/0
+	dsq same/migrate 1604/11
+	enq cpu/llc/intr 0/153/0
+	wake prev 0
+	EAS little/big/fallback 45/29/29
+direct/idle/keep 100/1687/0
+	dsq same/migrate 2563/18
+	enq cpu/llc/intr 0/771/0
+	wake prev 1
+	EAS little/big/fallback 60/68/68
+direct/idle/keep 63/1089/0
+	dsq same/migrate 1167/10
+	enq cpu/llc/intr 0/28/0
+	wake prev 0
+	EAS little/big/fallback 32/32/32
+direct/idle/keep 78/1628/0
+	dsq same/migrate 1723/19
+	enq cpu/llc/intr 0/46/0
+	wake prev 0
+	EAS little/big/fallback 41/39/39
+direct/idle/keep 121/1231/0
+	dsq same/migrate 1419/52
+	enq cpu/llc/intr 0/124/0
+	wake prev 0
+	EAS little/big/fallback 40/34/34
+direct/idle/keep 143/1172/0
+	dsq same/migrate 1324/14
+	enq cpu/llc/intr 0/30/0
+	wake prev 0
+	EAS little/big/fallback 46/39/39
+direct/idle/keep 87/1355/0
+	dsq same/migrate 1531/16
+	enq cpu/llc/intr 0/99/0
+	wake prev 0
+	EAS little/big/fallback 31/49/49
+direct/idle/keep 119/1479/0
+	dsq same/migrate 1621/16
+	enq cpu/llc/intr 0/34/0
+	wake prev 0
+	EAS little/big/fallback 48/38/38
+direct/idle/keep 61/1325/0
+	dsq same/migrate 1501/18
+	enq cpu/llc/intr 0/133/0
+	wake prev 0
+	EAS little/big/fallback 44/47/47
+direct/idle/keep 79/1447/0
+	dsq same/migrate 1876/18
+	enq cpu/llc/intr 0/367/0
+	wake prev 0
+	EAS little/big/fallback 50/57/57
+direct/idle/keep 64/1089/0
+	dsq same/migrate 1237/40
+	enq cpu/llc/intr 0/136/0
+	wake prev 0
+	EAS little/big/fallback 40/34/34
+direct/idle/keep 79/1342/0
+	dsq same/migrate 1739/6
+	enq cpu/llc/intr 0/317/0
+	wake prev 0
+	EAS little/big/fallback 52/49/49
+direct/idle/keep 114/2052/0
+	dsq same/migrate 2292/5
+	enq cpu/llc/intr 0/125/0
+	wake prev 0
+	EAS little/big/fallback 65/43/43
+direct/idle/keep 176/1305/0
+	dsq same/migrate 1945/11
+	enq cpu/llc/intr 0/467/0
+	wake prev 0
+	EAS little/big/fallback 47/40/40
+direct/idle/keep 62/1334/0
+	dsq same/migrate 1499/12
+	enq cpu/llc/intr 0/123/0
+	wake prev 0
+	EAS little/big/fallback 39/13/13
+direct/idle/keep 74/1407/0
+	dsq same/migrate 1633/10
+	enq cpu/llc/intr 0/170/0
+	wake prev 0
+	EAS little/big/fallback 46/46/46
+direct/idle/keep 70/1263/0
+	dsq same/migrate 1390/52
+	enq cpu/llc/intr 0/121/0
+	wake prev 0
+	EAS little/big/fallback 49/45/45
+direct/idle/keep 118/1345/0
+	dsq same/migrate 1603/16
+	enq cpu/llc/intr 0/163/0
+	wake prev 0
+	EAS little/big/fallback 43/39/39
+direct/idle/keep 87/1194/0
+	dsq same/migrate 1704/13
+	enq cpu/llc/intr 0/419/0
+	wake prev 0
+	EAS little/big/fallback 28/29/29
+direct/idle/keep 103/1333/0
+	dsq same/migrate 1544/14
+	enq cpu/llc/intr 0/109/0
+	wake prev 1
+	EAS little/big/fallback 35/27/27
+direct/idle/keep 150/1254/0
+	dsq same/migrate 1397/24
+	enq cpu/llc/intr 0/20/0
+	wake prev 0
+	EAS little/big/fallback 50/28/28
+direct/idle/keep 220/3443/0
+	dsq same/migrate 3870/195
+	enq cpu/llc/intr 0/351/0
+	wake prev 0
+	EAS little/big/fallback 126/104/104
+direct/idle/keep 583/10136/0
+	dsq same/migrate 10964/387
+	enq cpu/llc/intr 0/400/0
+	wake prev 0
+	EAS little/big/fallback 302/236/236
+direct/idle/keep 78/1245/0
+	dsq same/migrate 1652/6
+	enq cpu/llc/intr 0/339/0
+	wake prev 0
+	EAS little/big/fallback 51/48/48
+direct/idle/keep 85/1304/0
+	dsq same/migrate 1526/12
+	enq cpu/llc/intr 0/139/0
+	wake prev 0
+	EAS little/big/fallback 41/42/42
+direct/idle/keep 128/1274/0
+	dsq same/migrate 1806/8
+	enq cpu/llc/intr 0/398/0
+	wake prev 0
+	EAS little/big/fallback 44/54/54
+direct/idle/keep 4769/14020/0
+	dsq same/migrate 20164/345
+	enq cpu/llc/intr 0/1739/0
+	wake prev 0
+	EAS little/big/fallback 335/394/394
+direct/idle/keep 7032/14327/0
+	dsq same/migrate 21675/36
+	enq cpu/llc/intr 0/347/0
+	wake prev 0
+	EAS little/big/fallback 90/60/60
+direct/idle/keep 124/1560/0
+	dsq same/migrate 1784/44
+	enq cpu/llc/intr 0/147/0
+	wake prev 0
+	EAS little/big/fallback 84/21/21
+direct/idle/keep 72/1362/0
+	dsq same/migrate 1602/32
+	enq cpu/llc/intr 0/205/0
+	wake prev 0
+	EAS little/big/fallback 67/73/73
+direct/idle/keep 248/1502/0
+	dsq same/migrate 1879/14
+	enq cpu/llc/intr 0/140/0
+	wake prev 0
+	EAS little/big/fallback 75/61/61
+direct/idle/keep 99/1115/0
+	dsq same/migrate 1231/10
+	enq cpu/llc/intr 0/23/0
+	wake prev 0
+	EAS little/big/fallback 44/39/39
+direct/idle/keep 76/1117/0
+	dsq same/migrate 1192/24
+	enq cpu/llc/intr 0/25/0
+	wake prev 0
+	EAS little/big/fallback 41/39/39
+direct/idle/keep 239/1470/0
+	dsq same/migrate 1709/15
+	enq cpu/llc/intr 0/19/0
+	wake prev 0
+	EAS little/big/fallback 55/37/37
+direct/idle/keep 565/2101/0
+	dsq same/migrate 2730/49
+	enq cpu/llc/intr 0/122/0
+	wake prev 0
+	EAS little/big/fallback 55/31/31
+direct/idle/keep 77/1073/0
+	dsq same/migrate 1165/9
+	enq cpu/llc/intr 0/29/0
+	wake prev 0
+	EAS little/big/fallback 50/28/28
+direct/idle/keep 112/1382/0
+	dsq same/migrate 1612/14
+	enq cpu/llc/intr 0/129/0
+	wake prev 0
+	EAS little/big/fallback 50/51/51
+direct/idle/keep 85/1150/0
+	dsq same/migrate 1271/15
+	enq cpu/llc/intr 0/48/0
+	wake prev 0
+	EAS little/big/fallback 49/41/41
+direct/idle/keep 66/1091/0
+	dsq same/migrate 1167/11
+	enq cpu/llc/intr 0/28/0
+	wake prev 0
+	EAS little/big/fallback 40/36/36
+direct/idle/keep 69/1167/0
+	dsq same/migrate 1246/14
+	enq cpu/llc/intr 0/25/0
+	wake prev 0
+	EAS little/big/fallback 32/38/38
+direct/idle/keep 249/1725/0
+	dsq same/migrate 2065/43
+	enq cpu/llc/intr 0/142/0
+	wake prev 0
+	EAS little/big/fallback 63/43/43
+direct/idle/keep 73/1045/0
+	dsq same/migrate 1117/18
+	enq cpu/llc/intr 0/22/0
+	wake prev 0
+	EAS little/big/fallback 18/23/23
+direct/idle/keep 91/1229/0
+	dsq same/migrate 1574/12
+	enq cpu/llc/intr 0/256/0
+	wake prev 0
+	EAS little/big/fallback 38/23/23
+direct/idle/keep 97/1355/0
+	dsq same/migrate 1691/23
+	enq cpu/llc/intr 0/260/0
+	wake prev 0
+	EAS little/big/fallback 72/49/49
+direct/idle/keep 75/1249/0
+	dsq same/migrate 1591/31
+	enq cpu/llc/intr 0/311/0
+	wake prev 0
+	EAS little/big/fallback 48/46/46
+direct/idle/keep 98/1274/0
+	dsq same/migrate 1817/8
+	enq cpu/llc/intr 0/446/0
+	wake prev 0
+	EAS little/big/fallback 44/44/44
+direct/idle/keep 795/2674/0
+	dsq same/migrate 3545/42
+	enq cpu/llc/intr 0/125/0
+	wake prev 0
+	EAS little/big/fallback 82/42/42
+direct/idle/keep 63/1038/0
+	dsq same/migrate 1121/4
+	enq cpu/llc/intr 0/22/0
+	wake prev 0
+	EAS little/big/fallback 34/22/22
+direct/idle/keep 102/1088/0
+	dsq same/migrate 1210/8
+	enq cpu/llc/intr 0/24/0
+	wake prev 0
+	EAS little/big/fallback 42/25/25
+direct/idle/keep 111/1380/0
+	dsq same/migrate 1608/14
+	enq cpu/llc/intr 0/133/0
+	wake prev 0
+	EAS little/big/fallback 65/52/52
+direct/idle/keep 76/1317/0
+	dsq same/migrate 1545/19
+	enq cpu/llc/intr 0/160/0
+	wake prev 0
+	EAS little/big/fallback 31/46/46
+direct/idle/keep 369/1956/0
+	dsq same/migrate 2701/8
+	enq cpu/llc/intr 0/382/0
+	wake prev 0
+	EAS little/big/fallback 47/38/38
+direct/idle/keep 153/1601/0
+	dsq same/migrate 1870/54
+	enq cpu/llc/intr 0/178/0
+	wake prev 0
+	EAS little/big/fallback 63/33/33
+direct/idle/keep 78/1358/0
+	dsq same/migrate 1560/24
+	enq cpu/llc/intr 0/138/0
+	wake prev 0
+	EAS little/big/fallback 51/31/31
+direct/idle/keep 97/1301/0
+	dsq same/migrate 1511/11
+	enq cpu/llc/intr 0/119/0
+	wake prev 0
+	EAS little/big/fallback 57/37/37
+direct/idle/keep 227/1490/0
+	dsq same/migrate 1877/15
+	enq cpu/llc/intr 0/159/0
+	wake prev 0
+	EAS little/big/fallback 51/52/52
+direct/idle/keep 74/1607/0
+	dsq same/migrate 1661/27
+	enq cpu/llc/intr 0/11/0
+	wake prev 0
+	EAS little/big/fallback 50/27/27
+direct/idle/keep 87/1540/0
+	dsq same/migrate 1621/13
+	enq cpu/llc/intr 0/10/0
+	wake prev 0
+	EAS little/big/fallback 57/22/22
+direct/idle/keep 91/1269/0
+	dsq same/migrate 1472/44
+	enq cpu/llc/intr 0/159/0
+	wake prev 1
+	EAS little/big/fallback 53/40/40
+direct/idle/keep 79/1217/0
+	dsq same/migrate 1573/10
+	enq cpu/llc/intr 0/291/0
+	wake prev 0
+	EAS little/big/fallback 42/48/48
+direct/idle/keep 104/1250/0
+	dsq same/migrate 1756/8
+	enq cpu/llc/intr 0/383/0
+	wake prev 0
+	EAS little/big/fallback 41/44/44
+direct/idle/keep 87/1305/0
+	dsq same/migrate 2002/10
+	enq cpu/llc/intr 0/603/0
+	wake prev 0
+	EAS little/big/fallback 35/48/48
+direct/idle/keep 164/1411/0
+	dsq same/migrate 1686/23
+	enq cpu/llc/intr 0/126/0
+	wake prev 1
+	EAS little/big/fallback 37/49/49
+direct/idle/keep 135/1638/0
+	dsq same/migrate 2247/9
+	enq cpu/llc/intr 0/471/0
+	wake prev 0
+	EAS little/big/fallback 54/57/57
+direct/idle/keep 70/1238/0
+	dsq same/migrate 1363/50
+	enq cpu/llc/intr 0/109/0
+	wake prev 0
+	EAS little/big/fallback 35/38/38
+direct/idle/keep 62/1213/0
+	dsq same/migrate 1308/12
+	enq cpu/llc/intr 0/48/0
+	wake prev 0
+	EAS little/big/fallback 28/31/31
+direct/idle/keep 79/1254/0
+	dsq same/migrate 1465/11
+	enq cpu/llc/intr 0/142/0
+	wake prev 0
+	EAS little/big/fallback 37/31/31
+direct/idle/keep 88/1344/0
+	dsq same/migrate 1454/12
+	enq cpu/llc/intr 0/29/0
+	wake prev 0
+	EAS little/big/fallback 36/35/35
+direct/idle/keep 71/1234/0
+	dsq same/migrate 1370/26
+	enq cpu/llc/intr 0/98/0
+	wake prev 0
+	EAS little/big/fallback 28/41/41
+direct/idle/keep 79/1237/0
+	dsq same/migrate 1570/14
+	enq cpu/llc/intr 0/266/0
+	wake prev 0
+	EAS little/big/fallback 51/44/44
+direct/idle/keep 314/1460/0
+	dsq same/migrate 1833/46
+	enq cpu/llc/intr 0/108/0
+	wake prev 0
+	EAS little/big/fallback 64/25/25
+direct/idle/keep 72/1299/0
+	dsq same/migrate 1440/12
+	enq cpu/llc/intr 0/88/0
+	wake prev 0
+	EAS little/big/fallback 44/42/42
+direct/idle/keep 74/1147/0
+	dsq same/migrate 1243/10
+	enq cpu/llc/intr 0/31/0
+	wake prev 0
+	EAS little/big/fallback 67/34/34
+direct/idle/keep 116/2319/0
+	dsq same/migrate 2485/1
+	enq cpu/llc/intr 0/51/0
+	wake prev 0
+	EAS little/big/fallback 47/43/43
+direct/idle/keep 67/1571/0
+	dsq same/migrate 1633/18
+	enq cpu/llc/intr 0/15/0
+	wake prev 0
+	EAS little/big/fallback 52/26/26
+direct/idle/keep 353/1673/0
+	dsq same/migrate 2555/9
+	enq cpu/llc/intr 0/534/0
+	wake prev 0
+	EAS little/big/fallback 40/38/38
+direct/idle/keep 2592/6146/0
+	dsq same/migrate 8902/40
+	enq cpu/llc/intr 0/209/0
+	wake prev 0
+	EAS little/big/fallback 85/76/76
+direct/idle/keep 582/2290/0
+	dsq same/migrate 2902/12
+	enq cpu/llc/intr 0/54/0
+	wake prev 0
+	EAS little/big/fallback 39/54/54
+direct/idle/keep 82/1290/0
+	dsq same/migrate 1537/17
+	enq cpu/llc/intr 0/168/0
+	wake prev 0
+	EAS little/big/fallback 40/47/47
+direct/idle/keep 85/1256/0
+	dsq same/migrate 1471/13
+	enq cpu/llc/intr 0/138/0
+	wake prev 0
+	EAS little/big/fallback 45/41/41
+direct/idle/keep 73/1378/0
+	dsq same/migrate 1577/24
+	enq cpu/llc/intr 0/159/0
+	wake prev 0
+	EAS little/big/fallback 38/52/52
+direct/idle/keep 80/1117/0
+	dsq same/migrate 1216/12
+	enq cpu/llc/intr 0/31/0
+	wake prev 0
+	EAS little/big/fallback 30/34/34
+direct/idle/keep 408/1889/0
+	dsq same/migrate 2381/42
+	enq cpu/llc/intr 0/124/0
+	wake prev 0
+	EAS little/big/fallback 63/41/41
+direct/idle/keep 73/1230/0
+	dsq same/migrate 1641/14
+	enq cpu/llc/intr 0/352/0
+	wake prev 0
+	EAS little/big/fallback 49/48/48
+direct/idle/keep 241/1391/0
+	dsq same/migrate 1796/12
+	enq cpu/llc/intr 0/167/0
+	wake prev 0
+	EAS little/big/fallback 47/26/26
+direct/idle/keep 92/1102/0
+	dsq same/migrate 1218/12
+	enq cpu/llc/intr 0/35/0
+	wake prev 0
+	EAS little/big/fallback 52/53/53
+direct/idle/keep 110/1209/0
+	dsq same/migrate 1550/12
+	enq cpu/llc/intr 0/243/0
+	wake prev 0
+	EAS little/big/fallback 41/52/52
+direct/idle/keep 79/1170/0
+	dsq same/migrate 1764/14
+	enq cpu/llc/intr 0/532/0
+	wake prev 0
+	EAS little/big/fallback 47/42/42
+direct/idle/keep 70/1307/0
+	dsq same/migrate 1483/48
+	enq cpu/llc/intr 0/154/0
+	wake prev 0
+	EAS little/big/fallback 49/29/29
+direct/idle/keep 69/1505/0
+	dsq same/migrate 1720/11
+	enq cpu/llc/intr 0/148/0
+	wake prev 0
+	EAS little/big/fallback 43/42/42
+direct/idle/keep 142/1307/0
+	dsq same/migrate 1768/17
+	enq cpu/llc/intr 0/324/0
+	wake prev 0
+	EAS little/big/fallback 40/41/41
+direct/idle/keep 276/1234/0
+	dsq same/migrate 1551/12
+	enq cpu/llc/intr 0/50/0
+	wake prev 0
+	EAS little/big/fallback 72/39/39
+direct/idle/keep 67/1218/0
+	dsq same/migrate 1569/19
+	enq cpu/llc/intr 0/299/0
+	wake prev 0
+	EAS little/big/fallback 71/42/42
+direct/idle/keep 75/1088/0
+	dsq same/migrate 1186/15
+	enq cpu/llc/intr 0/50/0
+	wake prev 0
+	EAS little/big/fallback 33/47/47
+direct/idle/keep 68/1198/0
+	dsq same/migrate 1361/38
+	enq cpu/llc/intr 0/138/0
+	wake prev 0
+	EAS little/big/fallback 39/32/32
+direct/idle/keep 71/1246/0
+	dsq same/migrate 1676/12
+	enq cpu/llc/intr 0/366/0
+	wake prev 0
+	EAS little/big/fallback 35/42/42
+direct/idle/keep 112/1283/0
+	dsq same/migrate 1578/14
+	enq cpu/llc/intr 0/189/0
+	wake prev 0
+	EAS little/big/fallback 39/38/38
+direct/idle/keep 118/1131/0
+	dsq same/migrate 1272/10
+	enq cpu/llc/intr 0/33/0
+	wake prev 0
+	EAS little/big/fallback 40/39/39
+direct/idle/keep 202/1217/0
+	dsq same/migrate 1425/12
+	enq cpu/llc/intr 0/21/0
+	wake prev 0
+	EAS little/big/fallback 44/30/30
+direct/idle/keep 76/1261/0
+	dsq same/migrate 1649/16
+	enq cpu/llc/intr 0/332/0
+	wake prev 0
+	EAS little/big/fallback 51/52/52
+direct/idle/keep 60/1229/0
+	dsq same/migrate 1393/42
+	enq cpu/llc/intr 0/160/0
+	wake prev 0
+	EAS little/big/fallback 54/52/52
+direct/idle/keep 67/1263/0
+	dsq same/migrate 1387/14
+	enq cpu/llc/intr 0/72/0
+	wake prev 0
+	EAS little/big/fallback 58/28/28
+direct/idle/keep 77/1284/0
+	dsq same/migrate 1682/13
+	enq cpu/llc/intr 0/319/0
+	wake prev 0
+	EAS little/big/fallback 51/45/45
+direct/idle/keep 98/1362/0
+	dsq same/migrate 1595/10
+	enq cpu/llc/intr 0/126/0
+	wake prev 1
+	EAS little/big/fallback 46/33/33
+direct/idle/keep 100/1106/0
+	dsq same/migrate 1214/18
+	enq cpu/llc/intr 0/34/0
+	wake prev 0
+	EAS little/big/fallback 47/45/45
+direct/idle/keep 168/1305/0
+	dsq same/migrate 1683/12
+	enq cpu/llc/intr 0/231/0
+	wake prev 0
+	EAS little/big/fallback 42/46/46
+direct/idle/keep 65/1213/0
+	dsq same/migrate 1371/40
+	enq cpu/llc/intr 0/138/0
+	wake prev 0
+	EAS little/big/fallback 36/38/38
+direct/idle/keep 73/1135/0
+	dsq same/migrate 1670/10
+	enq cpu/llc/intr 0/466/0
+	wake prev 0
+	EAS little/big/fallback 33/37/37
+direct/idle/keep 121/1327/0
+	dsq same/migrate 1608/12
+	enq cpu/llc/intr 0/171/0
+	wake prev 0
+	EAS little/big/fallback 33/44/44
+direct/idle/keep 89/1348/0
+	dsq same/migrate 1755/12
+	enq cpu/llc/intr 0/332/0
+	wake prev 0
+	EAS little/big/fallback 42/54/54
+direct/idle/keep 78/1154/0
+	dsq same/migrate 1746/15
+	enq cpu/llc/intr 0/519/0
+	wake prev 0
+	EAS little/big/fallback 44/49/49
+direct/idle/keep 239/1485/0
+	dsq same/migrate 1837/12
+	enq cpu/llc/intr 0/123/0
+	wake prev 0
+	EAS little/big/fallback 61/50/50
+direct/idle/keep 76/1260/0
+	dsq same/migrate 1418/42
+	enq cpu/llc/intr 0/129/0
+	wake prev 0
+	EAS little/big/fallback 60/33/33
+direct/idle/keep 92/1198/0
+	dsq same/migrate 1838/14
+	enq cpu/llc/intr 0/555/0
+	wake prev 0
+	EAS little/big/fallback 55/49/49
+direct/idle/keep 90/1425/0
+	dsq same/migrate 1787/17
+	enq cpu/llc/intr 0/282/0
+	wake prev 0
+	EAS little/big/fallback 41/53/53
+direct/idle/keep 100/1298/0
+	dsq same/migrate 1569/13
+	enq cpu/llc/intr 0/177/0
+	wake prev 0
+	EAS little/big/fallback 40/42/42
+direct/idle/keep 66/1140/0
+	dsq same/migrate 1207/18
+	enq cpu/llc/intr 0/33/0
+	wake prev 0
+	EAS little/big/fallback 46/33/33
+direct/idle/keep 85/1253/0
+	dsq same/migrate 1576/14
+	enq cpu/llc/intr 0/249/0
+	wake prev 0
+	EAS little/big/fallback 47/50/50
+direct/idle/keep 192/1328/0
+	dsq same/migrate 1582/44
+	enq cpu/llc/intr 0/116/0
+	wake prev 0
+	EAS little/big/fallback 52/44/44
+direct/idle/keep 65/1017/0
+	dsq same/migrate 1123/8
+	enq cpu/llc/intr 0/56/0
+	wake prev 0
+	EAS little/big/fallback 27/36/36
+direct/idle/keep 109/1121/0
+	dsq same/migrate 1248/11
+	enq cpu/llc/intr 0/25/0
+	wake prev 0
+	EAS little/big/fallback 34/28/28
+direct/idle/keep 80/1292/0
+	dsq same/migrate 1696/15
+	enq cpu/llc/intr 0/330/0
+	wake prev 0
+	EAS little/big/fallback 59/46/46
+direct/idle/keep 66/1274/0
+	dsq same/migrate 1483/17
+	enq cpu/llc/intr 0/162/0
+	wake prev 0
+	EAS little/big/fallback 34/43/43
+direct/idle/keep 72/1621/0
+	dsq same/migrate 2110/15
+	enq cpu/llc/intr 0/431/0
+	wake prev 0
+	EAS little/big/fallback 48/63/63
+direct/idle/keep 73/1242/0
+	dsq same/migrate 1372/44
+	enq cpu/llc/intr 0/105/0
+	wake prev 0
+	EAS little/big/fallback 37/39/39
+direct/idle/keep 72/1323/0
+	dsq same/migrate 1885/12
+	enq cpu/llc/intr 0/495/0
+	wake prev 0
+	EAS little/big/fallback 55/56/56
+direct/idle/keep 261/1588/0
+	dsq same/migrate 1925/16
+	enq cpu/llc/intr 0/86/0
+	wake prev 0
+	EAS little/big/fallback 55/26/26
+direct/idle/keep 93/1417/0
+	dsq same/migrate 1530/15
+	enq cpu/llc/intr 0/34/0
+	wake prev 0
+	EAS little/big/fallback 41/39/39
+direct/idle/keep 67/1192/0
+	dsq same/migrate 1502/13
+	enq cpu/llc/intr 0/263/0
+	wake prev 0
+	EAS little/big/fallback 42/44/44
+direct/idle/keep 71/1191/0
+	dsq same/migrate 1624/14
+	enq cpu/llc/intr 0/375/0
+	wake prev 0
+	EAS little/big/fallback 53/46/46
+direct/idle/keep 70/1229/0
+	dsq same/migrate 1377/40
+	enq cpu/llc/intr 0/127/0
+	wake prev 0
+	EAS little/big/fallback 50/41/41
+direct/idle/keep 69/1053/0
+	dsq same/migrate 1202/10
+	enq cpu/llc/intr 0/99/0
+	wake prev 0
+	EAS little/big/fallback 42/37/37
+direct/idle/keep 231/1403/0
+	dsq same/migrate 1731/14
+	enq cpu/llc/intr 0/111/0
+	wake prev 0
+	EAS little/big/fallback 45/51/51
+direct/idle/keep 110/1219/0
+	dsq same/migrate 1734/16
+	enq cpu/llc/intr 0/407/0
+	wake prev 0
+	EAS little/big/fallback 63/40/40
+direct/idle/keep 55/1249/0
+	dsq same/migrate 1314/4
+	enq cpu/llc/intr 0/15/0
+	wake prev 0
+	EAS little/big/fallback 37/34/34
+direct/idle/keep 75/1752/0
+	dsq same/migrate 2843/10
+	enq cpu/llc/intr 0/1016/0
+	wake prev 0
+	EAS little/big/fallback 55/68/68
+direct/idle/keep 69/1243/0
+	dsq same/migrate 1400/42
+	enq cpu/llc/intr 0/139/0
+	wake prev 0
+	EAS little/big/fallback 43/43/43
+direct/idle/keep 91/1304/0
+	dsq same/migrate 1540/12
+	enq cpu/llc/intr 0/142/0
+	wake prev 2
+	EAS little/big/fallback 40/25/25
+direct/idle/keep 213/1375/0
+	dsq same/migrate 1612/20
+	enq cpu/llc/intr 0/40/0
+	wake prev 0
+	EAS little/big/fallback 58/35/35
+direct/idle/keep 83/1099/0
+	dsq same/migrate 1195/12
+	enq cpu/llc/intr 0/21/0
+	wake prev 0
+	EAS little/big/fallback 32/33/33
+direct/idle/keep 76/1126/0
+	dsq same/migrate 1219/24
+	enq cpu/llc/intr 0/51/0
+	wake prev 0
+	EAS little/big/fallback 44/30/30
+direct/idle/keep 76/1094/0
+	dsq same/migrate 1187/8
+	enq cpu/llc/intr 0/37/0
+	wake prev 0
+	EAS little/big/fallback 58/30/30
+direct/idle/keep 91/1277/0
+	dsq same/migrate 1439/44
+	enq cpu/llc/intr 0/112/0
+	wake prev 0
+	EAS little/big/fallback 53/49/49
+direct/idle/keep 73/1113/0
+	dsq same/migrate 1248/10
+	enq cpu/llc/intr 0/74/0
+	wake prev 0
+	EAS little/big/fallback 47/44/44
+direct/idle/keep 109/1088/0
+	dsq same/migrate 1213/12
+	enq cpu/llc/intr 0/22/0
+	wake prev 0
+	EAS little/big/fallback 39/35/35
+direct/idle/keep 87/1062/0
+	dsq same/migrate 1166/14
+	enq cpu/llc/intr 0/27/0
+	wake prev 0
+	EAS little/big/fallback 42/26/26
+direct/idle/keep 260/1655/0
+	dsq same/migrate 1922/20
+	enq cpu/llc/intr 0/30/0
+	wake prev 0
+	EAS little/big/fallback 74/36/36
+direct/idle/keep 74/1333/0
+	dsq same/migrate 1610/14
+	enq cpu/llc/intr 0/215/0
+	wake prev 3
+	EAS little/big/fallback 42/37/37
+direct/idle/keep 100/1264/0
+	dsq same/migrate 1424/42
+	enq cpu/llc/intr 0/107/0
+	wake prev 0
+	EAS little/big/fallback 48/64/64
+direct/idle/keep 62/1083/0
+	dsq same/migrate 1152/14
+	enq cpu/llc/intr 0/25/0
+	wake prev 0
+	EAS little/big/fallback 39/34/34
+direct/idle/keep 92/1279/0
+	dsq same/migrate 1720/18
+	enq cpu/llc/intr 0/357/0
+	wake prev 0
+	EAS little/big/fallback 57/53/53
+direct/idle/keep 97/1391/0
+	dsq same/migrate 1981/12
+	enq cpu/llc/intr 0/484/0
+	wake prev 0
+	EAS little/big/fallback 60/29/29
+direct/idle/keep 65/1165/0
+	dsq same/migrate 1612/18
+	enq cpu/llc/intr 0/395/0
+	wake prev 0
+	EAS little/big/fallback 48/51/51
+direct/idle/keep 71/1073/0
+	dsq same/migrate 1161/11
+	enq cpu/llc/intr 0/38/0
+	wake prev 0
+	EAS little/big/fallback 32/42/42
+direct/idle/keep 243/1396/0
+	dsq same/migrate 1732/43
+	enq cpu/llc/intr 0/144/0
+	wake prev 0
+	EAS little/big/fallback 67/48/48
+direct/idle/keep 75/1155/0
+	dsq same/migrate 1760/12
+	enq cpu/llc/intr 0/541/0
+	wake prev 0
+	EAS little/big/fallback 46/34/34
+direct/idle/keep 117/1234/0
+	dsq same/migrate 1957/10
+	enq cpu/llc/intr 0/601/0
+	wake prev 0
+	EAS little/big/fallback 41/47/47
+direct/idle/keep 83/1238/0
+	dsq same/migrate 1690/8
+	enq cpu/llc/intr 0/375/0
+	wake prev 0
+	EAS little/big/fallback 44/33/33
+direct/idle/keep 76/1397/0
+	dsq same/migrate 1634/22
+	enq cpu/llc/intr 0/165/0
+	wake prev 0
+	EAS little/big/fallback 46/57/57
+direct/idle/keep 78/1298/0
+	dsq same/migrate 1505/18
+	enq cpu/llc/intr 0/147/0
+	wake prev 0
+	EAS little/big/fallback 44/48/48
+direct/idle/keep 210/1386/0
+	dsq same/migrate 1669/48
+	enq cpu/llc/intr 0/122/0
+	wake prev 0
+	EAS little/big/fallback 77/48/48
+direct/idle/keep 67/1248/0
+	dsq same/migrate 1468/12
+	enq cpu/llc/intr 0/174/0
+	wake prev 0
+	EAS little/big/fallback 43/41/41
+direct/idle/keep 88/1183/0
+	dsq same/migrate 1846/12
+	enq cpu/llc/intr 0/575/0
+	wake prev 0
+	EAS little/big/fallback 47/43/43
+direct/idle/keep 85/1763/0
+	dsq same/migrate 1888/22
+	enq cpu/llc/intr 0/60/0
+	wake prev 0
+	EAS little/big/fallback 66/49/49
+direct/idle/keep 72/1108/0
+	dsq same/migrate 1198/20
+	enq cpu/llc/intr 0/43/0
+	wake prev 0
+	EAS little/big/fallback 47/44/44
+direct/idle/keep 93/1310/0
+	dsq same/migrate 1524/14
+	enq cpu/llc/intr 0/131/0
+	wake prev 0
+	EAS little/big/fallback 50/60/60
+direct/idle/keep 72/1234/0
+	dsq same/migrate 1393/40
+	enq cpu/llc/intr 0/125/0
+	wake prev 0
+	EAS little/big/fallback 43/43/43
+direct/idle/keep 69/1150/0
+	dsq same/migrate 1815/14
+	enq cpu/llc/intr 0/613/0
+	wake prev 0
+	EAS little/big/fallback 38/45/45
+direct/idle/keep 277/1495/0
+	dsq same/migrate 1920/12
+	enq cpu/llc/intr 0/150/0
+	wake prev 0
+	EAS little/big/fallback 65/42/42
+direct/idle/keep 81/1150/0
+	dsq same/migrate 1745/8
+	enq cpu/llc/intr 0/502/0
+	wake prev 0
+	EAS little/big/fallback 46/36/36
+direct/idle/keep 86/1444/0
+	dsq same/migrate 1615/23
+	enq cpu/llc/intr 0/109/0
+	wake prev 0
+	EAS little/big/fallback 34/68/68
+direct/idle/keep 74/1068/0
+	dsq same/migrate 1153/18
+	enq cpu/llc/intr 0/31/0
+	wake prev 0
+	EAS little/big/fallback 21/27/27
+direct/idle/keep 61/1205/0
+	dsq same/migrate 1348/40
+	enq cpu/llc/intr 0/120/0
+	wake prev 0
+	EAS little/big/fallback 49/41/41
+direct/idle/keep 80/1180/0
+	dsq same/migrate 1547/13
+	enq cpu/llc/intr 0/309/0
+	wake prev 0
+	EAS little/big/fallback 50/34/34
+direct/idle/keep 134/1336/0
+	dsq same/migrate 1659/10
+	enq cpu/llc/intr 0/197/0
+	wake prev 0
+	EAS little/big/fallback 46/44/44
+direct/idle/keep 226/1438/0
+	dsq same/migrate 1670/21
+	enq cpu/llc/intr 0/22/0
+	wake prev 0
+	EAS little/big/fallback 75/37/37
+direct/idle/keep 62/1122/0
+	dsq same/migrate 1185/24
+	enq cpu/llc/intr 0/29/0
+	wake prev 0
+	EAS little/big/fallback 53/35/35
+direct/idle/keep 81/1142/0
+	dsq same/migrate 1236/17
+	enq cpu/llc/intr 0/34/0
+	wake prev 0
+	EAS little/big/fallback 53/38/38
+direct/idle/keep 73/1214/0
+	dsq same/migrate 1361/39
+	enq cpu/llc/intr 0/113/0
+	wake prev 0
+	EAS little/big/fallback 39/48/48
+direct/idle/keep 67/1146/0
+	dsq same/migrate 1695/12
+	enq cpu/llc/intr 0/486/0
+	wake prev 0
+	EAS little/big/fallback 36/43/43
+direct/idle/keep 120/1135/0
+	dsq same/migrate 1285/12
+	enq cpu/llc/intr 0/38/0
+	wake prev 0
+	EAS little/big/fallback 42/31/31
+direct/idle/keep 132/1276/0
+	dsq same/migrate 1558/10
+	enq cpu/llc/intr 0/155/0
+	wake prev 1
+	EAS little/big/fallback 44/47/47
+direct/idle/keep 238/1208/0
+	dsq same/migrate 1449/18
+	enq cpu/llc/intr 0/26/0
+	wake prev 0
+	EAS little/big/fallback 56/36/36
+direct/idle/keep 97/1089/0
+	dsq same/migrate 1197/10
+	enq cpu/llc/intr 0/28/0
+	wake prev 0
+	EAS little/big/fallback 46/31/31
+direct/idle/keep 131/1322/0
+	dsq same/migrate 1518/44
+	enq cpu/llc/intr 0/121/0
+	wake prev 0
+	EAS little/big/fallback 42/37/37
+direct/idle/keep 71/1675/0
+	dsq same/migrate 2225/18
+	enq cpu/llc/intr 0/477/0
+	wake prev 1
+	EAS little/big/fallback 33/79/79
+direct/idle/keep 201/1352/0
+	dsq same/migrate 1942/15
+	enq cpu/llc/intr 0/397/0
+	wake prev 0
+	EAS little/big/fallback 58/63/63
+direct/idle/keep 81/1256/0
+	dsq same/migrate 1360/13
+	enq cpu/llc/intr 0/33/0
+	wake prev 0
+	EAS little/big/fallback 42/40/40
+direct/idle/keep 276/1474/0
+	dsq same/migrate 1849/15
+	enq cpu/llc/intr 0/113/0
+	wake prev 1
+	EAS little/big/fallback 45/33/33
+direct/idle/keep 529/1734/0
+	dsq same/migrate 2338/18
+	enq cpu/llc/intr 0/96/0
+	wake prev 0
+	EAS little/big/fallback 35/53/53
+direct/idle/keep 56/1237/0
+	dsq same/migrate 1374/40
+	enq cpu/llc/intr 0/123/0
+	wake prev 0
+	EAS little/big/fallback 33/34/34
+direct/idle/keep 65/1077/0
+	dsq same/migrate 1191/13
+	enq cpu/llc/intr 0/62/0
+	wake prev 0
+	EAS little/big/fallback 30/27/27
+direct/idle/keep 84/1288/0
+	dsq same/migrate 1479/13
+	enq cpu/llc/intr 0/121/0
+	wake prev 0
+	EAS little/big/fallback 43/54/54
+direct/idle/keep 105/1112/0
+	dsq same/migrate 1250/12
+	enq cpu/llc/intr 0/50/0
+	wake prev 0
+	EAS little/big/fallback 39/41/41
+direct/idle/keep 118/1970/0
+	dsq same/migrate 2251/32
+	enq cpu/llc/intr 0/199/0
+	wake prev 0
+	EAS little/big/fallback 77/81/81
+direct/idle/keep 230/1478/0
+	dsq same/migrate 1729/12
+	enq cpu/llc/intr 0/42/0
+	wake prev 0
+	EAS little/big/fallback 82/38/38
+direct/idle/keep 68/2034/0
+	dsq same/migrate 2624/38
+	enq cpu/llc/intr 0/555/0
+	wake prev 1
+	EAS little/big/fallback 98/71/71
+direct/idle/keep 81/1420/0
+	dsq same/migrate 1704/24
+	enq cpu/llc/intr 0/227/0
+	wake prev 0
+	EAS little/big/fallback 74/49/49
+direct/idle/keep 89/1499/0
+	dsq same/migrate 1731/23
+	enq cpu/llc/intr 0/160/0
+	wake prev 0
+	EAS little/big/fallback 65/52/52
+direct/idle/keep 100/1317/0
+	dsq same/migrate 1808/15
+	enq cpu/llc/intr 0/401/0
+	wake prev 0
+	EAS little/big/fallback 74/45/45
+direct/idle/keep 121/1750/0
+	dsq same/migrate 2020/29
+	enq cpu/llc/intr 0/170/0
+	wake prev 0
+	EAS little/big/fallback 63/53/53
+direct/idle/keep 79/1384/0
+	dsq same/migrate 1737/16
+	enq cpu/llc/intr 0/298/0
+	wake prev 1
+	EAS little/big/fallback 51/60/60
+direct/idle/keep 199/1448/0
+	dsq same/migrate 1736/55
+	enq cpu/llc/intr 0/142/0
+	wake prev 0
+	EAS little/big/fallback 57/41/41
+direct/idle/keep 69/1214/0
+	dsq same/migrate 1347/20
+	enq cpu/llc/intr 0/96/0
+	wake prev 0
+	EAS little/big/fallback 50/49/49
+direct/idle/keep 110/1109/0
+	dsq same/migrate 1248/12
+	enq cpu/llc/intr 0/38/0
+	wake prev 0
+	EAS little/big/fallback 37/43/43
+direct/idle/keep 69/1133/0
+	dsq same/migrate 1241/10
+	enq cpu/llc/intr 0/48/0
+	wake prev 0
+	EAS little/big/fallback 44/41/41
+direct/idle/keep 82/1049/0
+	dsq same/migrate 1143/14
+	enq cpu/llc/intr 0/29/0
+	wake prev 0
+	EAS little/big/fallback 39/38/38
+direct/idle/keep 64/1149/0
+	dsq same/migrate 1255/11
+	enq cpu/llc/intr 0/54/0
+	wake prev 0
+	EAS little/big/fallback 34/47/47
+direct/idle/keep 78/1248/0
+	dsq same/migrate 1375/44
+	enq cpu/llc/intr 0/101/0
+	wake prev 0
+	EAS little/big/fallback 40/29/29
+direct/idle/keep 276/1282/0
+	dsq same/migrate 1613/24
+	enq cpu/llc/intr 0/86/0
+	wake prev 0
+	EAS little/big/fallback 53/40/40
+direct/idle/keep 82/1141/0
+	dsq same/migrate 1236/10
+	enq cpu/llc/intr 0/19/0
+	wake prev 0
+	EAS little/big/fallback 59/23/23
+direct/idle/keep 108/1088/0
+	dsq same/migrate 1226/10
+	enq cpu/llc/intr 0/36/0
+	wake prev 0
+	EAS little/big/fallback 33/34/34
+direct/idle/keep 67/1367/0
+	dsq same/migrate 1911/14
+	enq cpu/llc/intr 0/489/0
+	wake prev 0
+	EAS little/big/fallback 49/58/58
+direct/idle/keep 84/1233/0
+	dsq same/migrate 1771/10
+	enq cpu/llc/intr 0/455/0
+	wake prev 0
+	EAS little/big/fallback 48/63/63
+direct/idle/keep 70/1259/0
+	dsq same/migrate 1439/40
+	enq cpu/llc/intr 0/157/0
+	wake prev 0
+	EAS little/big/fallback 40/50/50
+direct/idle/keep 118/1236/0
+	dsq same/migrate 1640/13
+	enq cpu/llc/intr 0/305/0
+	wake prev 0
+	EAS little/big/fallback 50/40/40
+direct/idle/keep 215/1391/0
+	dsq same/migrate 1748/16
+	enq cpu/llc/intr 0/147/0
+	wake prev 0
+	EAS little/big/fallback 39/31/31
+direct/idle/keep 91/1113/0
+	dsq same/migrate 1230/14
+	enq cpu/llc/intr 0/35/0
+	wake prev 0
+	EAS little/big/fallback 46/44/44
+direct/idle/keep 66/1095/0
+	dsq same/migrate 1174/16
+	enq cpu/llc/intr 0/40/0
+	wake prev 0
+	EAS little/big/fallback 41/44/44
+direct/idle/keep 61/1077/0
+	dsq same/migrate 1159/6
+	enq cpu/llc/intr 0/34/0
+	wake prev 0
+	EAS little/big/fallback 45/32/32
+direct/idle/keep 71/1251/0
+	dsq same/migrate 1427/44
+	enq cpu/llc/intr 0/156/0
+	wake prev 0
+	EAS little/big/fallback 59/49/49
+direct/idle/keep 58/1049/0
+	dsq same/migrate 1160/14
+	enq cpu/llc/intr 0/70/0
+	wake prev 0
+	EAS little/big/fallback 39/37/37
+direct/idle/keep 132/1277/0
+	dsq same/migrate 1761/14
+	enq cpu/llc/intr 0/366/0
+	wake prev 0
+	EAS little/big/fallback 43/44/44
+direct/idle/keep 190/1418/0
+	dsq same/migrate 1731/20
+	enq cpu/llc/intr 0/137/0
+	wake prev 0
+	EAS little/big/fallback 60/49/49
+direct/idle/keep 66/1293/0
+	dsq same/migrate 1364/14
+	enq cpu/llc/intr 0/31/0
+	wake prev 0
+	EAS little/big/fallback 57/30/30
+direct/idle/keep 77/1332/0
+	dsq same/migrate 1580/12
+	enq cpu/llc/intr 0/174/0
+	wake prev 2
+	EAS little/big/fallback 39/55/55
+direct/idle/keep 74/1250/0
+	dsq same/migrate 1415/46
+	enq cpu/llc/intr 0/145/0
+	wake prev 0
+	EAS little/big/fallback 31/39/39
+direct/idle/keep 66/1226/0
+	dsq same/migrate 1443/14
+	enq cpu/llc/intr 0/176/0
+	wake prev 0
+	EAS little/big/fallback 30/45/45
+direct/idle/keep 123/1291/0
+	dsq same/migrate 1576/10
+	enq cpu/llc/intr 0/168/0
+	wake prev 0
+	EAS little/big/fallback 35/46/46
+direct/idle/keep 128/1278/0
+	dsq same/migrate 1745/12
+	enq cpu/llc/intr 0/342/0
+	wake prev 0
+	EAS little/big/fallback 57/47/47
+direct/idle/keep 233/1401/0
+	dsq same/migrate 1987/18
+	enq cpu/llc/intr 0/376/0
+	wake prev 0
+	EAS little/big/fallback 52/47/47
+direct/idle/keep 79/1254/0
+	dsq same/migrate 1648/15
+	enq cpu/llc/intr 0/332/0
+	wake prev 0
+	EAS little/big/fallback 42/44/44
+direct/idle/keep 71/1261/0
+	dsq same/migrate 1424/46
+	enq cpu/llc/intr 0/145/0
+	wake prev 0
+	EAS little/big/fallback 61/33/33
+direct/idle/keep 76/1237/0
+	dsq same/migrate 1575/14
+	enq cpu/llc/intr 0/276/0
+	wake prev 0
+	EAS little/big/fallback 47/40/40
+direct/idle/keep 87/1173/0
+	dsq same/migrate 1856/15
+	enq cpu/llc/intr 0/596/0
+	wake prev 0
+	EAS little/big/fallback 39/48/48
+direct/idle/keep 77/1113/0
+	dsq same/migrate 1209/9
+	enq cpu/llc/intr 0/29/0
+	wake prev 0
+	EAS little/big/fallback 37/26/26
+direct/idle/keep 109/1215/0
+	dsq same/migrate 1777/18
+	enq cpu/llc/intr 0/463/0
+	wake prev 0
+	EAS little/big/fallback 50/48/48
+direct/idle/keep 171/1517/0
+	dsq same/migrate 2214/14
+	enq cpu/llc/intr 0/528/0
+	wake prev 0
+	EAS little/big/fallback 51/39/39
+direct/idle/keep 201/1375/0
+	dsq same/migrate 1689/44
+	enq cpu/llc/intr 0/165/0
+	wake prev 0
+	EAS little/big/fallback 56/32/32
+direct/idle/keep 68/1039/0
+	dsq same/migrate 1126/14
+	enq cpu/llc/intr 0/40/0
+	wake prev 0
+	EAS little/big/fallback 33/35/35
+direct/idle/keep 109/1103/0
+	dsq same/migrate 1231/18
+	enq cpu/llc/intr 0/36/0
+	wake prev 0
+	EAS little/big/fallback 41/32/32
+direct/idle/keep 90/1181/0
+	dsq same/migrate 1809/8
+	enq cpu/llc/intr 0/529/0
+	wake prev 0
+	EAS little/big/fallback 42/36/36
+direct/idle/keep 69/1144/0
+	dsq same/migrate 1633/12
+	enq cpu/llc/intr 0/428/0
+	wake prev 0
+	EAS little/big/fallback 40/41/41
+direct/idle/keep 615/2115/0
+	dsq same/migrate 2736/14
+	enq cpu/llc/intr 0/21/0
+	wake prev 0
+	EAS little/big/fallback 36/34/34
+direct/idle/keep 71/1199/0
+	dsq same/migrate 1357/40
+	enq cpu/llc/intr 0/132/0
+	wake prev 0
+	EAS little/big/fallback 42/41/41
+direct/idle/keep 194/1629/0
+	dsq same/migrate 2537/14
+	enq cpu/llc/intr 0/716/0
+	wake prev 1
+	EAS little/big/fallback 64/58/58
+direct/idle/keep 122/1361/0
+	dsq same/migrate 1636/17
+	enq cpu/llc/intr 0/163/0
+	wake prev 0
+	EAS little/big/fallback 49/54/54
+direct/idle/keep 96/1740/0
+	dsq same/migrate 2214/12
+	enq cpu/llc/intr 0/376/0
+	wake prev 0
+	EAS little/big/fallback 75/55/55
+direct/idle/keep 69/1115/0
+	dsq same/migrate 1571/9
+	enq cpu/llc/intr 0/395/0
+	wake prev 0
+	EAS little/big/fallback 47/34/34
+direct/idle/keep 81/1335/0
+	dsq same/migrate 1430/10
+	enq cpu/llc/intr 0/35/0
+	wake prev 0
+	EAS little/big/fallback 46/45/45
+direct/idle/keep 62/1323/0
+	dsq same/migrate 1441/42
+	enq cpu/llc/intr 0/101/0
+	wake prev 0
+	EAS little/big/fallback 46/41/41
+direct/idle/keep 121/1144/0
+	dsq same/migrate 1599/12
+	enq cpu/llc/intr 0/334/0
+	wake prev 0
+	EAS little/big/fallback 42/46/46
+direct/idle/keep 184/1221/0
+	dsq same/migrate 1422/14
+	enq cpu/llc/intr 0/26/0
+	wake prev 0
+	EAS little/big/fallback 51/28/28
+direct/idle/keep 126/1208/0
+	dsq same/migrate 1699/10
+	enq cpu/llc/intr 0/362/0
+	wake prev 0
+	EAS little/big/fallback 50/60/60
+direct/idle/keep 92/1239/0
+	dsq same/migrate 1626/23
+	enq cpu/llc/intr 0/304/0
+	wake prev 0
+	EAS little/big/fallback 50/42/42
+direct/idle/keep 84/1362/0
+	dsq same/migrate 1515/11
+	enq cpu/llc/intr 0/76/0
+	wake prev 0
+	EAS little/big/fallback 67/32/32
+direct/idle/keep 70/1280/0
+	dsq same/migrate 1421/44
+	enq cpu/llc/intr 0/121/0
+	wake prev 0
+	EAS little/big/fallback 44/46/46
+direct/idle/keep 64/1217/0
+	dsq same/migrate 1312/8
+	enq cpu/llc/intr 0/45/0
+	wake prev 0
+	EAS little/big/fallback 35/38/38
+direct/idle/keep 130/1732/0
+	dsq same/migrate 2353/3
+	enq cpu/llc/intr 0/484/0
+	wake prev 0
+	EAS little/big/fallback 64/69/69
+direct/idle/keep 220/1157/0
+	dsq same/migrate 1388/9
+	enq cpu/llc/intr 0/22/0
+	wake prev 0
+	EAS little/big/fallback 29/12/12
+direct/idle/keep 83/1343/0
+	dsq same/migrate 1655/26
+	enq cpu/llc/intr 0/251/0
+	wake prev 0
+	EAS little/big/fallback 49/39/39
+direct/idle/keep 82/1526/0
+	dsq same/migrate 1746/8
+	enq cpu/llc/intr 0/145/0
+	wake prev 0
+	EAS little/big/fallback 34/52/52
+direct/idle/keep 91/1228/0
+	dsq same/migrate 1439/42
+	enq cpu/llc/intr 0/160/0
+	wake prev 0
+	EAS little/big/fallback 47/45/45
+direct/idle/keep 85/1313/0
+	dsq same/migrate 1542/16
+	enq cpu/llc/intr 0/156/0
+	wake prev 0
+	EAS little/big/fallback 50/24/24
+direct/idle/keep 121/1279/0
+	dsq same/migrate 1565/8
+	enq cpu/llc/intr 0/162/0
+	wake prev 1
+	EAS little/big/fallback 35/33/33
+direct/idle/keep 126/1127/0
+	dsq same/migrate 1281/12
+	enq cpu/llc/intr 0/40/0
+	wake prev 0
+	EAS little/big/fallback 50/35/35
+direct/idle/keep 233/1357/0
+	dsq same/migrate 1596/10
+	enq cpu/llc/intr 0/18/0
+	wake prev 0
+	EAS little/big/fallback 58/23/23
+direct/idle/keep 177/4053/0
+	dsq same/migrate 5272/45
+	enq cpu/llc/intr 0/1064/0
+	wake prev 1
+	EAS little/big/fallback 106/116/116
+direct/idle/keep 71/1252/0
+	dsq same/migrate 1401/42
+	enq cpu/llc/intr 0/123/0
+	wake prev 0
+	EAS little/big/fallback 34/29/29
+direct/idle/keep 114/1119/0
+	dsq same/migrate 1311/13
+	enq cpu/llc/intr 0/92/0
+	wake prev 0
+	EAS little/big/fallback 46/29/29
+direct/idle/keep 75/1118/0
+	dsq same/migrate 1224/7
+	enq cpu/llc/intr 0/40/0
+	wake prev 0
+	EAS little/big/fallback 50/36/36
+direct/idle/keep 81/1345/0
+	dsq same/migrate 1593/3
+	enq cpu/llc/intr 0/166/0
+	wake prev 0
+	EAS little/big/fallback 49/26/26
+direct/idle/keep 275/1289/0
+	dsq same/migrate 1580/8
+	enq cpu/llc/intr 0/33/0
+	wake prev 0
+	EAS little/big/fallback 25/35/35
+direct/idle/keep 89/1307/0
+	dsq same/migrate 1735/8
+	enq cpu/llc/intr 0/341/0
+	wake prev 0
+	EAS little/big/fallback 54/48/48
+direct/idle/keep 71/1408/0
+	dsq same/migrate 1556/42
+	enq cpu/llc/intr 0/122/0
+	wake prev 0
+	EAS little/big/fallback 32/45/45
+direct/idle/keep 70/1335/0
+	dsq same/migrate 1593/6
+	enq cpu/llc/intr 0/182/0
+	wake prev 0
+	EAS little/big/fallback 38/39/39
+direct/idle/keep 109/1126/0
+	dsq same/migrate 1288/12
+	enq cpu/llc/intr 0/58/0
+	wake prev 0
+	EAS little/big/fallback 47/35/35
+direct/idle/keep 81/1306/0
+	dsq same/migrate 1707/12
+	enq cpu/llc/intr 0/321/0
+	wake prev 0
+	EAS little/big/fallback 54/42/42
+direct/idle/keep 149/1054/0
+	dsq same/migrate 1243/2
+	enq cpu/llc/intr 0/36/0
+	wake prev 0
+	EAS little/big/fallback 30/36/36
+direct/idle/keep 179/1253/0
+	dsq same/migrate 1958/8
+	enq cpu/llc/intr 0/529/0
+	wake prev 0
+	EAS little/big/fallback 34/36/36
+direct/idle/keep 80/1283/0
+	dsq same/migrate 1455/42
+	enq cpu/llc/intr 0/135/0
+	wake prev 0
+	EAS little/big/fallback 56/29/29
+direct/idle/keep 96/1337/0
+	dsq same/migrate 1612/6
+	enq cpu/llc/intr 0/173/0
+	wake prev 0
+	EAS little/big/fallback 42/36/36
+direct/idle/keep 67/1053/0
+	dsq same/migrate 1164/3
+	enq cpu/llc/intr 0/40/0
+	wake prev 0
+	EAS little/big/fallback 37/36/36
+direct/idle/keep 127/1505/0
+	dsq same/migrate 1699/24
+	enq cpu/llc/intr 0/88/0
+	wake prev 0
+	EAS little/big/fallback 54/28/28
+direct/idle/keep 62/1056/0
+	dsq same/migrate 1139/10
+	enq cpu/llc/intr 0/37/0
+	wake prev 0
+	EAS little/big/fallback 39/27/27
+direct/idle/keep 136/1210/0
+	dsq same/migrate 1348/18
+	enq cpu/llc/intr 0/22/0
+	wake prev 0
+	EAS little/big/fallback 55/36/36
+direct/idle/keep 215/1573/0
+	dsq same/migrate 1925/34
+	enq cpu/llc/intr 0/177/0
+	wake prev 0
+	EAS little/big/fallback 43/39/39
+direct/idle/keep 61/1055/0
+	dsq same/migrate 1150/6
+	enq cpu/llc/intr 0/36/0
+	wake prev 0
+	EAS little/big/fallback 27/33/33
+direct/idle/keep 69/1048/0
+	dsq same/migrate 1153/6
+	enq cpu/llc/intr 0/34/0
+	wake prev 0
+	EAS little/big/fallback 32/34/34
+direct/idle/keep 85/1200/0
+	dsq same/migrate 1565/10
+	enq cpu/llc/intr 0/284/0
+	wake prev 0
+	EAS little/big/fallback 30/41/41
+direct/idle/keep 58/1057/0
+	dsq same/migrate 1150/4
+	enq cpu/llc/intr 0/37/0
+	wake prev 0
+	EAS little/big/fallback 32/32/32
+direct/idle/keep 117/1209/0
+	dsq same/migrate 1855/13
+	enq cpu/llc/intr 0/540/0
+	wake prev 0
+	EAS little/big/fallback 36/50/50
+direct/idle/keep 63/1254/0
+	dsq same/migrate 1411/42
+	enq cpu/llc/intr 0/142/0
+	wake prev 0
+	EAS little/big/fallback 35/39/39
+direct/idle/keep 70/1191/0
+	dsq same/migrate 1617/5
+	enq cpu/llc/intr 0/363/0
+	wake prev 0
+	EAS little/big/fallback 52/33/33
+direct/idle/keep 176/1123/0
+	dsq same/migrate 1324/6
+	enq cpu/llc/intr 0/23/0
+	wake prev 0
+	EAS little/big/fallback 32/24/24
+direct/idle/keep 80/1085/0
+	dsq same/migrate 1201/6
+	enq cpu/llc/intr 0/37/0
+	wake prev 0
+	EAS little/big/fallback 37/24/24
+direct/idle/keep 82/1381/0
+	dsq same/migrate 1601/17
+	enq cpu/llc/intr 0/151/0
+	wake prev 1
+	EAS little/big/fallback 36/29/29
+direct/idle/keep 68/1105/0
+	dsq same/migrate 1194/9
+	enq cpu/llc/intr 0/31/0
+	wake prev 0
+	EAS little/big/fallback 38/30/30
+direct/idle/keep 62/1383/0
+	dsq same/migrate 1531/39
+	enq cpu/llc/intr 0/126/0
+	wake prev 0
+	EAS little/big/fallback 42/36/36
+direct/idle/keep 69/1131/0
+	dsq same/migrate 1705/8
+	enq cpu/llc/intr 0/520/0
+	wake prev 0
+	EAS little/big/fallback 41/41/41
+direct/idle/keep 132/1089/0
+	dsq same/migrate 1257/6
+	enq cpu/llc/intr 0/41/0
+	wake prev 0
+	EAS little/big/fallback 37/30/30
+direct/idle/keep 203/1181/0
+	dsq same/migrate 1409/12
+	enq cpu/llc/intr 0/29/0
+	wake prev 0
+	EAS little/big/fallback 42/23/23
+direct/idle/keep 64/1252/0
+	dsq same/migrate 1841/16
+	enq cpu/llc/intr 0/533/0
+	wake prev 0
+	EAS little/big/fallback 36/33/33
+direct/idle/keep 69/1020/0
+	dsq same/migrate 1107/0
+	enq cpu/llc/intr 0/17/0
+	wake prev 0
+	EAS little/big/fallback 23/24/24
+direct/idle/keep 60/1173/0
+	dsq same/migrate 1297/34
+	enq cpu/llc/intr 0/99/0
+	wake prev 0
+	EAS little/big/fallback 26/26/26
+direct/idle/keep 59/1010/0
+	dsq same/migrate 1109/6
+	enq cpu/llc/intr 0/48/0
+	wake prev 0
+	EAS little/big/fallback 29/22/22
+direct/idle/keep 66/1043/0
+	dsq same/migrate 1145/9
+	enq cpu/llc/intr 0/37/0
+	wake prev 0
+	EAS little/big/fallback 35/26/26
+direct/idle/keep 193/1665/0
+	dsq same/migrate 2198/2
+	enq cpu/llc/intr 0/319/0
+	wake prev 0
+	EAS little/big/fallback 58/35/35
+direct/idle/keep 160/1529/0
+	dsq same/migrate 1687/14
+	enq cpu/llc/intr 0/13/0
+	wake prev 0
+	EAS little/big/fallback 42/17/17
+direct/idle/keep 92/1409/0
+	dsq same/migrate 1816/6
+	enq cpu/llc/intr 0/325/0
+	wake prev 1
+	EAS little/big/fallback 39/42/42
+direct/idle/keep 141/1532/0
+	dsq same/migrate 1767/44
+	enq cpu/llc/intr 0/143/0
+	wake prev 0
+	EAS little/big/fallback 48/50/50
+direct/idle/keep 58/1092/0
+	dsq same/migrate 1208/11
+	enq cpu/llc/intr 0/77/0
+	wake prev 0
+	EAS little/big/fallback 39/30/30
+direct/idle/keep 61/1023/0
+	dsq same/migrate 1131/2
+	enq cpu/llc/intr 0/54/0
+	wake prev 0
+	EAS little/big/fallback 26/28/28
+direct/idle/keep 112/1114/0
+	dsq same/migrate 1252/13
+	enq cpu/llc/intr 0/31/0
+	wake prev 0
+	EAS little/big/fallback 45/37/37
+direct/idle/keep 245/1413/0
+	dsq same/migrate 1738/22
+	enq cpu/llc/intr 0/102/0
+	wake prev 0
+	EAS little/big/fallback 71/48/48
+direct/idle/keep 67/1037/0
+	dsq same/migrate 1128/2
+	enq cpu/llc/intr 0/34/0
+	wake prev 0
+	EAS little/big/fallback 35/22/22
+direct/idle/keep 72/1274/0
+	dsq same/migrate 1455/42
+	enq cpu/llc/intr 0/159/0
+	wake prev 0
+	EAS little/big/fallback 36/48/48
+direct/idle/keep 71/1695/0
+	dsq same/migrate 1822/10
+	enq cpu/llc/intr 0/68/0
+	wake prev 0
+	EAS little/big/fallback 47/36/36
+direct/idle/keep 81/1092/0
+	dsq same/migrate 1219/6
+	enq cpu/llc/intr 0/47/0
+	wake prev 0
+	EAS little/big/fallback 40/39/39
+direct/idle/keep 89/1392/0
+	dsq same/migrate 1508/2
+	enq cpu/llc/intr 0/24/0
+	wake prev 0
+	EAS little/big/fallback 38/27/27
+direct/idle/keep 71/1369/0
+	dsq same/migrate 1525/18
+	enq cpu/llc/intr 0/109/0
+	wake prev 0
+	EAS little/big/fallback 44/42/42
+direct/idle/keep 74/1188/0
+	dsq same/migrate 1521/4
+	enq cpu/llc/intr 0/267/0
+	wake prev 0
+	EAS little/big/fallback 35/42/42
+direct/idle/keep 202/1380/0
+	dsq same/migrate 1848/70
+	enq cpu/llc/intr 0/343/0
+	wake prev 0
+	EAS little/big/fallback 81/52/52
+direct/idle/keep 67/1589/0
+	dsq same/migrate 1694/16
+	enq cpu/llc/intr 0/61/0
+	wake prev 0
+	EAS little/big/fallback 53/30/30
+direct/idle/keep 115/1107/0
+	dsq same/migrate 1261/8
+	enq cpu/llc/intr 0/38/0
+	wake prev 0
+	EAS little/big/fallback 42/24/24
+direct/idle/keep 84/1190/0
+	dsq same/migrate 1584/2
+	enq cpu/llc/intr 0/296/0
+	wake prev 0
+	EAS little/big/fallback 49/37/37
+direct/idle/keep 143/1482/0
+	dsq same/migrate 1671/12
+	enq cpu/llc/intr 0/63/0
+	wake prev 0
+	EAS little/big/fallback 44/54/54
+EXIT: unregistered from user space
+[2m2026-11-27T14:28:32.731940Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m347:[0m Unregister scx_p2dq scheduler

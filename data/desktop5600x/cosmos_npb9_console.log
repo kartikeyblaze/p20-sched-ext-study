@@ -1,0 +1,5 @@
+d5600x_cosmos_npb9_r1: time=6.81s mops=24696.11 verify=SUCCESSFUL
+d5600x_cosmos_npb9_r2: time=6.82s mops=24681.39 verify=SUCCESSFUL
+d5600x_cosmos_npb9_r3: time=6.82s mops=24674.51 verify=SUCCESSFUL
+d5600x_cosmos_npb9_r4: time=6.82s mops=24687.44 verify=SUCCESSFUL
+d5600x_cosmos_npb9_r5: time=6.82s mops=24672.44 verify=SUCCESSFUL

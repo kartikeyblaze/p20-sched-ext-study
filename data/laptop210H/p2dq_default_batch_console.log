@@ -1,0 +1,5 @@
+laptop_p2dq_p2dq_r1: p99=2010us rps=234 fio=602000 cache-miss=5994063656 mig=223417
+laptop_p2dq_p2dq_r2: p99=2006us rps=239 fio=614000 cache-miss=6002981321 mig=222035
+laptop_p2dq_p2dq_r3: p99=2006us rps=240 fio=614000 cache-miss=5995929712 mig=221754
+laptop_p2dq_p2dq_r4: p99=2006us rps=241 fio=605000 cache-miss=5999027645 mig=221002
+laptop_p2dq_p2dq_r5: p99=2010us rps=239 fio=609000 cache-miss=6007217056 mig=221082

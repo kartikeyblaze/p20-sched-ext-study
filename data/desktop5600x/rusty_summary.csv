@@ -1,0 +1,16 @@
+run,scheduler,config,kernel,sched_ext_state,sysbench_events_per_s,sysbench_total_time_s,hog_total_bogo_ops_s,jain_index,context_switches,cpu_migrations,hog_count
+d5600x_eevdf_rusty_r1,eevdf,default,7.3.9-1-cachyos,disabled,12772.7,20.00,19569,0.9999,11200,70,12
+d5600x_eevdf_rusty_r2,eevdf,default,7.3.9-1-cachyos,disabled,12772.0,20.00,19557,0.9999,10959,67,12
+d5600x_eevdf_rusty_r3,eevdf,default,7.3.9-1-cachyos,disabled,12772.5,20.00,19531,1.0000,10879,86,12
+d5600x_eevdf_rusty_r4,eevdf,default,7.3.9-1-cachyos,disabled,12772.1,20.00,19541,0.9999,11080,70,12
+d5600x_eevdf_rusty_r5,eevdf,default,7.3.9-1-cachyos,disabled,12770.9,20.00,19528,0.9999,11095,88,12
+d5600x_rusty_rusty_r1,rusty,default,7.3.9-1-cachyos,enabled,12786.5,20.00,19562,1.0000,12254,6029,12
+d5600x_rusty_rusty_r2,rusty,default,7.3.9-1-cachyos,enabled,12789.8,20.00,19514,1.0000,13068,6099,12
+d5600x_rusty_rusty_r3,rusty,default,7.3.9-1-cachyos,enabled,12790.7,20.00,19535,1.0000,12248,6058,12
+d5600x_rusty_rusty_r4,rusty,default,7.3.9-1-cachyos,enabled,12787.7,20.00,19513,1.0000,12157,5971,12
+d5600x_rusty_rusty_r5,rusty,default,7.3.9-1-cachyos,enabled,12789.4,20.00,19525,1.0000,12364,6025,12
+d5600x_rusty_nolb_rusty_r1,rusty,nolb,7.3.9-1-cachyos,enabled,12787.3,20.00,19608,1.0000,12614,6058,12
+d5600x_rusty_nolb_rusty_r2,rusty,nolb,7.3.9-1-cachyos,enabled,12789.0,20.00,19560,1.0000,12500,6178,12
+d5600x_rusty_nolb_rusty_r3,rusty,nolb,7.3.9-1-cachyos,enabled,12787.9,20.00,19536,1.0000,12525,6212,12
+d5600x_rusty_nolb_rusty_r4,rusty,nolb,7.3.9-1-cachyos,enabled,12788.4,20.00,19537,1.0000,12063,5898,12
+d5600x_rusty_nolb_rusty_r5,rusty,nolb,7.3.9-1-cachyos,enabled,12790.0,20.00,19506,1.0000,12122,6109,12

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+sched=$1
+~/p20/scripts/run_p2dq.sh "laptop_${sched}_p2dq_warmup" >/dev/null
+for rep in 1 2 3 4 5; do
+  ~/p20/scripts/run_p2dq.sh "laptop_${sched}_p2dq_r${rep}"
+done

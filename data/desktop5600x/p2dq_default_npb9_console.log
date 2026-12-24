@@ -1,0 +1,5 @@
+d5600x_p2dq_npb9_r1: time=6.81s mops=24717.61 verify=SUCCESSFUL
+d5600x_p2dq_npb9_r2: time=6.82s mops=24664.04 verify=SUCCESSFUL
+d5600x_p2dq_npb9_r3: time=6.81s mops=24727.38 verify=SUCCESSFUL
+d5600x_p2dq_npb9_r4: time=6.82s mops=24685.52 verify=SUCCESSFUL
+d5600x_p2dq_npb9_r5: time=6.80s mops=24742.80 verify=SUCCESSFUL

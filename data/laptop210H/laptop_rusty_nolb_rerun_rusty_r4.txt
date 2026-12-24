@@ -1,0 +1,32 @@
+# 2026-11-28T13:29:25+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=rusty_1.1.4_x86_64_unknown_linux_gnu
+sysbench 1.0.20-1472a05 (using system LuaJIT 2.1.1720049189)
+
+Running the test with following options:
+Number of threads: 12
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second:  9303.24
+
+General statistics:
+    total time:                          20.0015s
+    total number of events:              186089
+
+Latency (ms):
+         min:                                    0.85
+         avg:                                    1.29
+         max:                                   10.40
+         95th percentile:                        1.64
+         sum:                               239982.94
+
+Threads fairness:
+    events (avg/stddev):           15507.4167/851.52
+    execution time (avg/stddev):   19.9986/0.00
+

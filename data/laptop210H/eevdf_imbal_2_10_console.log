@@ -1,0 +1,65 @@
+
+===== laptop_eevdf_imbal_imbal_r2 =====
+# 2026-12-09T19:53:06+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            79,745      context-switches                                                      
+             2,200      cpu-migrations                                                        
+       6,34,15,391      cpu_atom/cache-misses/                                                
+      10,58,63,486      cpu_core/cache-misses/                                                
+
+===== laptop_eevdf_imbal_imbal_r3 =====
+# 2026-12-09T19:53:38+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            33,466      context-switches                                                      
+               885      cpu-migrations                                                        
+         72,69,158      cpu_atom/cache-misses/                                                
+       3,48,71,890      cpu_core/cache-misses/                                                
+
+===== laptop_eevdf_imbal_imbal_r4 =====
+# 2026-12-09T19:54:09+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            29,561      context-switches                                                      
+               687      cpu-migrations                                                        
+       1,05,42,389      cpu_atom/cache-misses/                                                
+       2,47,25,268      cpu_core/cache-misses/                                                
+/home/kartikey/p20/scripts/run_imbalanced_rusty.sh: line 28: /proc/145001/schedstat: No such file or directory
+
+===== laptop_eevdf_imbal_imbal_r5 =====
+# 2026-12-09T19:54:40+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            25,595      context-switches                                                      
+               738      cpu-migrations                                                        
+         90,87,767      cpu_atom/cache-misses/                                                
+       2,67,44,688      cpu_core/cache-misses/                                                
+
+===== laptop_eevdf_imbal_imbal_r6 =====
+# 2026-12-09T19:55:11+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            32,808      context-switches                                                      
+               672      cpu-migrations                                                        
+       1,27,66,791      cpu_atom/cache-misses/                                                
+       3,42,95,036      cpu_core/cache-misses/                                                
+
+===== laptop_eevdf_imbal_imbal_r7 =====
+# 2026-12-09T19:55:42+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            26,112      context-switches                                                      
+               707      cpu-migrations                                                        
+       1,01,58,808      cpu_atom/cache-misses/                                                
+       2,50,33,234      cpu_core/cache-misses/                                                
+
+===== laptop_eevdf_imbal_imbal_r8 =====
+# 2026-12-09T19:56:13+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            30,457      context-switches                                                      
+               773      cpu-migrations                                                        
+         95,65,347      cpu_atom/cache-misses/                                                
+       2,72,51,919      cpu_core/cache-misses/                                                
+
+===== laptop_eevdf_imbal_imbal_r9 =====
+# 2026-12-09T19:56:44+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            27,295      context-switches                                                      
+               754      cpu-migrations                                                        
+         85,89,848      cpu_atom/cache-misses/                                                
+       2,62,37,615      cpu_core/cache-misses/                                                
+
+===== laptop_eevdf_imbal_imbal_r10 =====
+# 2026-12-09T19:57:15+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            23,274      context-switches                                                      
+               671      cpu-migrations                                                        
+         91,67,902      cpu_atom/cache-misses/                                                
+       2,48,11,353      cpu_core/cache-misses/                                                
+wrote 10 rows to rusty_imbalanced_summary.csv

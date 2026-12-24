@@ -1,0 +1,304 @@
+# P20 sched_ext final cross-machine report — three machines (updated 2026-12-24)
+
+## 1. Executive summary
+
+Three machines ran the same general protocol, each on **EEVDF as shipped in
+linux-cachyos** (CachyOS patch set, Clang LTO + AutoFDO + Propeller) as its
+baseline; shortened below to **kernel EEVDF**. `scx_eevdf` is a separate
+framework control, not the baseline. Machines 1 and 2 used `7.3.5-2-cachyos`
+and `scx-scheds 1.1.4`; machine 3 used `7.3.9-1-cachyos` and `scx-scheds 1.1.5`
+(cosmos `1.1.8`).
+
+| Machine | CPU / topology | Kernel / scx | GPU / GUI |
+|---|---|---|---|
+| Desktop 1 (`desktop3600`) | Ryzen 5 3600, Zen 2, 6c/12t, **2× L3 (2 CCX)** | `7.3.5-2-cachyos` / `1.1.4` | RTX 2070 Super (NVML/nvcc), Hyprland |
+| Laptop 2 (`laptop210H`) | Core 5 210H, hybrid 4P+4E, 12t, 1× L3 12 MiB | `7.3.5-2-cachyos` / `1.1.4` | Intel iGPU only, niri |
+| Desktop 3 (`desktop5600X`) | Ryzen 5 5600X, Zen 3, 6c/12t, **1× L3 32 MiB (1 CCX)** | `7.3.9-1-cachyos` / `1.1.5` | RX 6800 XT (AMD/Mesa, no NVML), Hyprland |
+
+| Finding | Desktop 3600 | Laptop 210H | Desktop 5600X | Verdict |
+|---|---|---|---|---|
+| bpfland wake p99 @12 hogs | 1814 → **1005 µs** | 1794 → **9 / 506 µs** (bimodal) | 1912 → **209 µs** (stable) | Positive at 12 hogs on all three; magnitude/topology dependent |
+| bpfland wake p99 @24 hogs | 3220 → **1007 µs** | 3212 → **1003 µs** | 3212 → **5896 µs** | **New negative boundary condition** on 5600X/1.1.5 under overload |
+| bpfland @6 hogs | 7 → 10 µs (neutral) | 10 → **154–164 µs** | 5 → 6 µs (near-neutral) | Mid-load regression is hybrid-specific |
+| Best tail @12/24 hogs | bpfland 1005 / 1007 µs | bpfland 9 / 1003; lavd P-pinned **999 / 2996 µs** | **lavd default 13 / 11 µs** (RPS 330 / 319) | lavd default dominates the single-CCX desktop |
+| `scx_eevdf` framework control | not run | 2932 / 5624 µs @12/24 | 3916 / **5640 µs** @12/24 | Consistent ~2×/1.75× framework penalty at saturation |
+| rusty uniform / imbalanced | null, ~37× migrations | null, ~21× migrations | null, ~86× migrations; `--no-load-balance` neutral | No throughput/fairness benefit on any machine |
+| p2dq default | wake p99 1630 → **10352 µs** | 1878 → 2006 µs (near-neutral wake) | 1622 → 1994 µs (near-neutral wake) | Severe regression is dual-CCX specific |
+| p2dq `--deadline` | wake 2964; req 10896; RPS 278 | wake 2022; req **9584**; RPS 260 | wake 2002; req **10450**; RPS 245 | Best p2dq config on all three; wake still ≥ EEVDF |
+| NPB BT.A 4 ranks | all default sched_ext ~40% slower; `-m all` restores EEVDF | not run | **no penalty** (all match EEVDF) | Dual-CCX low-rank placement effect, not framework overhead |
+| GPU / cosmos | CUDA frame p99 14.11 → **9.72 ms**; glmark 20870 → **22847** | N/A (iGPU) | glmark 5517 → **967 FPS (−82%)** | Cosmos polarity depends on GPU/driver stack |
+| RAPL energy | not measured | p2dq EAS −14.7% pkg; lavd modes neutral | all schedulers ~328–329 J vs 329.3 J | Machine-specific; EAS gain only on hybrid laptop |
+
+There is no universal winner. Tail latency, throughput, I/O, fairness, energy,
+GPU behavior, and low-rank MPI rank differently across topologies, kernel/version
+combinations, and workload shapes.
+
+---
+
+## 2. Machines, protocol, and comparability
+
+- **Repeats:** 1 discarded warm-up + 5 repeats (Tier A and most controls), or
+  10 repeats (Tier B and 5600X headline sweeps); median + range reported.
+- **Environment held fixed per comparison:** GUI kept running (Hyprland or
+  niri), `performance` governor on all 12 CPUs, `perf_event_paranoid=-1` for
+  perf counters, `--stats 5` captured for every operator-started scheduler
+  lifetime, 1-minute load gate <= ~0.4 before every batch from the laptop
+  clean-protocol rule onward, user starts/stops schedulers with `sudo`.
+- **Workloads:** foreground `schbench -m 1 -t 2 -r 30` with 0/6/12/24
+  `stress-ng --cpu 1` hogs; uniform 12-thread `sysbench` + 12 per-core hogs
+  (Jain's index); imbalanced 12-hog rusty test (4×30 s matrixprod, 4×15 s
+  prime, 4×8 s fft, Jain from `/proc/<pid>/schedstat` CPU time); mixed
+  12-way gcc compile + 4-job fio randread (256 MB) + schbench; CUDA kernel loop
+  and glmark2 jellyfish (device-dependent); `perf bench sched pipe -l 1000000`
+  and NPB-MPI BT.A (4/9 ranks); RAPL energy; short-slice EEVDF (100/500/1000 µs);
+  `runqlat` overlapping second latency tool.
+- **Cross-machine rule:** compare only identical hog counts/workloads; kernel,
+  scheduler version, GUI, topology, and GPU remain machine-specific.
+- **Documented deviations:** laptop experiment 1 has no stats file (predates
+  the rule); 5 intermediate laptop cases were rerun under the clean load gate;
+  desktop 3600 `long` runs had invalid perf counters after a reboot reset
+  `perf_event_paranoid` to 2 (their latency/throughput values remain usable);
+  desktop 5600X had one reboot reset `paranoid` to 2 mid-campaign, restored and
+  verified before resuming; 5600X measures `power/energy-pkg/` only
+  (`energy-cores` absent on Zen 3).
+
+## 3. Analysis artifacts
+
+- Two-machine combined folder: `final_results/` (2749 original result files +
+  README + manifest), `final_results/consolidated_all.csv` (470 rows),
+  `scripts/analyze_final.py`, 8 two-machine plots in `final_results/plots/`.
+- Third-machine folder: `results_5600x/` (476 result rows, raw logs, stats,
+  perf/fio/stress/glmark/runqlat outputs), `results_5600x/consolidated_5600x.csv`,
+  `results_5600x/SUMMARY.md`, `scripts_5600x/`, `notes_5600x.md`,
+  `D5600X_FINAL_RESULTS.md`.
+- **Three-machine consolidated data & plots:** `scripts/analyze_three_machines.py`
+  → `final_results/consolidated_three_machines.csv` (667 metric rows) and 5
+  plots `final_results/plots/three_machine_*.png`.
+
+## 4. Results
+
+### 4.1 Foreground schbench load sweep
+
+Medians over 5 or 10 repeats; values are `kernel EEVDF / scx_bpfland default`.
+
+| Machine | Hogs | Wake p99 µs | Wake p99.9 µs | RPS |
+|---|---:|---:|---:|---:|
+| Desktop 3600 | 0 | 5 / 9 | 12 / 21 | 602 / 602 |
+| Desktop 3600 | 6 | 7 / 10 | 51 / 31 | 404 / 451 |
+| Desktop 3600 | 12 | 1814 / **1005** | 2596 / 1009 | 171 / 300 |
+| Desktop 3600 | 24 | 3220 / **1007** | 3612 / 1011 | 149 / 222 |
+| Laptop 210H | 0 | 108 / 98 | 142 / 141 | 1006 / 979 |
+| Laptop 210H | 6 | 10 / **164** | 270 / 198 | 552 / 493 |
+| Laptop 210H | 12 | 1794 / **9** (10-rep: 1804 / **506**) | 2340 / 370 | 170 / 340 |
+| Laptop 210H | 24 | 3212 / **1003** | 3964 / 1007 | 154 / 231 |
+| Desktop 5600X | 0 | 4 / 5 | 50 / 6 | 512 / 517 |
+| Desktop 5600X | 6 | 5 / 6 | 6 / 22 | 409 / 383 |
+| Desktop 5600X | 12 | 1912 / **209** | 2496 / 754 | 191 / 368 |
+| Desktop 5600X | 24 | 3212 / **5896** | 3520 / 6496 | 128 / 229 |
+
+![Three-machine sweep wake p99](final_results/plots/three_machine_sweep_wake_p99.png)
+
+![24-hog overload bars](final_results/plots/three_machine_overload_bars.png)
+
+Interpretation:
+
+- At 12 hogs bpfland helps on all three machines; on the laptop the 10-repeat
+  median is bimodal (9/999 µs), while on the 5600X it is stable (138–305 µs).
+  `runqlat` independently confirms the 5600X 12-hog win: bucketed p99
+  2048–4095 → 1024–2047 µs, share ≥1024 µs 37.0% → 1.85%, overlapping
+  schbench 1958 → 286 µs.
+- At 24 hogs the 3600 and 210H land on the same ~1 ms bpfland plateau, but
+  `bpfland 1.1.5` on the 5600X regresses to 5896 µs (bootstrap ratio
+  1.836 [1.222, 1.968], p=1.08e-5). Diagnostic 5-repeat runs show
+  `--no-preempt` restores p99 to 2996 µs but collapses p50 (8→1001 µs) and RPS
+  (229→105), whereas `--no-vtime-borrowing` (6136 µs) and `-m all` (4424 µs) do
+  not fix it: excessive preemption under overload is the mechanism.
+- `scx_eevdf` is ~2.0×/1.75× worse than kernel EEVDF at 12/24 hogs on the
+  5600X (3916 / 5640 µs), matching the laptop's 2932 / 5624 µs.
+- EEVDF's 24-hog wake p99 is a quantized plateau (3212 µs = 2× p90 1606 µs on
+  the 5600X; 3212/3220 on the other two). Report p99.9 and a second latency
+  tool, not only median p99.
+
+### 4.2 D1 short-slice EEVDF control
+
+12 hogs, 10 repeats, foreground `sched_setattr()` slices:
+
+| Machine | Default | 100 µs | 500 µs | 1000 µs |
+|---|---:|---:|---:|---:|
+| Laptop 210H wake p99 µs | 1804 | 2260 | 1730 | 2002 |
+| Laptop 210H RPS | 173 | 121 | 123 | 128 |
+| Desktop 5600X wake p99 µs | 1912 | **859** | 1622 | 3044 |
+| Desktop 5600X RPS | 191 | 104 | 107 | 110 |
+
+No slice reproduces bpfland or lavd on either machine; all short slices
+severely degrade request p99 and RPS.
+
+### 4.3 Rusty throughput and fairness
+
+| Machine | Case | Events/s | Jain index | Perf migrations | Hog bogo/s |
+|---|---|---:|---:|---:|---:|
+| Desktop 3600 | kernel EEVDF | 4576 | 0.9999 | 384 | 15968 |
+| Desktop 3600 | rusty default | 4578 | 0.9998 | 16031 (~42×) | 15911 |
+| Desktop 3600 | rusty `--no-load-balance` | 4559 | 0.9999 | 0 | 15903 |
+| Laptop 210H | kernel EEVDF | 9304 | 0.9935 | 292 | 17291 |
+| Laptop 210H | rusty default | 9278 | 0.9998 | 6228 (~21×) | 17344 |
+| Laptop 210H | rusty `--no-load-balance` clean rerun | 9152 | 0.9997 | 6465 | 17397 |
+| Desktop 5600X | kernel EEVDF | 12771 | 0.9999 | 70 | 19540 |
+| Desktop 5600X | rusty default | 12789 | 1.0000 | 6029 (~86×) | 19520 |
+| Desktop 5600X | rusty `--no-load-balance` | 12789 | 1.0000 | 6109 | 19540 |
+
+![Three-machine rusty migrations and fairness](final_results/plots/three_machine_rusty_migrations.png)
+
+Imbalanced workload (Jain on `/proc/<pid>/schedstat` CPU time, 10 repeats):
+
+| Machine | EEVDF | rusty default | rusty `--no-load-balance` |
+|---|---:|---:|---:|
+| Laptop 210H | 0.7675 | 0.7677 | 0.7676 |
+| Desktop 5600X | 0.7677 | 0.7678 | 0.7677 |
+
+Uniform and imbalanced batches give rusty no throughput or fairness benefit on
+any machine. On the two single-L3 machines, `--no-load-balance` disables rusty's
+internal balancer (`mig=0` in stats) but does not reduce total perf migrations.
+
+### 4.4 p2dq mixed compile + fio + schbench
+
+| Machine | Case | Wake p99 µs | Request p99 µs | RPS | fio IOPS | Migrations |
+|---|---|---:|---:|---:|---:|---:|
+| Desktop 3600 | kernel EEVDF | 1630 | 15312 | 269 | 488k | 40344 |
+| Desktop 3600 | p2dq default | 10352 | 20256 | 257 | 429k | 123705 |
+| Desktop 3600 | p2dq `--deadline` | 2964 | 10896 | 278 | 445k | 186033 |
+| Laptop 210H | kernel EEVDF | 1878 | 19040 | 227 | 776k | 42108 |
+| Laptop 210H | p2dq default | 2006 | 11984 | 239 | 609k | 221754 |
+| Laptop 210H | p2dq `--deadline` | 2022 | **9584** | 260 | 707k | 249492 |
+| Desktop 5600X | kernel EEVDF | 1622 | 16420 | 253 | 362k | 40640 |
+| Desktop 5600X | p2dq default | 1994 | 12750 | 234 | 293k | 251900 |
+| Desktop 5600X | p2dq `--deadline` | 2002 | **10450** | 245 | 323k | 260500 |
+
+![Three-machine p2dq latency](final_results/plots/three_machine_p2dq_latency.png)
+
+Default p2dq's severe wake penalty is dual-CCX specific; `--deadline` is the
+best p2dq config on request p99, RPS and fio on all three machines, but never
+beats kernel EEVDF wake p99. Interactive flags (laptop/5600X) equal default;
+EAS (laptop, 1.1.4) reduces churn and package energy 194.1 → 165.6 J (−14.7%)
+without latency/RPS gain; `--enable-eas` was removed in 1.1.5.
+
+### 4.5 Lavd placement, policy flags, and energy
+
+| Machine / config | Wake p99 @12 hogs µs | RPS @12 hogs | RAPL pkg energy J |
+|---|---:|---:|---:|
+| Laptop EEVDF | 1794 (10-rep 1804) | 170 | — |
+| Laptop lavd default | 2046 | 349 | — |
+| Laptop lavd P-pinned `0-7` | **999** | 356 | — |
+| Laptop EEVDF P-pinned control | 1754 | 158 | — |
+| Laptop lavd performance / powersave energy | — | — | 194.9 / 194.4 (neutral) |
+| Desktop 5600X EEVDF | 1912 | 191 | 329.3 |
+| Desktop 5600X lavd default | **13** (@24: **11**) | 330 (@24: 319) | 328.5 |
+| Desktop 5600X lavd `--performance` / `--powersave` | 12 / 13 | 324 / 322 | 328.3 / 328.3 |
+| Desktop 5600X lavd `--no-core-compaction` / `--no-preemption` / `cpu-pref-order` | 13 / 12 / 12 | 323 / 323 / 324 | — |
+| Desktop 5600X lavd pinned `0-5` | 14 (@24: 11) | 309 (@24: 307) | — |
+
+On the hybrid laptop, hard P-core pinning yields a lavd×placement interaction
+(2046 → 999 µs) that no lavd flag reproduces. On the homogeneous single-CCX
+5600X, lavd's default policy alone gives 13/11 µs at 12/24 hogs with ~2× RPS,
+and neither policy flags nor foreground pinning improve it. Energy is neutral
+within ~1 J on the 5600X.
+
+### 4.6 GPU studies and desktop-only controls
+
+| Machine | Study | Case | Main metric | EEVDF | Scheduler |
+|---|---|---|---|---:|---:|
+| Desktop 3600 | CUDA under 12 hogs | cosmos `-g` | frame p99 ms | 14.11 | **9.72** |
+| Desktop 3600 | glmark2 jellyfish | cosmos `-g` | FPS | 20870 | **22847** |
+| Desktop 3600 | glmark2 / CUDA control | cosmos without `-g` | FPS / frame p99 | 20870 / 14.11 | 22887 / 9.53 |
+| Desktop 5600X | glmark2 jellyfish under 12 hogs | cosmos / cosmos `-g` | FPS | 5517 | **967 / 947** (−82%) |
+| Desktop 3600 | NPB BT.A 4 ranks | bpfland/mall | Mop/s | 18140 | 18220 |
+| Desktop 3600 | NPB BT.A 9 ranks | p2dq default | Mop/s | 19650 | 19740 |
+| Desktop 5600X | NPB BT.A 4 / 9 ranks | all schedulers | Mop/s | 14533 / 24700 | 14520–14540 / 24680–24720 (all equal) |
+| Desktop 3600 | `perf bench sched pipe` idle | p2dq default | µs/op | 1.72 | 1.58 |
+| Desktop 5600X | `perf bench sched pipe` idle | p2dq / lavd / cosmos / rusty | µs/op | 1.653 | **1.054** / 1.452 / 2.719 / 3.878 |
+
+![Three-machine cosmos glmark2 delta](final_results/plots/three_machine_cosmos_gpu.png)
+
+Cosmos's CUDA/glmark gain on the RTX 2070 Super comes from generic cosmos
+policy (`gpu_dispatches=0` even during CUDA), not GPU-aware detection; on the
+AMD RX 6800 XT / Mesa 26.3.2 stack the same generic policy costs 82% of
+glmark2 throughput under 12 CPU hogs. NPB confirms that the ~40% 4-rank
+sched_ext penalty on the dual-CCX desktop is a topology/placement effect,
+absent on the single-CCX 5600X.
+
+### 4.7 Second latency tool (runqlat)
+
+| Machine / scheduler | runqlat events | p50 bucket | p90 bucket | p99 bucket | share ≥1024 µs | overlapping schbench wake p99 |
+|---|---:|---|---|---|---:|---:|
+| Laptop EEVDF | 530838 | 31 µs | 2047 µs | 4095 µs | — | 1830 µs |
+| Laptop bpfland | 542302 | 511 µs | 1023 µs | 2047 µs | — | 1001 (10–1001) µs |
+| Desktop 5600X EEVDF | 502724 | 128–255 µs | 1024–2047 µs | 2048–4095 µs | 37.04% | 1958 µs |
+| Desktop 5600X bpfland | 825362 | 32–63 µs | 512–1023 µs | 1024–2047 µs | 1.85% | 286 µs |
+
+Both cross-checks support the direction of the schbench result and the ms-scale
+bucket/plateau concern; runqlat includes all runnable tasks, so its absolute
+buckets are not Schbench-equivalent.
+
+## 5. Excluded and intentionally absent
+
+- `scx_p2dq --virt-llc-enabled true --virt-llc=2-8`: unsafe; kernel watchdog
+  disabled the scheduler (`runnable task stall`) on the laptop; archived in
+  `results/p2dq_virtllc_invalid.csv`, not in headline tables.
+- `scx_p2dq --virt-llc-enabled true --virt-llc=4-8`: runs but highly unstable
+  (wake p99 4456 µs, RPS 125–875); `excluded_boundary`.
+- `scx_bpfland --disable-smt`, `scx_p2dq --enable-eas`,
+  `scx_p2dq --virt-llc-enabled`: removed in `scx-scheds 1.1.5` on desktop 5600X;
+  not runnable there.
+- Cosmos/CUDA/Nsight on laptop and desktop 5600X: iGPU / AMD GPU, no
+  NVIDIA/NVML/nvcc.
+- Tickless / `nohz_full`: absent from `/proc/cmdline` on all machines and GUI
+  is part of the design.
+- Desktop 3600 `long` configs: perf counters invalid due to `paranoid` reset;
+  retained only for latency/throughput audit.
+
+## 6. Selection guidance
+
+1. **Wake-tail latency at saturation:** on the 3600 desktop and 210H laptop,
+   `scx_bpfland` is the strongest 12/24-hog result (but bimodal at 12 hogs on
+   the laptop and negative at 6 hogs there). On the 5600X, do **not** use
+   bpfland 1.1.5 above saturation (24-hog regression); use `scx_lavd` default.
+2. **Single-CCX homogeneous desktop (5600X):** `scx_lavd` default is the clear
+   selection — 13/11 µs at 12/24 hogs, RPS 330/319, ~328.5 J, with no flag or
+   pinning needed.
+3. **Hybrid laptop with controllable foreground placement:** `scx_lavd`
+   P-core-pinned (999 µs at 12 hogs, RPS 356). The gain is a scheduler×placement
+   interaction, not a lavd policy flag.
+4. **Mixed compile + fio:** kernel EEVDF retains the best wake p99 and fio IOPS
+   on all three; among p2dq configs, `--deadline` is consistently best for
+   request p99, RPS and fio. Default p2dq is a negative config on the dual-CCX
+   desktop. On the hybrid laptop, p2dq EAS is an energy option (−14.7% pkg)
+   with no latency/RPS benefit.
+5. **Uniform / imbalanced batch and low-rank MPI:** kernel EEVDF suffices on
+   all three; rusty adds migration churn without throughput/fairness benefit,
+   and single-CCX machines have no 4-rank sched_ext penalty.
+6. **GPU workloads:** cosmos improves CUDA frame p99 and glmark2 on the RTX
+   2070 Super desktop via generic policy, but cuts glmark2 by 82% on the AMD
+   RX 6800 XT desktop; validate per GPU/driver stack.
+7. **Do not select:** virtual-LLC partitioning, lavd policy flags as a
+   substitute for P-core pinning on hybrid CPUs, `scx_eevdf` hybrid-capacity
+   flags as a closer framework match, or bpfland 1.1.5 under heavy overload on
+   single-CCX Zen 3.
+
+Negative and null results are boundary conditions from topology, placement,
+kernel/scheduler version, and workload shape, not universal scheduler failures.
+Mechanism evidence is in the `--stats 5` logs, perf counters, fio IOPS, cache
+misses, hog throughput, runqlat distributions, RAPL energy, and negligible scx
+userspace overhead.
+
+## 7. Detailed machine reports and artifacts
+
+- `FINAL_REPORT.md` — this three-machine report
+- `D5600X_FINAL_RESULTS.md`, `notes_5600x.md`, `results_5600x/` — third machine
+- `LAPTOP_FINAL_RESULTS.md`, `notes.md`, `laptop_nodes.md`, `results/` — laptop
+- `Desktop project folder/notes.md`, `Desktop project folder/results/draft.md` — desktop 3600
+- `final_results/` — combined two-machine data, `consolidated_all.csv`,
+  `consolidated_three_machines.csv`, `manifest.csv`, 8 two-machine + 5
+  three-machine plots
+- `scripts/analyze_final.py`, `scripts/analyze_three_machines.py`,
+  `scripts/compare_runs.py`, `scripts_5600x/` — reproducible analysis
+- `paper/paper.tex`, `paper/paper.pdf` — research paper draft

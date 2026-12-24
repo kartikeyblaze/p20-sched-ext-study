@@ -1,0 +1,5 @@
+d5600x_p2dq_deadline_perfh0_r1: 1.02 usecs/op, 980450 ops/sec, hogs=0
+d5600x_p2dq_deadline_perfh0_r2: 1.05 usecs/op, 954559 ops/sec, hogs=0
+d5600x_p2dq_deadline_perfh0_r3: 1.09 usecs/op, 919916 ops/sec, hogs=0
+d5600x_p2dq_deadline_perfh0_r4: 1.10 usecs/op, 911173 ops/sec, hogs=0
+d5600x_p2dq_deadline_perfh0_r5: 1.05 usecs/op, 948522 ops/sec, hogs=0

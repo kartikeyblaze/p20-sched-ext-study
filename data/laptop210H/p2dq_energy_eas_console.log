@@ -1,0 +1,61 @@
+
+===== laptop_p2dq_energy_eas_energy_r1 =====
+# 2026-12-16T14:40:46+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,183.10 Joules power/energy-pkg/                                                     
+            929.97 Joules power/energy-cores/                                                   
+      30.010174136 seconds time elapsed
+
+===== laptop_p2dq_energy_eas_energy_r2 =====
+# 2026-12-16T14:41:21+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,165.27 Joules power/energy-pkg/                                                     
+            918.97 Joules power/energy-cores/                                                   
+      30.003093922 seconds time elapsed
+
+===== laptop_p2dq_energy_eas_energy_r3 =====
+# 2026-12-16T14:41:57+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,170.21 Joules power/energy-pkg/                                                     
+            922.98 Joules power/energy-cores/                                                   
+      30.007592447 seconds time elapsed
+
+===== laptop_p2dq_energy_eas_energy_r4 =====
+# 2026-12-16T14:42:32+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,165.25 Joules power/energy-pkg/                                                     
+            919.86 Joules power/energy-cores/                                                   
+      30.011308415 seconds time elapsed
+
+===== laptop_p2dq_energy_eas_energy_r5 =====
+# 2026-12-16T14:43:07+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,167.48 Joules power/energy-pkg/                                                     
+            921.55 Joules power/energy-cores/                                                   
+      30.004725682 seconds time elapsed
+
+===== laptop_p2dq_energy_eas_energy_r6 =====
+# 2026-12-16T14:43:43+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,171.99 Joules power/energy-pkg/                                                     
+            925.28 Joules power/energy-cores/                                                   
+      30.014845830 seconds time elapsed
+
+===== laptop_p2dq_energy_eas_energy_r7 =====
+# 2026-12-16T14:44:18+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,162.75 Joules power/energy-pkg/                                                     
+            917.78 Joules power/energy-cores/                                                   
+      30.011847868 seconds time elapsed
+
+===== laptop_p2dq_energy_eas_energy_r8 =====
+# 2026-12-16T14:44:54+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,162.94 Joules power/energy-pkg/                                                     
+            917.92 Joules power/energy-cores/                                                   
+      30.004986602 seconds time elapsed
+
+===== laptop_p2dq_energy_eas_energy_r9 =====
+# 2026-12-16T14:45:29+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,162.61 Joules power/energy-pkg/                                                     
+            916.69 Joules power/energy-cores/                                                   
+      30.004914025 seconds time elapsed
+
+===== laptop_p2dq_energy_eas_energy_r10 =====
+# 2026-12-16T14:46:05+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=p2dq_1.1.4_x86_64_unknown_linux_gnu
+          1,166.01 Joules power/energy-pkg/                                                     
+            920.19 Joules power/energy-cores/                                                   
+      30.019830672 seconds time elapsed
+wrote 20 rows to energy_summary.csv

@@ -1,0 +1,5 @@
+d5600x_cosmos_perfh0_r1: 2.69 usecs/op, 371551 ops/sec, hogs=0
+d5600x_cosmos_perfh0_r2: 2.84 usecs/op, 352073 ops/sec, hogs=0
+d5600x_cosmos_perfh0_r3: 2.77 usecs/op, 360495 ops/sec, hogs=0
+d5600x_cosmos_perfh0_r4: 2.72 usecs/op, 367648 ops/sec, hogs=0
+d5600x_cosmos_perfh0_r5: 2.66 usecs/op, 375432 ops/sec, hogs=0

@@ -1,0 +1,981 @@
+[2m2026-11-27T11:51:43.865414Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m147:[0m Running scx_p2dq (build ID: 1.1.4 x86_64-unknown-linux-gnu)
+[2m2026-11-27T11:51:43.930948Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::compat[0m[2m:[0m [2mrust/scx_utils/src/compat.rs[0m[2m:[0m[2m564:[0m kernel features: arena_fetch_bitops=no prog_stream_fds=no
+[2m2026-11-27T11:51:43.931027Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m179:[0m DSQ[0] slice_ns 500000
+[2m2026-11-27T11:51:43.931040Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m179:[0m DSQ[1] slice_ns 2500000
+[2m2026-11-27T11:51:43.931045Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m179:[0m DSQ[2] slice_ns 5000000
+[2m2026-11-27T11:51:43.956871Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::libbpf_logger[0m[2m:[0m [2mrust/scx_utils/src/libbpf_logger.rs[0m[2m:[0m[2m11:[0m libbpf: struct_ops p2dq: member sub_cid_sched_updated not found in kernel, skipping it as it's set to zero
+
+[2m2026-11-27T11:51:43.956896Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::libbpf_logger[0m[2m:[0m [2mrust/scx_utils/src/libbpf_logger.rs[0m[2m:[0m[2m11:[0m libbpf: struct_ops p2dq: member sub_child_ecaps_updated not found in kernel, skipping it as it's set to zero
+
+[2m2026-11-27T11:51:44.163783Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq::energy[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/energy.rs[0m[2m:[0m[2m50:[0m Kernel energy model not available, using frequency-based estimates
+[2m2026-11-27T11:51:44.233538Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m339:[0m P2DQ scheduler started! Run `scx_p2dq --monitor` for metrics.
+direct/idle/keep 0/4/0
+	dsq same/migrate 1/2
+	enq cpu/llc/intr/mig 0/0/0/0
+	wake prev 0/llc/mig 0/0
+	pick2 select/dispatch 0/0
+	migrations llc/node 0/0
+	fork balance/same 0/0
+	exec balance/same 0/0
+direct/idle/keep 812/5531/0
+	dsq same/migrate 6283/68
+	enq cpu/llc/intr/mig 40/0/0/0
+	wake prev 0/llc/mig 9/0
+	pick2 select/dispatch 0/0
+	migrations llc/node 20/0
+	fork balance/same 2/0
+	exec balance/same 0/0
+direct/idle/keep 474/5219/0
+	dsq same/migrate 5410/287
+	enq cpu/llc/intr/mig 32/0/0/0
+	wake prev 0/llc/mig 2/0
+	pick2 select/dispatch 0/0
+	migrations llc/node 27/0
+	fork balance/same 0/0
+	exec balance/same 0/0
+direct/idle/keep 116/4583/0
+	dsq same/migrate 4410/298
+	enq cpu/llc/intr/mig 36/0/0/0
+	wake prev 0/llc/mig 12/0
+	pick2 select/dispatch 0/0
+	migrations llc/node 35/0
+	fork balance/same 3/0
+	exec balance/same 2/0
+direct/idle/keep 341/588499/0
+	dsq same/migrate 586571/2414
+	enq cpu/llc/intr/mig 39/1/0/0
+	wake prev 0/llc/mig 122/0
+	pick2 select/dispatch 0/0
+	migrations llc/node 285/0
+	fork balance/same 6/0
+	exec balance/same 4/0
+direct/idle/keep 174/718684/0
+	dsq same/migrate 716303/2593
+	enq cpu/llc/intr/mig 36/7/0/1
+	wake prev 3/llc/mig 88/0
+	pick2 select/dispatch 0/0
+	migrations llc/node 163/0
+	fork balance/same 9/0
+	exec balance/same 3/0
+direct/idle/keep 141/20902/0
+	dsq same/migrate 20692/1040
+	enq cpu/llc/intr/mig 1257/38/0/28
+	wake prev 4/llc/mig 13/0
+	pick2 select/dispatch 9/7
+	migrations llc/node 80/0
+	fork balance/same 26/0
+	exec balance/same 0/0
+direct/idle/keep 89/6516/0
+	dsq same/migrate 6075/541
+	enq cpu/llc/intr/mig 108/10/0/0
+	wake prev 0/llc/mig 10/0
+	pick2 select/dispatch 7/0
+	migrations llc/node 21/0
+	fork balance/same 6/0
+	exec balance/same 0/0
+direct/idle/keep 129/6433/0
+	dsq same/migrate 6062/532
+	enq cpu/llc/intr/mig 110/21/0/9
+	wake prev 0/llc/mig 8/0
+	pick2 select/dispatch 3/0
+	migrations llc/node 11/0
+	fork balance/same 10/0
+	exec balance/same 0/0
+direct/idle/keep 245/6831/0
+	dsq same/migrate 7091/746
+	enq cpu/llc/intr/mig 1371/5/0/0
+	wake prev 0/llc/mig 9/0
+	pick2 select/dispatch 1/0
+	migrations llc/node 40/0
+	fork balance/same 3/0
+	exec balance/same 0/0
+direct/idle/keep 115/5509/0
+	dsq same/migrate 5222/410
+	enq cpu/llc/intr/mig 114/6/0/3
+	wake prev 0/llc/mig 9/0
+	pick2 select/dispatch 3/0
+	migrations llc/node 11/0
+	fork balance/same 5/0
+	exec balance/same 0/0
+direct/idle/keep 115/5356/0
+	dsq same/migrate 5116/357
+	enq cpu/llc/intr/mig 107/1/0/0
+	wake prev 0/llc/mig 4/0
+	pick2 select/dispatch 6/0
+	migrations llc/node 10/0
+	fork balance/same 1/0
+	exec balance/same 0/0
+direct/idle/keep 212/6177/0
+	dsq same/migrate 6168/665
+	enq cpu/llc/intr/mig 835/10/0/2
+	wake prev 2/llc/mig 19/0
+	pick2 select/dispatch 5/1
+	migrations llc/node 27/0
+	fork balance/same 3/0
+	exec balance/same 0/0
+direct/idle/keep 112/6162/0
+	dsq same/migrate 6191/397
+	enq cpu/llc/intr/mig 579/5/0/0
+	wake prev 0/llc/mig 9/0
+	pick2 select/dispatch 5/0
+	migrations llc/node 14/0
+	fork balance/same 1/0
+	exec balance/same 0/0
+direct/idle/keep 104/5696/0
+	dsq same/migrate 5448/359
+	enq cpu/llc/intr/mig 110/5/0/1
+	wake prev 0/llc/mig 1/0
+	pick2 select/dispatch 3/0
+	migrations llc/node 6/0
+	fork balance/same 2/0
+	exec balance/same 0/0
+direct/idle/keep 109/5220/0
+	dsq same/migrate 4975/374
+	enq cpu/llc/intr/mig 107/14/0/3
+	wake prev 0/llc/mig 5/0
+	pick2 select/dispatch 3/1
+	migrations llc/node 8/0
+	fork balance/same 7/0
+	exec balance/same 0/0
+direct/idle/keep 250/6150/0
+	dsq same/migrate 6362/787
+	enq cpu/llc/intr/mig 1291/2/0/0
+	wake prev 0/llc/mig 13/0
+	pick2 select/dispatch 5/0
+	migrations llc/node 36/0
+	fork balance/same 2/0
+	exec balance/same 0/0
+direct/idle/keep 121/5657/0
+	dsq same/migrate 5350/430
+	enq cpu/llc/intr/mig 111/3/0/0
+	wake prev 0/llc/mig 7/0
+	pick2 select/dispatch 4/0
+	migrations llc/node 14/0
+	fork balance/same 3/0
+	exec balance/same 0/0
+direct/idle/keep 101/5676/0
+	dsq same/migrate 5393/389
+	enq cpu/llc/intr/mig 103/2/0/1
+	wake prev 0/llc/mig 5/0
+	pick2 select/dispatch 2/0
+	migrations llc/node 2/0
+	fork balance/same 3/0
+	exec balance/same 0/0
+direct/idle/keep 254/6193/0
+	dsq same/migrate 6513/693
+	enq cpu/llc/intr/mig 1338/4/0/0
+	wake prev 0/llc/mig 2/0
+	pick2 select/dispatch 5/0
+	migrations llc/node 33/0
+	fork balance/same 2/0
+	exec balance/same 0/0
+direct/idle/keep 94/5607/0
+	dsq same/migrate 5323/414
+	enq cpu/llc/intr/mig 106/19/0/8
+	wake prev 0/llc/mig 9/0
+	pick2 select/dispatch 4/3
+	migrations llc/node 11/0
+	fork balance/same 19/0
+	exec balance/same 0/0
+direct/idle/keep 110/5635/0
+	dsq same/migrate 5435/408
+	enq cpu/llc/intr/mig 104/62/0/30
+	wake prev 1/llc/mig 12/0
+	pick2 select/dispatch 5/5
+	migrations llc/node 19/0
+	fork balance/same 43/0
+	exec balance/same 0/0
+direct/idle/keep 222/6057/0
+	dsq same/migrate 6031/681
+	enq cpu/llc/intr/mig 888/1/0/1
+	wake prev 0/llc/mig 7/0
+	pick2 select/dispatch 3/0
+	migrations llc/node 23/0
+	fork balance/same 1/0
+	exec balance/same 0/0
+direct/idle/keep 128/5515/0
+	dsq same/migrate 5541/431
+	enq cpu/llc/intr/mig 527/12/0/4
+	wake prev 1/llc/mig 2/0
+	pick2 select/dispatch 1/3
+	migrations llc/node 1/0
+	fork balance/same 4/0
+	exec balance/same 0/0
+direct/idle/keep 99/5438/0
+	dsq same/migrate 5136/414
+	enq cpu/llc/intr/mig 97/10/0/2
+	wake prev 1/llc/mig 5/0
+	pick2 select/dispatch 4/1
+	migrations llc/node 10/0
+	fork balance/same 5/0
+	exec balance/same 0/0
+direct/idle/keep 96/5351/0
+	dsq same/migrate 5035/411
+	enq cpu/llc/intr/mig 110/0/0/0
+	wake prev 0/llc/mig 1/0
+	pick2 select/dispatch 1/0
+	migrations llc/node 5/0
+	fork balance/same 0/0
+	exec balance/same 0/0
+direct/idle/keep 248/7822/0
+	dsq same/migrate 9160/1418
+	enq cpu/llc/intr/mig 4088/82/0/54
+	wake prev 2/llc/mig 71/0
+	pick2 select/dispatch 6/6
+	migrations llc/node 32/0
+	fork balance/same 34/0
+	exec balance/same 0/0
+direct/idle/keep 124/5196/0
+	dsq same/migrate 4307/1150
+	enq cpu/llc/intr/mig 204/70/0/38
+	wake prev 0/llc/mig 61/0
+	pick2 select/dispatch 4/3
+	migrations llc/node 4/0
+	fork balance/same 39/0
+	exec balance/same 0/0
+direct/idle/keep 283/8484/0
+	dsq same/migrate 9977/1686
+	enq cpu/llc/intr/mig 4684/262/0/190
+	wake prev 4/llc/mig 97/0
+	pick2 select/dispatch 9/2
+	migrations llc/node 32/0
+	fork balance/same 102/0
+	exec balance/same 0/0
+direct/idle/keep 147/5313/0
+	dsq same/migrate 4663/1175
+	enq cpu/llc/intr/mig 229/190/0/165
+	wake prev 0/llc/mig 85/0
+	pick2 select/dispatch 3/5
+	migrations llc/node 6/0
+	fork balance/same 137/0
+	exec balance/same 0/0
+direct/idle/keep 277/7252/0
+	dsq same/migrate 8435/1598
+	enq cpu/llc/intr/mig 4142/32/0/13
+	wake prev 1/llc/mig 54/0
+	pick2 select/dispatch 5/3
+	migrations llc/node 29/0
+	fork balance/same 16/0
+	exec balance/same 0/0
+direct/idle/keep 127/5342/0
+	dsq same/migrate 4486/1158
+	enq cpu/llc/intr/mig 230/92/0/55
+	wake prev 0/llc/mig 86/0
+	pick2 select/dispatch 1/2
+	migrations llc/node 4/0
+	fork balance/same 62/0
+	exec balance/same 0/0
+direct/idle/keep 286/7703/0
+	dsq same/migrate 9092/1655
+	enq cpu/llc/intr/mig 4146/157/0/131
+	wake prev 1/llc/mig 93/0
+	pick2 select/dispatch 5/3
+	migrations llc/node 24/0
+	fork balance/same 96/0
+	exec balance/same 0/0
+direct/idle/keep 126/5392/0
+	dsq same/migrate 4809/1196
+	enq cpu/llc/intr/mig 217/257/0/209
+	wake prev 0/llc/mig 86/0
+	pick2 select/dispatch 4/8
+	migrations llc/node 10/0
+	fork balance/same 170/0
+	exec balance/same 0/0
+direct/idle/keep 282/7492/0
+	dsq same/migrate 8668/1634
+	enq cpu/llc/intr/mig 4266/39/0/24
+	wake prev 2/llc/mig 70/0
+	pick2 select/dispatch 4/4
+	migrations llc/node 25/0
+	fork balance/same 24/0
+	exec balance/same 0/0
+direct/idle/keep 128/5526/0
+	dsq same/migrate 5000/1183
+	enq cpu/llc/intr/mig 215/281/0/242
+	wake prev 4/llc/mig 84/0
+	pick2 select/dispatch 1/19
+	migrations llc/node 15/0
+	fork balance/same 167/0
+	exec balance/same 0/0
+direct/idle/keep 286/10638/0
+	dsq same/migrate 11917/1646
+	enq cpu/llc/intr/mig 7119/116/0/77
+	wake prev 1/llc/mig 110/0
+	pick2 select/dispatch 6/6
+	migrations llc/node 25/0
+	fork balance/same 54/0
+	exec balance/same 0/0
+direct/idle/keep 133/5228/0
+	dsq same/migrate 4428/1175
+	enq cpu/llc/intr/mig 210/122/0/99
+	wake prev 0/llc/mig 91/0
+	pick2 select/dispatch 3/4
+	migrations llc/node 4/0
+	fork balance/same 90/0
+	exec balance/same 0/0
+direct/idle/keep 921/7687/0
+	dsq same/migrate 14046/7249
+	enq cpu/llc/intr/mig 434/6845/0/4688
+	wake prev 47/llc/mig 198/0
+	pick2 select/dispatch 13/843
+	migrations llc/node 961/0
+	fork balance/same 2009/0
+	exec balance/same 1223/0
+direct/idle/keep 1694/5732/0
+	dsq same/migrate 22350/14871
+	enq cpu/llc/intr/mig 41/17473/0/12501
+	wake prev 32/llc/mig 243/0
+	pick2 select/dispatch 20/2243
+	migrations llc/node 2344/0
+	fork balance/same 5875/0
+	exec balance/same 2722/0
+direct/idle/keep 1613/4556/0
+	dsq same/migrate 21529/15531
+	enq cpu/llc/intr/mig 41/18681/0/13924
+	wake prev 36/llc/mig 187/0
+	pick2 select/dispatch 20/2271
+	migrations llc/node 2334/0
+	fork balance/same 7593/0
+	exec balance/same 2454/0
+direct/idle/keep 1626/4950/0
+	dsq same/migrate 21849/15545
+	enq cpu/llc/intr/mig 36/18258/0/13515
+	wake prev 25/llc/mig 178/0
+	pick2 select/dispatch 20/2246
+	migrations llc/node 2319/0
+	fork balance/same 7285/0
+	exec balance/same 2399/0
+direct/idle/keep 1551/5096/0
+	dsq same/migrate 22239/15602
+	enq cpu/llc/intr/mig 34/18398/0/13526
+	wake prev 29/llc/mig 185/0
+	pick2 select/dispatch 20/2167
+	migrations llc/node 2235/0
+	fork balance/same 7245/0
+	exec balance/same 2425/0
+direct/idle/keep 1560/4735/0
+	dsq same/migrate 21478/15442
+	enq cpu/llc/intr/mig 33/18071/0/13292
+	wake prev 29/llc/mig 181/0
+	pick2 select/dispatch 20/2124
+	migrations llc/node 2174/0
+	fork balance/same 7089/0
+	exec balance/same 2400/0
+direct/idle/keep 1588/4546/0
+	dsq same/migrate 21651/15685
+	enq cpu/llc/intr/mig 37/18521/0/13687
+	wake prev 24/llc/mig 176/0
+	pick2 select/dispatch 20/2243
+	migrations llc/node 2304/0
+	fork balance/same 7347/0
+	exec balance/same 2449/0
+direct/idle/keep 1597/4253/0
+	dsq same/migrate 21478/15688
+	enq cpu/llc/intr/mig 39/18676/0/13746
+	wake prev 19/llc/mig 154/0
+	pick2 select/dispatch 20/2180
+	migrations llc/node 2244/0
+	fork balance/same 7413/0
+	exec balance/same 2465/0
+direct/idle/keep 1653/4570/0
+	dsq same/migrate 21482/15521
+	enq cpu/llc/intr/mig 39/18133/0/13401
+	wake prev 14/llc/mig 184/0
+	pick2 select/dispatch 20/2114
+	migrations llc/node 2178/0
+	fork balance/same 7303/0
+	exec balance/same 2360/0
+direct/idle/keep 1576/4724/0
+	dsq same/migrate 21482/15485
+	enq cpu/llc/intr/mig 40/18152/0/13418
+	wake prev 23/llc/mig 185/0
+	pick2 select/dispatch 20/2293
+	migrations llc/node 2358/0
+	fork balance/same 7236/0
+	exec balance/same 2424/0
+direct/idle/keep 1541/4745/0
+	dsq same/migrate 21429/15465
+	enq cpu/llc/intr/mig 36/17981/0/13211
+	wake prev 17/llc/mig 190/0
+	pick2 select/dispatch 20/2169
+	migrations llc/node 2231/0
+	fork balance/same 7075/0
+	exec balance/same 2415/0
+direct/idle/keep 1602/4817/0
+	dsq same/migrate 21797/15617
+	enq cpu/llc/intr/mig 49/18312/0/13478
+	wake prev 20/llc/mig 171/0
+	pick2 select/dispatch 20/2290
+	migrations llc/node 2359/0
+	fork balance/same 7210/0
+	exec balance/same 2429/0
+direct/idle/keep 1600/4372/0
+	dsq same/migrate 21146/15388
+	enq cpu/llc/intr/mig 82/17790/0/13104
+	wake prev 18/llc/mig 186/0
+	pick2 select/dispatch 20/2185
+	migrations llc/node 2254/0
+	fork balance/same 7027/0
+	exec balance/same 2380/0
+direct/idle/keep 1578/7021/0
+	dsq same/migrate 21571/14361
+	enq cpu/llc/intr/mig 71/15399/0/10737
+	wake prev 37/llc/mig 249/0
+	pick2 select/dispatch 20/1887
+	migrations llc/node 2000/0
+	fork balance/same 5041/0
+	exec balance/same 2445/0
+direct/idle/keep 1601/6990/0
+	dsq same/migrate 22840/14669
+	enq cpu/llc/intr/mig 34/16120/0/11232
+	wake prev 43/llc/mig 274/0
+	pick2 select/dispatch 20/1990
+	migrations llc/node 2087/0
+	fork balance/same 5001/0
+	exec balance/same 2614/0
+direct/idle/keep 1580/4642/0
+	dsq same/migrate 21211/15304
+	enq cpu/llc/intr/mig 39/17538/0/12793
+	wake prev 22/llc/mig 177/0
+	pick2 select/dispatch 20/2076
+	migrations llc/node 2145/0
+	fork balance/same 6661/0
+	exec balance/same 2409/0
+direct/idle/keep 1547/4595/0
+	dsq same/migrate 21329/15381
+	enq cpu/llc/intr/mig 28/17551/0/12913
+	wake prev 34/llc/mig 162/0
+	pick2 select/dispatch 20/2004
+	migrations llc/node 2071/0
+	fork balance/same 6782/0
+	exec balance/same 2335/0
+direct/idle/keep 1499/4333/0
+	dsq same/migrate 20765/15318
+	enq cpu/llc/intr/mig 36/17334/0/12558
+	wake prev 37/llc/mig 178/0
+	pick2 select/dispatch 20/2103
+	migrations llc/node 2169/0
+	fork balance/same 6439/0
+	exec balance/same 2394/0
+direct/idle/keep 1568/4651/0
+	dsq same/migrate 21537/15369
+	enq cpu/llc/intr/mig 36/17612/0/12825
+	wake prev 32/llc/mig 147/0
+	pick2 select/dispatch 20/2104
+	migrations llc/node 2168/0
+	fork balance/same 6809/0
+	exec balance/same 2361/0
+direct/idle/keep 1529/4552/0
+	dsq same/migrate 21093/15306
+	enq cpu/llc/intr/mig 46/17354/0/12695
+	wake prev 31/llc/mig 180/0
+	pick2 select/dispatch 20/2127
+	migrations llc/node 2184/0
+	fork balance/same 6542/0
+	exec balance/same 2370/0
+direct/idle/keep 1514/4085/0
+	dsq same/migrate 20789/15269
+	enq cpu/llc/intr/mig 34/17446/0/12659
+	wake prev 27/llc/mig 175/0
+	pick2 select/dispatch 20/1982
+	migrations llc/node 2060/0
+	fork balance/same 6603/0
+	exec balance/same 2386/0
+direct/idle/keep 1534/5191/0
+	dsq same/migrate 21264/15197
+	enq cpu/llc/intr/mig 41/16931/0/12285
+	wake prev 36/llc/mig 159/0
+	pick2 select/dispatch 20/2006
+	migrations llc/node 2080/0
+	fork balance/same 6378/0
+	exec balance/same 2340/0
+direct/idle/keep 1569/5097/0
+	dsq same/migrate 21448/15193
+	enq cpu/llc/intr/mig 39/17071/0/12357
+	wake prev 28/llc/mig 197/0
+	pick2 select/dispatch 20/2133
+	migrations llc/node 2197/0
+	fork balance/same 6344/0
+	exec balance/same 2345/0
+direct/idle/keep 1576/4702/0
+	dsq same/migrate 21494/15387
+	enq cpu/llc/intr/mig 35/17381/0/12688
+	wake prev 37/llc/mig 177/0
+	pick2 select/dispatch 21/2146
+	migrations llc/node 2222/0
+	fork balance/same 6462/0
+	exec balance/same 2357/0
+direct/idle/keep 1551/5332/0
+	dsq same/migrate 21383/15110
+	enq cpu/llc/intr/mig 40/16720/0/12105
+	wake prev 20/llc/mig 203/0
+	pick2 select/dispatch 20/2031
+	migrations llc/node 2104/0
+	fork balance/same 6246/0
+	exec balance/same 2316/0
+direct/idle/keep 1578/4684/0
+	dsq same/migrate 20989/15226
+	enq cpu/llc/intr/mig 82/17005/0/12360
+	wake prev 30/llc/mig 178/0
+	pick2 select/dispatch 20/1994
+	migrations llc/node 2065/0
+	fork balance/same 6369/0
+	exec balance/same 2325/0
+direct/idle/keep 1544/6138/0
+	dsq same/migrate 21244/14343
+	enq cpu/llc/intr/mig 67/15623/0/11022
+	wake prev 30/llc/mig 209/0
+	pick2 select/dispatch 20/1910
+	migrations llc/node 2035/0
+	fork balance/same 5151/0
+	exec balance/same 2431/0
+direct/idle/keep 1690/7319/0
+	dsq same/migrate 23507/14798
+	enq cpu/llc/intr/mig 42/16928/0/12031
+	wake prev 38/llc/mig 287/0
+	pick2 select/dispatch 20/2174
+	migrations llc/node 2284/0
+	fork balance/same 5594/0
+	exec balance/same 2726/0
+direct/idle/keep 1651/4759/0
+	dsq same/migrate 21985/15178
+	enq cpu/llc/intr/mig 39/19063/0/14230
+	wake prev 30/llc/mig 169/0
+	pick2 select/dispatch 20/2240
+	migrations llc/node 2295/0
+	fork balance/same 8064/0
+	exec balance/same 2408/0
+direct/idle/keep 1641/4656/0
+	dsq same/migrate 22032/15466
+	enq cpu/llc/intr/mig 43/18848/0/13920
+	wake prev 32/llc/mig 175/0
+	pick2 select/dispatch 20/2271
+	migrations llc/node 2323/0
+	fork balance/same 7630/0
+	exec balance/same 2455/0
+direct/idle/keep 1628/5373/0
+	dsq same/migrate 22671/15604
+	enq cpu/llc/intr/mig 36/18630/0/13940
+	wake prev 28/llc/mig 219/0
+	pick2 select/dispatch 20/2162
+	migrations llc/node 2231/0
+	fork balance/same 7700/0
+	exec balance/same 2431/0
+direct/idle/keep 1608/5477/0
+	dsq same/migrate 22043/15520
+	enq cpu/llc/intr/mig 48/18083/0/13348
+	wake prev 38/llc/mig 193/0
+	pick2 select/dispatch 20/2171
+	migrations llc/node 2244/0
+	fork balance/same 7258/0
+	exec balance/same 2414/0
+direct/idle/keep 1551/5358/0
+	dsq same/migrate 22194/15492
+	enq cpu/llc/intr/mig 44/18266/0/13318
+	wake prev 33/llc/mig 182/0
+	pick2 select/dispatch 20/2183
+	migrations llc/node 2245/0
+	fork balance/same 7265/0
+	exec balance/same 2433/0
+direct/idle/keep 1599/4619/0
+	dsq same/migrate 21482/15418
+	enq cpu/llc/intr/mig 44/18136/0/13425
+	wake prev 16/llc/mig 181/0
+	pick2 select/dispatch 20/2181
+	migrations llc/node 2247/0
+	fork balance/same 7226/0
+	exec balance/same 2365/0
+direct/idle/keep 1555/4661/0
+	dsq same/migrate 21432/15416
+	enq cpu/llc/intr/mig 38/17964/0/13209
+	wake prev 26/llc/mig 164/0
+	pick2 select/dispatch 20/2079
+	migrations llc/node 2144/0
+	fork balance/same 7035/0
+	exec balance/same 2396/0
+direct/idle/keep 1586/4926/0
+	dsq same/migrate 21614/15521
+	enq cpu/llc/intr/mig 39/18001/0/13099
+	wake prev 35/llc/mig 176/0
+	pick2 select/dispatch 20/2059
+	migrations llc/node 2122/0
+	fork balance/same 6991/0
+	exec balance/same 2379/0
+direct/idle/keep 1602/4243/0
+	dsq same/migrate 21539/15395
+	enq cpu/llc/intr/mig 42/18341/0/13577
+	wake prev 23/llc/mig 167/0
+	pick2 select/dispatch 20/2127
+	migrations llc/node 2179/0
+	fork balance/same 7336/0
+	exec balance/same 2359/0
+direct/idle/keep 1562/5255/0
+	dsq same/migrate 21939/15338
+	enq cpu/llc/intr/mig 38/17846/0/12964
+	wake prev 29/llc/mig 196/0
+	pick2 select/dispatch 20/2158
+	migrations llc/node 2210/0
+	fork balance/same 6932/0
+	exec balance/same 2387/0
+direct/idle/keep 1590/4985/0
+	dsq same/migrate 21404/15387
+	enq cpu/llc/intr/mig 95/17602/0/12851
+	wake prev 31/llc/mig 202/0
+	pick2 select/dispatch 20/2110
+	migrations llc/node 2190/0
+	fork balance/same 6849/0
+	exec balance/same 2347/0
+direct/idle/keep 1586/6865/0
+	dsq same/migrate 21766/14480
+	enq cpu/llc/intr/mig 78/15990/0/11498
+	wake prev 32/llc/mig 226/0
+	pick2 select/dispatch 20/1938
+	migrations llc/node 2058/0
+	fork balance/same 5733/0
+	exec balance/same 2376/0
+direct/idle/keep 1737/6864/0
+	dsq same/migrate 23324/14899
+	enq cpu/llc/intr/mig 34/17308/0/12267
+	wake prev 28/llc/mig 242/0
+	pick2 select/dispatch 20/2147
+	migrations llc/node 2245/0
+	fork balance/same 5544/0
+	exec balance/same 2780/0
+direct/idle/keep 1642/4696/0
+	dsq same/migrate 21711/15416
+	enq cpu/llc/intr/mig 40/18571/0/13728
+	wake prev 21/llc/mig 171/0
+	pick2 select/dispatch 20/2376
+	migrations llc/node 2426/0
+	fork balance/same 7485/0
+	exec balance/same 2450/0
+direct/idle/keep 1622/5350/0
+	dsq same/migrate 21944/15559
+	enq cpu/llc/intr/mig 38/18143/0/13405
+	wake prev 20/llc/mig 203/0
+	pick2 select/dispatch 20/2121
+	migrations llc/node 2179/0
+	fork balance/same 7315/0
+	exec balance/same 2436/0
+direct/idle/keep 1598/4700/0
+	dsq same/migrate 22180/15720
+	enq cpu/llc/intr/mig 37/19017/0/14096
+	wake prev 30/llc/mig 141/0
+	pick2 select/dispatch 20/2220
+	migrations llc/node 2278/0
+	fork balance/same 7642/0
+	exec balance/same 2495/0
+direct/idle/keep 1571/5257/0
+	dsq same/migrate 21856/15507
+	enq cpu/llc/intr/mig 36/18134/0/13353
+	wake prev 28/llc/mig 197/0
+	pick2 select/dispatch 20/2128
+	migrations llc/node 2202/0
+	fork balance/same 7244/0
+	exec balance/same 2415/0
+direct/idle/keep 1625/5164/0
+	dsq same/migrate 21943/15610
+	enq cpu/llc/intr/mig 35/18379/0/13630
+	wake prev 16/llc/mig 205/0
+	pick2 select/dispatch 20/2218
+	migrations llc/node 2282/0
+	fork balance/same 7458/0
+	exec balance/same 2426/0
+direct/idle/keep 1567/5068/0
+	dsq same/migrate 21429/15413
+	enq cpu/llc/intr/mig 35/17943/0/13079
+	wake prev 28/llc/mig 201/0
+	pick2 select/dispatch 20/2168
+	migrations llc/node 2241/0
+	fork balance/same 7097/0
+	exec balance/same 2379/0
+direct/idle/keep 1606/4756/0
+	dsq same/migrate 21789/15609
+	enq cpu/llc/intr/mig 37/18542/0/13691
+	wake prev 32/llc/mig 186/0
+	pick2 select/dispatch 20/2175
+	migrations llc/node 2243/0
+	fork balance/same 7445/0
+	exec balance/same 2445/0
+direct/idle/keep 1548/5071/0
+	dsq same/migrate 21883/15439
+	enq cpu/llc/intr/mig 35/18348/0/13490
+	wake prev 27/llc/mig 189/0
+	pick2 select/dispatch 20/2233
+	migrations llc/node 2295/0
+	fork balance/same 7489/0
+	exec balance/same 2368/0
+direct/idle/keep 1573/5085/0
+	dsq same/migrate 22019/15627
+	enq cpu/llc/intr/mig 39/18530/0/13712
+	wake prev 27/llc/mig 200/0
+	pick2 select/dispatch 20/2250
+	migrations llc/node 2307/0
+	fork balance/same 7438/0
+	exec balance/same 2397/0
+direct/idle/keep 1614/4747/0
+	dsq same/migrate 21694/15607
+	enq cpu/llc/intr/mig 45/18557/0/13815
+	wake prev 19/llc/mig 177/0
+	pick2 select/dispatch 20/2152
+	migrations llc/node 2203/0
+	fork balance/same 7584/0
+	exec balance/same 2433/0
+direct/idle/keep 1593/4894/0
+	dsq same/migrate 21565/15530
+	enq cpu/llc/intr/mig 87/18224/0/13317
+	wake prev 26/llc/mig 171/0
+	pick2 select/dispatch 20/2180
+	migrations llc/node 2273/0
+	fork balance/same 7373/0
+	exec balance/same 2376/0
+direct/idle/keep 1567/5893/0
+	dsq same/migrate 20844/14409
+	enq cpu/llc/intr/mig 66/16247/0/11758
+	wake prev 24/llc/mig 221/0
+	pick2 select/dispatch 19/1933
+	migrations llc/node 2036/0
+	fork balance/same 6196/0
+	exec balance/same 2259/0
+direct/idle/keep 1669/6748/0
+	dsq same/migrate 22754/14647
+	enq cpu/llc/intr/mig 40/16701/0/11628
+	wake prev 43/llc/mig 276/0
+	pick2 select/dispatch 20/2030
+	migrations llc/node 2138/0
+	fork balance/same 4997/0
+	exec balance/same 2767/0
+direct/idle/keep 1573/4556/0
+	dsq same/migrate 21438/15315
+	enq cpu/llc/intr/mig 32/18353/0/13552
+	wake prev 36/llc/mig 187/0
+	pick2 select/dispatch 20/2186
+	migrations llc/node 2252/0
+	fork balance/same 7490/0
+	exec balance/same 2386/0
+direct/idle/keep 1577/4847/0
+	dsq same/migrate 21893/15464
+	enq cpu/llc/intr/mig 33/18365/0/13480
+	wake prev 32/llc/mig 169/0
+	pick2 select/dispatch 20/2351
+	migrations llc/node 2399/0
+	fork balance/same 7221/0
+	exec balance/same 2446/0
+direct/idle/keep 1627/5176/0
+	dsq same/migrate 22101/15468
+	enq cpu/llc/intr/mig 49/18319/0/13527
+	wake prev 34/llc/mig 198/0
+	pick2 select/dispatch 20/2223
+	migrations llc/node 2278/0
+	fork balance/same 7356/0
+	exec balance/same 2402/0
+direct/idle/keep 1563/4557/0
+	dsq same/migrate 21310/15538
+	enq cpu/llc/intr/mig 38/18352/0/13646
+	wake prev 14/llc/mig 189/0
+	pick2 select/dispatch 20/2244
+	migrations llc/node 2306/0
+	fork balance/same 7441/0
+	exec balance/same 2406/0
+direct/idle/keep 1614/4784/0
+	dsq same/migrate 21894/15529
+	enq cpu/llc/intr/mig 41/18579/0/13701
+	wake prev 21/llc/mig 176/0
+	pick2 select/dispatch 20/2078
+	migrations llc/node 2147/0
+	fork balance/same 7449/0
+	exec balance/same 2441/0
+direct/idle/keep 1585/4467/0
+	dsq same/migrate 21325/15651
+	enq cpu/llc/intr/mig 41/18557/0/13742
+	wake prev 27/llc/mig 174/0
+	pick2 select/dispatch 20/2229
+	migrations llc/node 2268/0
+	fork balance/same 7454/0
+	exec balance/same 2439/0
+direct/idle/keep 1575/4641/0
+	dsq same/migrate 21541/15619
+	enq cpu/llc/intr/mig 39/18568/0/13738
+	wake prev 27/llc/mig 163/0
+	pick2 select/dispatch 20/2204
+	migrations llc/node 2274/0
+	fork balance/same 7510/0
+	exec balance/same 2434/0
+direct/idle/keep 1598/4968/0
+	dsq same/migrate 22075/15524
+	enq cpu/llc/intr/mig 41/18476/0/13610
+	wake prev 17/llc/mig 194/0
+	pick2 select/dispatch 20/2185
+	migrations llc/node 2246/0
+	fork balance/same 7301/0
+	exec balance/same 2453/0
+direct/idle/keep 1541/4666/0
+	dsq same/migrate 21423/15443
+	enq cpu/llc/intr/mig 43/18404/0/13642
+	wake prev 17/llc/mig 157/0
+	pick2 select/dispatch 20/2344
+	migrations llc/node 2420/0
+	fork balance/same 7454/0
+	exec balance/same 2395/0
+direct/idle/keep 1590/5087/0
+	dsq same/migrate 21664/15554
+	enq cpu/llc/intr/mig 46/18209/0/13364
+	wake prev 29/llc/mig 188/0
+	pick2 select/dispatch 20/2171
+	migrations llc/node 2225/0
+	fork balance/same 7156/0
+	exec balance/same 2436/0
+direct/idle/keep 1624/4799/0
+	dsq same/migrate 21539/15453
+	enq cpu/llc/intr/mig 87/18199/0/13323
+	wake prev 29/llc/mig 193/0
+	pick2 select/dispatch 20/2186
+	migrations llc/node 2257/0
+	fork balance/same 7260/0
+	exec balance/same 2390/0
+direct/idle/keep 1616/6555/0
+	dsq same/migrate 21377/14692
+	enq cpu/llc/intr/mig 83/16365/0/11927
+	wake prev 36/llc/mig 221/0
+	pick2 select/dispatch 20/2003
+	migrations llc/node 2108/0
+	fork balance/same 6254/0
+	exec balance/same 2329/0
+direct/idle/keep 1673/7570/0
+	dsq same/migrate 23481/14602
+	enq cpu/llc/intr/mig 45/16388/0/11442
+	wake prev 58/llc/mig 326/0
+	pick2 select/dispatch 20/2113
+	migrations llc/node 2230/0
+	fork balance/same 4781/0
+	exec balance/same 2851/0
+direct/idle/keep 1590/4254/0
+	dsq same/migrate 21666/15543
+	enq cpu/llc/intr/mig 35/19008/0/14065
+	wake prev 30/llc/mig 180/0
+	pick2 select/dispatch 20/2223
+	migrations llc/node 2289/0
+	fork balance/same 7659/0
+	exec balance/same 2493/0
+direct/idle/keep 1560/4934/0
+	dsq same/migrate 21442/15366
+	enq cpu/llc/intr/mig 39/17993/0/13288
+	wake prev 30/llc/mig 165/0
+	pick2 select/dispatch 20/2138
+	migrations llc/node 2198/0
+	fork balance/same 7188/0
+	exec balance/same 2392/0
+direct/idle/keep 1628/5124/0
+	dsq same/migrate 21826/15442
+	enq cpu/llc/intr/mig 34/18180/0/13441
+	wake prev 28/llc/mig 195/0
+	pick2 select/dispatch 20/2164
+	migrations llc/node 2221/0
+	fork balance/same 7370/0
+	exec balance/same 2363/0
+direct/idle/keep 1520/4943/0
+	dsq same/migrate 21676/15505
+	enq cpu/llc/intr/mig 37/18282/0/13543
+	wake prev 20/llc/mig 180/0
+	pick2 select/dispatch 21/2144
+	migrations llc/node 2210/0
+	fork balance/same 7366/0
+	exec balance/same 2399/0
+direct/idle/keep 1595/4817/0
+	dsq same/migrate 21797/15511
+	enq cpu/llc/intr/mig 41/18517/0/13777
+	wake prev 34/llc/mig 166/0
+	pick2 select/dispatch 20/2203
+	migrations llc/node 2270/0
+	fork balance/same 7502/0
+	exec balance/same 2422/0
+direct/idle/keep 1568/4742/0
+	dsq same/migrate 21735/15552
+	enq cpu/llc/intr/mig 43/18414/0/13624
+	wake prev 24/llc/mig 183/0
+	pick2 select/dispatch 20/2251
+	migrations llc/node 2301/0
+	fork balance/same 7441/0
+	exec balance/same 2453/0
+direct/idle/keep 1589/5139/0
+	dsq same/migrate 22252/15485
+	enq cpu/llc/intr/mig 37/18433/0/13667
+	wake prev 27/llc/mig 175/0
+	pick2 select/dispatch 20/2313
+	migrations llc/node 2374/0
+	fork balance/same 7459/0
+	exec balance/same 2400/0
+direct/idle/keep 1535/4812/0
+	dsq same/migrate 21513/15398
+	enq cpu/llc/intr/mig 39/18110/0/13326
+	wake prev 26/llc/mig 192/0
+	pick2 select/dispatch 20/2168
+	migrations llc/node 2234/0
+	fork balance/same 7295/0
+	exec balance/same 2415/0
+direct/idle/keep 1555/4928/0
+	dsq same/migrate 21432/15406
+	enq cpu/llc/intr/mig 38/17818/0/13000
+	wake prev 25/llc/mig 201/0
+	pick2 select/dispatch 19/2136
+	migrations llc/node 2205/0
+	fork balance/same 6883/0
+	exec balance/same 2355/0
+direct/idle/keep 1572/4830/0
+	dsq same/migrate 21202/15271
+	enq cpu/llc/intr/mig 43/17566/0/12754
+	wake prev 24/llc/mig 202/0
+	pick2 select/dispatch 21/2095
+	migrations llc/node 2165/0
+	fork balance/same 6750/0
+	exec balance/same 2328/0
+direct/idle/keep 1586/4898/0
+	dsq same/migrate 21319/15362
+	enq cpu/llc/intr/mig 87/17613/0/12846
+	wake prev 25/llc/mig 177/0
+	pick2 select/dispatch 20/2169
+	migrations llc/node 2238/0
+	fork balance/same 6825/0
+	exec balance/same 2333/0
+direct/idle/keep 1463/4910/0
+	dsq same/migrate 19682/13969
+	enq cpu/llc/intr/mig 42/15909/0/11685
+	wake prev 23/llc/mig 143/0
+	pick2 select/dispatch 20/1825
+	migrations llc/node 1876/0
+	fork balance/same 6096/0
+	exec balance/same 2181/0
+direct/idle/keep 139/4789/0
+	dsq same/migrate 4612/321
+	enq cpu/llc/intr/mig 47/1/0/0
+	wake prev 0/llc/mig 8/0
+	pick2 select/dispatch 6/0
+	migrations llc/node 8/0
+	fork balance/same 4/0
+	exec balance/same 0/0
+direct/idle/keep 129/6929/0
+	dsq same/migrate 6328/740
+	enq cpu/llc/intr/mig 46/8/0/0
+	wake prev 1/llc/mig 15/0
+	pick2 select/dispatch 6/0
+	migrations llc/node 13/0
+	fork balance/same 8/0
+	exec balance/same 0/0
+direct/idle/keep 118/5015/0
+	dsq same/migrate 4833/299
+	enq cpu/llc/intr/mig 52/0/0/0
+	wake prev 0/llc/mig 4/0
+	pick2 select/dispatch 2/0
+	migrations llc/node 3/0
+	fork balance/same 1/0
+	exec balance/same 0/0
+direct/idle/keep 171/3811/0
+	dsq same/migrate 3729/253
+	enq cpu/llc/intr/mig 37/0/0/0
+	wake prev 0/llc/mig 4/0
+	pick2 select/dispatch 2/0
+	migrations llc/node 4/0
+	fork balance/same 0/0
+	exec balance/same 0/0
+EXIT: unregistered from user space
+[2m2026-11-27T12:01:47.317308Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m347:[0m Unregister scx_p2dq scheduler

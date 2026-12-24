@@ -1,0 +1,5 @@
+laptop_p2dq_virtllc_safe_p2dq_r1: p99=6008us rps=128 fio=589000 cache-miss=5382788551 mig=126534
+laptop_p2dq_virtllc_safe_p2dq_r2: p99=4456us rps=312 fio=859000 cache-miss=3618606044 mig=85888
+laptop_p2dq_virtllc_safe_p2dq_r3: p99=3068us rps=220 fio=668000 cache-miss=5176888044 mig=127932
+laptop_p2dq_virtllc_safe_p2dq_r4: p99=6216us rps=125 fio=1197000 cache-miss=2798084174 mig=58827
+laptop_p2dq_virtllc_safe_p2dq_r5: p99=150us rps=875 fio=354000 cache-miss=2012375978 mig=52988

@@ -1,0 +1,2559 @@
+15:04:30 [0m[34m[INFO] [0mRunning scx_rusty (build ID: 1.1.4 x86_64-unknown-linux-gnu)
+15:04:30 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+15:04:30 [0m[34m[INFO] [0mNODE[00] mask= fff
+15:04:30 [0m[34m[INFO] [0m DOM[00] mask= 1c7
+15:04:30 [0m[34m[INFO] [0m DOM[01] mask= e38
+15:04:30 [0m[34m[INFO] [0mlibbpf: struct_ops rusty: member sub_cid_sched_updated not found in kernel, skipping it as it's set to zero
+
+15:04:30 [0m[34m[INFO] [0mlibbpf: struct_ops rusty: member sub_child_ecaps_updated not found in kernel, skipping it as it's set to zero
+
+15:04:30 [0m[33m[WARN] [0mlibbpf: map 'rusty': BPF map skeleton link is uninitialized
+
+15:04:30 [0m[34m[INFO] [0mRusty scheduler started! Run `scx_rusty --monitor` for metrics.
+###### Fri, 27 Nov 2026 15:04:31 +0530, load balance @  -726.6ms ######
+cpu=   0.00 load=   -0.00 mig=0 task_err=0 time_used= 0.0ms
+tot=      4 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle=100.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.00 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 0.00 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 0.00 dl_preset= 0.00
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+###### Fri, 27 Nov 2026 15:04:36 +0530, load balance @ -1726.5ms ######
+cpu=   0.70 load=    0.11 mig=0 task_err=0 time_used= 2.6ms
+tot=   5312 sync_prev_idle= 4.93 wsync= 3.16
+prev_idle=66.23 greedy_idle=14.51 pin= 0.00
+dir= 2.75 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 8.41 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.02
+dl_clamp= 6.21 dl_preset= 2.20
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.11 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.06 imbal=  -0.00 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  +0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:04:41 +0530, load balance @  -726.9ms ######
+cpu=   0.43 load=    0.07 mig=0 task_err=0 time_used= 2.6ms
+tot=   2876 sync_prev_idle= 1.39 wsync= 1.84
+prev_idle=73.54 greedy_idle= 2.71 pin= 0.00
+dir=15.37 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.15 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.89 dl_preset= 2.26
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.07 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:04:46 +0530, load balance @ -1727.4ms ######
+cpu=   0.72 load=    0.11 mig=0 task_err=0 time_used= 2.7ms
+tot=   4748 sync_prev_idle= 8.68 wsync= 3.33
+prev_idle=78.45 greedy_idle= 2.91 pin= 0.00
+dir= 3.24 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 3.39 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 1.79 dl_preset= 1.60
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.11 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  -0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:04:51 +0530, load balance @  -728.0ms ######
+cpu=   0.80 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   4046 sync_prev_idle=12.90 wsync= 2.03
+prev_idle=74.72 greedy_idle= 1.71 pin= 0.00
+dir= 4.30 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 4.35 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 1.78 dl_preset= 2.57
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.03 imbal=  -0.00 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:04:56 +0530, load balance @ -1728.6ms ######
+cpu=   0.59 load=    0.10 mig=0 task_err=0 time_used= 2.6ms
+tot=   4567 sync_prev_idle=14.67 wsync= 1.14
+prev_idle=74.32 greedy_idle= 4.36 pin= 0.00
+dir= 2.39 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 3.13 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.86 dl_preset= 1.27
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.10 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  -0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:01 +0530, load balance @  -729.0ms ######
+cpu=   0.67 load=    0.16 mig=0 task_err=0 time_used= 2.7ms
+tot=   4922 sync_prev_idle= 8.66 wsync= 2.15
+prev_idle=72.92 greedy_idle= 3.43 pin= 0.00
+dir= 9.39 dir_greedy= 0.00 dir_greedy_far= 0.02
+dsq= 3.43 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 1.91 dl_preset= 1.52
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.16 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.09 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.07 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:06 +0530, load balance @ -1729.4ms ######
+cpu=   0.50 load=    0.08 mig=0 task_err=0 time_used= 2.6ms
+tot=   3897 sync_prev_idle= 7.44 wsync= 4.39
+prev_idle=71.85 greedy_idle= 2.72 pin= 0.00
+dir= 9.98 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 3.62 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.49 dl_preset= 2.13
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.08 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.04 imbal=  -0.00 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:11 +0530, load balance @  -729.8ms ######
+cpu=   0.62 load=    0.13 mig=0 task_err=0 time_used= 2.5ms
+tot=   3644 sync_prev_idle= 6.28 wsync= 0.63
+prev_idle=70.58 greedy_idle= 1.26 pin= 0.00
+dir=17.15 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 4.09 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 1.73 dl_preset= 2.36
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.13 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.05 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.07 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:16 +0530, load balance @ -1730.1ms ######
+cpu=   0.40 load=    0.07 mig=0 task_err=0 time_used= 2.5ms
+tot=   3383 sync_prev_idle= 0.77 wsync= 0.68
+prev_idle=71.15 greedy_idle= 2.31 pin= 0.00
+dir=20.54 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 4.55 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.06 rep= 0.00
+dl_clamp= 1.86 dl_preset= 2.69
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.07 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:21 +0530, load balance @  -730.5ms ######
+cpu=   0.72 load=    0.13 mig=0 task_err=0 time_used= 2.6ms
+tot=   3899 sync_prev_idle= 3.28 wsync= 1.21
+prev_idle=67.27 greedy_idle= 1.82 pin= 0.00
+dir=22.78 dir_greedy= 0.03 dir_greedy_far= 0.03
+dsq= 3.59 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.56 dl_preset= 2.03
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.13 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.07 imbal=  +0.00 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  -0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:26 +0530, load balance @ -1730.9ms ######
+cpu=   0.45 load=    0.08 mig=0 task_err=0 time_used= 2.5ms
+tot=   3351 sync_prev_idle= 5.55 wsync= 0.60
+prev_idle=70.64 greedy_idle= 1.67 pin= 0.00
+dir=17.01 dir_greedy= 0.03 dir_greedy_far= 0.00
+dsq= 4.51 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 1.73 dl_preset= 2.78
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.08 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.03 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:31 +0530, load balance @  -731.3ms ######
+cpu=   0.42 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   3854 sync_prev_idle= 7.37 wsync= 0.91
+prev_idle=68.11 greedy_idle= 2.46 pin= 0.00
+dir=16.81 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 4.33 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 1.76 dl_preset= 2.57
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:36 +0530, load balance @ -1731.9ms ######
+cpu=   0.38 load=    0.06 mig=0 task_err=0 time_used= 2.4ms
+tot=   2912 sync_prev_idle= 7.55 wsync= 1.96
+prev_idle=71.26 greedy_idle= 3.23 pin= 0.00
+dir=10.78 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.22 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 1.89 dl_preset= 3.33
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:41 +0530, load balance @  -732.3ms ######
+cpu=   0.40 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2025 sync_prev_idle= 0.15 wsync= 0.99
+prev_idle=79.11 greedy_idle= 3.46 pin= 0.00
+dir= 8.74 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.56 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.72 dl_preset= 4.84
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:46 +0530, load balance @ -1732.7ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1608 sync_prev_idle= 0.37 wsync= 1.68
+prev_idle=84.83 greedy_idle= 4.54 pin= 0.00
+dir= 1.31 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.28 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 3.48 dl_preset= 3.79
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:51 +0530, load balance @  -733.0ms ######
+cpu=   0.37 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   1984 sync_prev_idle= 9.02 wsync= 1.56
+prev_idle=75.35 greedy_idle= 4.74 pin= 0.00
+dir= 1.92 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.41 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.10 rep= 0.00
+dl_clamp= 3.18 dl_preset= 4.23
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:05:56 +0530, load balance @ -1733.4ms ######
+cpu=   0.45 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   2013 sync_prev_idle=10.23 wsync= 1.54
+prev_idle=76.55 greedy_idle= 4.07 pin= 0.00
+dir= 1.89 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.71 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.10 rep= 0.00
+dl_clamp= 2.38 dl_preset= 3.33
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:01 +0530, load balance @  -733.8ms ######
+cpu=   0.38 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   1932 sync_prev_idle= 1.09 wsync= 0.72
+prev_idle=79.40 greedy_idle= 2.54 pin= 0.00
+dir= 8.07 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 8.18 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.74 dl_preset= 5.43
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.02 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.02 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:06 +0530, load balance @ -1734.2ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1682 sync_prev_idle= 1.49 wsync= 1.55
+prev_idle=83.65 greedy_idle= 4.64 pin= 0.00
+dir= 1.31 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.37 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.06 rep= 0.00
+dl_clamp= 3.09 dl_preset= 4.28
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:11 +0530, load balance @  -734.7ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1768 sync_prev_idle= 0.85 wsync= 1.07
+prev_idle=81.90 greedy_idle= 4.24 pin= 0.00
+dir= 4.69 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.24 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.06 rep= 0.00
+dl_clamp= 3.11 dl_preset= 4.13
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:16 +0530, load balance @ -1735.1ms ######
+cpu=   0.40 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1667 sync_prev_idle= 0.90 wsync= 1.14
+prev_idle=84.52 greedy_idle= 5.58 pin= 0.00
+dir= 1.44 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.42 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.06 rep= 0.00
+dl_clamp= 2.76 dl_preset= 3.66
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:21 +0530, load balance @  -735.5ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2242 sync_prev_idle=11.37 wsync= 1.47
+prev_idle=73.60 greedy_idle= 4.50 pin= 0.00
+dir= 2.19 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.87 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.59 dl_preset= 4.28
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:26 +0530, load balance @ -1735.9ms ######
+cpu=   0.33 load=    0.04 mig=0 task_err=0 time_used= 2.4ms
+tot=   1984 sync_prev_idle= 9.43 wsync= 1.26
+prev_idle=77.12 greedy_idle= 4.33 pin= 0.00
+dir= 1.51 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.35 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.57 dl_preset= 3.78
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:31 +0530, load balance @  -736.3ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2215 sync_prev_idle= 8.85 wsync= 0.77
+prev_idle=74.99 greedy_idle= 4.06 pin= 0.00
+dir= 5.15 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.19 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.35 dl_preset= 3.84
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:36 +0530, load balance @ -1736.7ms ######
+cpu=   0.40 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1995 sync_prev_idle=10.18 wsync= 1.15
+prev_idle=75.34 greedy_idle= 4.21 pin= 0.00
+dir= 1.60 dir_greedy= 0.00 dir_greedy_far= 0.05
+dsq= 7.47 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.56 dl_preset= 4.91
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:41 +0530, load balance @  -737.2ms ######
+cpu=   0.33 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2115 sync_prev_idle= 9.17 wsync= 0.76
+prev_idle=73.95 greedy_idle= 6.48 pin= 0.00
+dir= 3.31 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.34 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.09 rep= 0.00
+dl_clamp= 2.65 dl_preset= 3.69
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:46 +0530, load balance @ -1737.7ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1745 sync_prev_idle= 0.86 wsync= 1.09
+prev_idle=84.13 greedy_idle= 5.04 pin= 0.00
+dir= 2.01 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.88 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.11 rep= 0.00
+dl_clamp= 3.04 dl_preset= 3.84
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:51 +0530, load balance @  -738.0ms ######
+cpu=   0.40 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2076 sync_prev_idle=10.16 wsync= 1.59
+prev_idle=75.77 greedy_idle= 3.81 pin= 0.00
+dir= 1.01 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.66 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 3.03 dl_preset= 4.62
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:06:56 +0530, load balance @ -1738.4ms ######
+cpu=   0.38 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1890 sync_prev_idle=10.37 wsync= 0.74
+prev_idle=78.47 greedy_idle= 3.60 pin= 0.00
+dir= 1.27 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.56 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.38 dl_preset= 3.17
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:01 +0530, load balance @  -738.8ms ######
+cpu=   0.67 load=    0.12 mig=0 task_err=0 time_used= 2.6ms
+tot=   2511 sync_prev_idle= 8.92 wsync= 0.88
+prev_idle=74.35 greedy_idle= 2.79 pin= 0.00
+dir= 7.37 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.69 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.04 rep= 0.00
+dl_clamp= 2.31 dl_preset= 3.39
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.12 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.03 imbal=  -0.03 delta=  +0.00
+   DOM[01] load=  0.09 imbal=  +0.03 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:06 +0530, load balance @ -1739.1ms ######
+cpu=   0.40 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   2103 sync_prev_idle= 9.22 wsync= 1.47
+prev_idle=76.41 greedy_idle= 4.52 pin= 0.00
+dir= 1.43 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.94 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.43 dl_preset= 4.52
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:11 +0530, load balance @  -739.5ms ######
+cpu=   0.83 load=    0.14 mig=0 task_err=0 time_used= 2.5ms
+tot=   2856 sync_prev_idle= 6.37 wsync= 0.63
+prev_idle=70.55 greedy_idle= 2.00 pin= 0.00
+dir=14.88 dir_greedy= 0.00 dir_greedy_far= 0.04
+dsq= 5.53 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.11 rep= 0.00
+dl_clamp= 2.24 dl_preset= 3.29
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.14 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.04 imbal=  -0.03 delta=  +0.00
+   DOM[01] load=  0.10 imbal=  +0.03 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:16 +0530, load balance @ -1740.0ms ######
+cpu=   0.45 load=    0.07 mig=0 task_err=0 time_used= 2.4ms
+tot=   1699 sync_prev_idle= 0.71 wsync= 0.94
+prev_idle=83.46 greedy_idle= 6.24 pin= 0.00
+dir= 1.35 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.30 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.06 rep= 0.00
+dl_clamp= 3.47 dl_preset= 3.83
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.07 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.02 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.02 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:21 +0530, load balance @  -740.5ms ######
+cpu=   0.77 load=    0.13 mig=0 task_err=0 time_used= 2.8ms
+tot=   5679 sync_prev_idle=10.78 wsync= 3.28
+prev_idle=77.25 greedy_idle= 3.31 pin= 0.00
+dir= 2.52 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.87 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.13 dl_preset= 1.74
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.13 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.07 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:26 +0530, load balance @ -1741.0ms ######
+cpu=   0.80 load=    0.16 mig=0 task_err=0 time_used= 2.6ms
+tot=   5693 sync_prev_idle=11.72 wsync= 4.29
+prev_idle=76.09 greedy_idle= 2.25 pin= 0.00
+dir= 3.28 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.37 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.04 rep= 0.00
+dl_clamp= 0.95 dl_preset= 1.42
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.16 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.08 imbal=  -0.00 delta=  +0.00
+   DOM[01] load=  0.08 imbal=  +0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:31 +0530, load balance @  -741.4ms ######
+cpu=   0.77 load=    0.14 mig=0 task_err=0 time_used= 2.7ms
+tot=   6633 sync_prev_idle=12.21 wsync= 4.27
+prev_idle=72.64 greedy_idle= 2.50 pin= 0.00
+dir= 4.87 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 3.51 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 1.04 dl_preset= 2.47
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.14 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.08 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:36 +0530, load balance @ -1741.9ms ######
+cpu=   0.77 load=    0.14 mig=0 task_err=0 time_used= 2.7ms
+tot=   6305 sync_prev_idle= 8.23 wsync= 3.28
+prev_idle=74.99 greedy_idle= 2.93 pin= 0.00
+dir= 8.10 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.46 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 0.90 dl_preset= 1.55
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.14 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.08 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:41 +0530, load balance @  -742.3ms ######
+cpu=   0.90 load=    0.20 mig=0 task_err=0 time_used= 2.8ms
+tot=   6468 sync_prev_idle= 5.58 wsync= 4.53
+prev_idle=74.21 greedy_idle= 3.12 pin= 0.00
+dir=10.39 dir_greedy= 0.00 dir_greedy_far= 0.02
+dsq= 2.15 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 0.90 dl_preset= 1.25
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.20 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.10 imbal=  +0.00 delta=  +0.00
+   DOM[01] load=  0.10 imbal=  -0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:46 +0530, load balance @ -1742.7ms ######
+cpu=   0.72 load=    0.14 mig=0 task_err=0 time_used= 2.8ms
+tot=   6054 sync_prev_idle= 5.60 wsync= 5.30
+prev_idle=74.76 greedy_idle= 3.96 pin= 0.00
+dir= 8.16 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.21 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 0.94 dl_preset= 1.27
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.14 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.08 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:51 +0530, load balance @  -743.2ms ######
+cpu=   0.77 load=    0.14 mig=0 task_err=0 time_used= 2.8ms
+tot=   6119 sync_prev_idle= 6.39 wsync= 4.85
+prev_idle=76.42 greedy_idle= 2.17 pin= 0.00
+dir= 7.42 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.75 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.02
+dl_clamp= 1.03 dl_preset= 1.72
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.14 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.08 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:07:56 +0530, load balance @ -1743.6ms ######
+cpu=   0.74 load=    0.14 mig=0 task_err=0 time_used= 2.8ms
+tot=   6376 sync_prev_idle=10.26 wsync= 3.92
+prev_idle=75.74 greedy_idle= 0.91 pin= 0.00
+dir= 6.93 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.24 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 0.93 dl_preset= 1.32
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.14 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.08 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:01 +0530, load balance @  -743.9ms ######
+cpu=   0.67 load=    0.12 mig=0 task_err=0 time_used= 2.8ms
+tot=   6314 sync_prev_idle=10.55 wsync= 1.17
+prev_idle=73.68 greedy_idle= 2.39 pin= 0.00
+dir= 9.76 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.45 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.02
+dl_clamp= 0.97 dl_preset= 1.49
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.12 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.08 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:06 +0530, load balance @ -1744.4ms ######
+cpu=   0.62 load=    0.12 mig=0 task_err=0 time_used= 2.7ms
+tot=   5100 sync_prev_idle= 7.57 wsync= 5.61
+prev_idle=78.96 greedy_idle= 4.31 pin= 0.00
+dir= 0.94 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.61 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 0.90 dl_preset= 1.71
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.12 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.07 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:11 +0530, load balance @  -744.9ms ######
+cpu=   0.74 load=    0.12 mig=0 task_err=0 time_used= 2.7ms
+tot=   6029 sync_prev_idle=13.19 wsync= 1.76
+prev_idle=73.23 greedy_idle= 3.95 pin= 0.00
+dir= 5.27 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.60 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 0.96 dl_preset= 1.64
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.12 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.07 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:16 +0530, load balance @ -1745.4ms ######
+cpu=   0.72 load=    0.13 mig=0 task_err=0 time_used= 2.7ms
+tot=   5740 sync_prev_idle= 9.56 wsync= 3.73
+prev_idle=75.44 greedy_idle= 5.09 pin= 0.00
+dir= 3.48 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.70 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 1.05 dl_preset= 1.66
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.13 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.07 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:21 +0530, load balance @  -745.9ms ######
+cpu=   1.09 load=    0.15 mig=0 task_err=0 time_used= 2.7ms
+tot=   6938 sync_prev_idle=13.43 wsync= 5.36
+prev_idle=69.83 greedy_idle= 2.26 pin= 0.00
+dir= 6.40 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.71 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.04 rep= 0.01
+dl_clamp= 1.59 dl_preset= 1.12
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.15 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.07 imbal=  -0.00 delta=  +0.00
+   DOM[01] load=  0.08 imbal=  +0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:26 +0530, load balance @ -1746.3ms ######
+cpu=   0.62 load=    0.10 mig=0 task_err=0 time_used= 2.6ms
+tot=   4753 sync_prev_idle=12.16 wsync= 4.06
+prev_idle=73.43 greedy_idle= 2.71 pin= 0.00
+dir= 4.82 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.82 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 1.51 dl_preset= 1.30
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.10 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  -0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:31 +0530, load balance @  -743.0ms ######
+cpu=  97.02 load=   20.24 mig=0 task_err=0 time_used= 2.6ms
+tot=   7459 sync_prev_idle= 0.27 wsync= 0.12
+prev_idle= 3.00 greedy_idle= 0.09 pin= 0.00
+dir= 1.84 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=86.34 greedy_local= 8.34 greedy_xnuma= 0.00
+kick_greedy= 0.38 rep= 0.79
+dl_clamp=77.76 dl_preset=16.93
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 20.24 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 10.71 imbal=  +0.58 delta=  +0.00
+   DOM[01] load=  9.54 imbal=  -0.58 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:36 +0530, load balance @ -1752.0ms ######
+cpu=  99.95 load=   21.30 mig=0 task_err=0 time_used= 2.6ms
+tot=   7365 sync_prev_idle= 0.00 wsync= 0.01
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.12 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=91.22 greedy_local= 8.65 greedy_xnuma= 0.00
+kick_greedy= 0.10 rep= 0.53
+dl_clamp=82.12 dl_preset=17.75
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.30 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.20 imbal=  +0.55 delta=  +0.00
+   DOM[01] load= 10.11 imbal=  -0.55 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:41 +0530, load balance @  -764.0ms ######
+cpu=  99.98 load=   21.75 mig=0 task_err=0 time_used= 2.6ms
+tot=   7402 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.07 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=90.61 greedy_local= 9.32 greedy_xnuma= 0.00
+kick_greedy= 0.08 rep= 0.45
+dl_clamp=82.82 dl_preset=17.17
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.75 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.57 imbal=  +0.70 delta=  +0.00
+   DOM[01] load= 10.18 imbal=  -0.70 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:46 +0530, load balance @ -1770.3ms ######
+cpu=  99.93 load=   21.57 mig=0 task_err=0 time_used= 2.7ms
+tot=   7539 sync_prev_idle= 0.01 wsync= 0.03
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.17 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=91.22 greedy_local= 8.57 greedy_xnuma= 0.00
+kick_greedy= 0.29 rep= 0.72
+dl_clamp=82.42 dl_preset=17.32
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.57 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.33 imbal=  +0.55 delta=  +0.00
+   DOM[01] load= 10.24 imbal=  -0.55 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:51 +0530, load balance @  -775.5ms ######
+cpu=  98.85 load=   22.24 mig=0 task_err=0 time_used= 4.1ms
+tot=   6799 sync_prev_idle= 0.07 wsync= 0.06
+prev_idle= 0.29 greedy_idle= 0.00 pin= 0.00
+dir= 5.18 dir_greedy= 0.00 dir_greedy_far= 0.01
+dsq=81.20 greedy_local=13.18 greedy_xnuma= 0.00
+kick_greedy= 2.13 rep= 3.74
+dl_clamp=77.36 dl_preset=17.05
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.24 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 10.44 imbal=  -0.68 delta=  +0.00
+   DOM[01] load= 11.80 imbal=  +0.68 delta=  +0.00
+###### Fri, 27 Nov 2026 15:08:56 +0530, load balance @ -1809.0ms ######
+cpu=  99.20 load=   15.03 mig=0 task_err=0 time_used= 4.1ms
+tot=   6964 sync_prev_idle= 0.00 wsync= 0.10
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 3.09 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=85.37 greedy_local=11.44 greedy_xnuma= 0.00
+kick_greedy= 1.95 rep= 2.94
+dl_clamp=81.94 dl_preset=14.83
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 15.03 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  6.92 imbal=  -0.60 delta=  +0.00
+   DOM[01] load=  8.11 imbal=  +0.60 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:01 +0530, load balance @  -807.1ms ######
+cpu=  99.12 load=   14.63 mig=0 task_err=0 time_used= 4.1ms
+tot=   6788 sync_prev_idle= 0.06 wsync= 0.10
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 2.96 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=84.46 greedy_local=12.42 greedy_xnuma= 0.00
+kick_greedy= 1.94 rep= 3.21
+dl_clamp=80.72 dl_preset=16.18
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 14.63 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  6.78 imbal=  -0.53 delta=  +0.00
+   DOM[01] load=  7.84 imbal=  +0.53 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:06 +0530, load balance @ -1810.0ms ######
+cpu=  99.14 load=   21.98 mig=0 task_err=0 time_used= 4.2ms
+tot=   6850 sync_prev_idle= 0.01 wsync= 0.07
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 3.33 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=84.51 greedy_local=12.07 greedy_xnuma= 0.00
+kick_greedy= 1.99 rep= 3.24
+dl_clamp=82.23 dl_preset=14.34
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.98 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 10.21 imbal=  -0.78 delta=  +0.00
+   DOM[01] load= 11.77 imbal=  +0.78 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:11 +0530, load balance @  -819.0ms ######
+cpu=  99.60 load=   21.63 mig=0 task_err=0 time_used= 2.8ms
+tot=   7813 sync_prev_idle= 0.13 wsync= 0.08
+prev_idle= 0.58 greedy_idle= 0.00 pin= 0.00
+dir= 1.02 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=88.94 greedy_local= 9.25 greedy_xnuma= 0.00
+kick_greedy= 0.51 rep= 0.83
+dl_clamp=81.16 dl_preset=17.06
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.63 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.31 imbal=  +0.49 delta=  +0.00
+   DOM[01] load= 10.32 imbal=  -0.49 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:16 +0530, load balance @ -1823.2ms ######
+cpu=  99.90 load=   21.76 mig=0 task_err=0 time_used= 2.7ms
+tot=   7590 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.28 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=91.09 greedy_local= 8.63 greedy_xnuma= 0.00
+kick_greedy= 0.38 rep= 0.78
+dl_clamp=81.99 dl_preset=17.72
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.76 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.54 imbal=  +0.67 delta=  +0.00
+   DOM[01] load= 10.21 imbal=  -0.67 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:21 +0530, load balance @  -843.0ms ######
+cpu=  99.87 load=   21.56 mig=0 task_err=0 time_used= 2.6ms
+tot=   7617 sync_prev_idle= 0.01 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.34 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=90.73 greedy_local= 8.91 greedy_xnuma= 0.00
+kick_greedy= 0.54 rep= 0.89
+dl_clamp=82.66 dl_preset=16.99
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.56 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.44 imbal=  +0.66 delta=  +0.00
+   DOM[01] load= 10.12 imbal=  -0.66 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:26 +0530, load balance @ -1846.0ms ######
+cpu=  99.90 load=   21.94 mig=0 task_err=0 time_used= 2.6ms
+tot=   7389 sync_prev_idle= 0.01 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.27 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=90.95 greedy_local= 8.77 greedy_xnuma= 0.00
+kick_greedy= 0.35 rep= 0.87
+dl_clamp=82.18 dl_preset=17.54
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.94 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.70 imbal=  +0.73 delta=  +0.00
+   DOM[01] load= 10.24 imbal=  -0.73 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:31 +0530, load balance @  -853.1ms ######
+cpu=  99.65 load=   22.33 mig=0 task_err=0 time_used= 4.1ms
+tot=   7569 sync_prev_idle= 0.05 wsync= 0.03
+prev_idle= 0.13 greedy_idle= 0.00 pin= 0.00
+dir= 1.37 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=89.62 greedy_local= 8.80 greedy_xnuma= 0.00
+kick_greedy= 1.08 rep= 1.40
+dl_clamp=81.52 dl_preset=16.95
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.33 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.88 imbal=  +0.72 delta=  +0.00
+   DOM[01] load= 10.45 imbal=  -0.72 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:36 +0530, load balance @ -1854.0ms ######
+cpu=  99.80 load=   14.33 mig=0 task_err=0 time_used= 4.1ms
+tot=   7387 sync_prev_idle= 0.01 wsync= 0.03
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.62 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=90.09 greedy_local= 9.25 greedy_xnuma= 0.00
+kick_greedy= 0.53 rep= 1.04
+dl_clamp=83.20 dl_preset=16.07
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 14.33 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  7.62 imbal=  +0.46 delta=  +0.00
+   DOM[01] load=  6.71 imbal=  -0.46 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:41 +0530, load balance @  -880.1ms ######
+cpu=  99.75 load=   21.70 mig=0 task_err=0 time_used= 4.1ms
+tot=   7429 sync_prev_idle= 0.03 wsync= 0.05
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.77 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=89.35 greedy_local= 9.80 greedy_xnuma= 0.00
+kick_greedy= 0.83 rep= 1.31
+dl_clamp=82.00 dl_preset=17.16
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.70 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.58 imbal=  +0.73 delta=  +0.00
+   DOM[01] load= 10.11 imbal=  -0.73 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:46 +0530, load balance @ -1886.0ms ######
+cpu=  99.85 load=   21.86 mig=0 task_err=0 time_used= 4.0ms
+tot=   7229 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.47 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=90.00 greedy_local= 9.53 greedy_xnuma= 0.00
+kick_greedy= 0.54 rep= 1.12
+dl_clamp=83.01 dl_preset=16.50
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.86 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.75 imbal=  +0.82 delta=  +0.00
+   DOM[01] load= 10.12 imbal=  -0.82 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:51 +0530, load balance @  -898.3ms ######
+cpu=  99.35 load=   21.57 mig=0 task_err=0 time_used= 2.8ms
+tot=   7585 sync_prev_idle= 0.11 wsync= 0.11
+prev_idle= 0.96 greedy_idle= 0.00 pin= 0.00
+dir= 1.23 dir_greedy= 0.05 dir_greedy_far= 0.01
+dsq=89.43 greedy_local= 8.11 greedy_xnuma= 0.00
+kick_greedy= 0.34 rep= 0.65
+dl_clamp=79.95 dl_preset=17.63
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.57 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.48 imbal=  +0.69 delta=  +0.00
+   DOM[01] load= 10.09 imbal=  -0.69 delta=  +0.00
+###### Fri, 27 Nov 2026 15:09:56 +0530, load balance @ -1896.0ms ######
+cpu=  99.80 load=   21.76 mig=0 task_err=0 time_used= 2.7ms
+tot=   7442 sync_prev_idle= 0.04 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.66 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=90.19 greedy_local= 9.11 greedy_xnuma= 0.00
+kick_greedy= 0.83 rep= 1.07
+dl_clamp=81.54 dl_preset=17.74
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.76 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.50 imbal=  +0.62 delta=  +0.00
+   DOM[01] load= 10.26 imbal=  -0.62 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:01 +0530, load balance @  -898.0ms ######
+cpu=  99.83 load=   21.86 mig=0 task_err=0 time_used= 2.7ms
+tot=   7630 sync_prev_idle= 0.01 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.39 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=90.55 greedy_local= 9.04 greedy_xnuma= 0.00
+kick_greedy= 0.50 rep= 1.00
+dl_clamp=82.41 dl_preset=17.17
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.86 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.70 imbal=  +0.77 delta=  +0.00
+   DOM[01] load= 10.16 imbal=  -0.77 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:06 +0530, load balance @ -1913.0ms ######
+cpu=  99.88 load=   21.57 mig=0 task_err=0 time_used= 2.6ms
+tot=   7469 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.37 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=91.23 greedy_local= 8.39 greedy_xnuma= 0.00
+kick_greedy= 0.32 rep= 0.87
+dl_clamp=81.89 dl_preset=17.75
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.57 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.43 imbal=  +0.65 delta=  +0.00
+   DOM[01] load= 10.13 imbal=  -0.65 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:11 +0530, load balance @  -917.6ms ######
+cpu=  99.75 load=   22.10 mig=0 task_err=0 time_used= 4.1ms
+tot=   7361 sync_prev_idle= 0.05 wsync= 0.04
+prev_idle= 0.16 greedy_idle= 0.00 pin= 0.00
+dir= 1.13 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=89.95 greedy_local= 8.67 greedy_xnuma= 0.00
+kick_greedy= 0.54 rep= 1.18
+dl_clamp=81.55 dl_preset=17.10
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.10 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.74 imbal=  +0.69 delta=  +0.00
+   DOM[01] load= 10.36 imbal=  -0.69 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:16 +0530, load balance @ -1936.2ms ######
+cpu=  99.82 load=   21.93 mig=0 task_err=0 time_used= 4.2ms
+tot=   7296 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.42 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=91.12 greedy_local= 8.46 greedy_xnuma= 0.00
+kick_greedy= 0.56 rep= 1.08
+dl_clamp=82.48 dl_preset=17.08
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.93 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.68 imbal=  +0.71 delta=  +0.00
+   DOM[01] load= 10.26 imbal=  -0.71 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:21 +0530, load balance @  -942.1ms ######
+cpu=  99.75 load=   22.03 mig=0 task_err=0 time_used= 4.1ms
+tot=   7449 sync_prev_idle= 0.00 wsync= 0.05
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.63 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=89.94 greedy_local= 9.37 greedy_xnuma= 0.00
+kick_greedy= 1.09 rep= 1.42
+dl_clamp=83.15 dl_preset=16.16
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.03 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.73 imbal=  +0.72 delta=  +0.00
+   DOM[01] load= 10.30 imbal=  -0.72 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:26 +0530, load balance @ -1955.0ms ######
+cpu=  99.77 load=   21.72 mig=0 task_err=0 time_used= 4.1ms
+tot=   7112 sync_prev_idle= 0.00 wsync= 0.03
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.67 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=89.57 greedy_local= 9.73 greedy_xnuma= 0.00
+kick_greedy= 0.60 rep= 1.48
+dl_clamp=83.21 dl_preset=16.06
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.72 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.58 imbal=  +0.72 delta=  +0.00
+   DOM[01] load= 10.15 imbal=  -0.72 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:31 +0530, load balance @  -962.0ms ######
+cpu=  99.35 load=   21.66 mig=0 task_err=0 time_used= 2.8ms
+tot=   7674 sync_prev_idle= 0.09 wsync= 0.10
+prev_idle= 0.55 greedy_idle= 0.00 pin= 0.00
+dir= 1.16 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=89.43 greedy_local= 8.67 greedy_xnuma= 0.00
+kick_greedy= 0.48 rep= 0.53
+dl_clamp=81.43 dl_preset=16.67
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.66 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.50 imbal=  +0.67 delta=  +0.00
+   DOM[01] load= 10.16 imbal=  -0.67 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:36 +0530, load balance @ -1964.0ms ######
+cpu=  99.92 load=   21.73 mig=0 task_err=0 time_used= 2.7ms
+tot=   7424 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.27 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=91.74 greedy_local= 7.99 greedy_xnuma= 0.00
+kick_greedy= 0.28 rep= 0.65
+dl_clamp=81.34 dl_preset=18.39
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.73 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.62 imbal=  +0.76 delta=  +0.00
+   DOM[01] load= 10.11 imbal=  -0.76 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:41 +0530, load balance @  -984.0ms ######
+cpu=  99.65 load=   21.62 mig=0 task_err=0 time_used= 2.7ms
+tot=   7671 sync_prev_idle= 0.00 wsync= 0.05
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.68 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=90.00 greedy_local= 9.27 greedy_xnuma= 0.00
+kick_greedy= 1.16 rep= 1.24
+dl_clamp=82.57 dl_preset=16.70
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.62 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.36 imbal=  +0.55 delta=  +0.00
+   DOM[01] load= 10.26 imbal=  -0.55 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:46 +0530, load balance @ -1996.0ms ######
+cpu=  99.82 load=   21.56 mig=0 task_err=0 time_used= 2.6ms
+tot=   7453 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.44 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=91.18 greedy_local= 8.37 greedy_xnuma= 0.00
+kick_greedy= 0.62 rep= 0.94
+dl_clamp=82.85 dl_preset=16.72
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.56 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.49 imbal=  +0.70 delta=  +0.00
+   DOM[01] load= 10.08 imbal=  -0.70 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:51 +0530, load balance @ -1001.0ms ######
+cpu=  98.99 load=   14.94 mig=0 task_err=0 time_used= 4.2ms
+tot=   6872 sync_prev_idle= 0.09 wsync= 0.15
+prev_idle= 0.12 greedy_idle= 0.00 pin= 0.00
+dir= 4.87 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=81.27 greedy_local=13.50 greedy_xnuma= 0.00
+kick_greedy= 2.23 rep= 3.75
+dl_clamp=78.42 dl_preset=16.36
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 14.94 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  7.06 imbal=  -0.40 delta=  +0.00
+   DOM[01] load=  7.87 imbal=  +0.40 delta=  +0.00
+###### Fri, 27 Nov 2026 15:10:56 +0530, load balance @   -16.5ms ######
+cpu=  99.15 load=   14.66 mig=0 task_err=0 time_used= 4.1ms
+tot=   6704 sync_prev_idle= 0.04 wsync= 0.13
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 3.43 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=83.61 greedy_local=12.78 greedy_xnuma= 0.00
+kick_greedy= 2.12 rep= 3.19
+dl_clamp=80.89 dl_preset=15.48
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 14.66 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  6.87 imbal=  -0.46 delta=  +0.00
+   DOM[01] load=  7.79 imbal=  +0.46 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:01 +0530, load balance @ -1046.2ms ######
+cpu=  99.32 load=   14.80 mig=0 task_err=0 time_used= 4.2ms
+tot=   6866 sync_prev_idle= 0.04 wsync= 0.07
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 2.52 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=85.20 greedy_local=12.16 greedy_xnuma= 0.00
+kick_greedy= 1.92 rep= 3.16
+dl_clamp=80.83 dl_preset=16.59
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 14.80 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  6.85 imbal=  -0.55 delta=  +0.00
+   DOM[01] load=  7.95 imbal=  +0.55 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:06 +0530, load balance @   -42.1ms ######
+cpu=  99.30 load=   22.00 mig=0 task_err=0 time_used= 4.1ms
+tot=   7163 sync_prev_idle= 0.01 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 2.86 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=85.49 greedy_local=11.63 greedy_xnuma= 0.00
+kick_greedy= 1.72 rep= 3.49
+dl_clamp=80.92 dl_preset=16.18
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.00 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  9.94 imbal=  -1.06 delta=  +0.00
+   DOM[01] load= 12.06 imbal=  +1.06 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:12 +0530, load balance @ -1049.5ms ######
+cpu=  99.45 load=   21.58 mig=0 task_err=0 time_used= 2.6ms
+tot=   7837 sync_prev_idle= 0.10 wsync= 0.15
+prev_idle= 1.26 greedy_idle= 0.04 pin= 0.00
+dir= 1.17 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=88.63 greedy_local= 8.64 greedy_xnuma= 0.00
+kick_greedy= 0.20 rep= 0.65
+dl_clamp=79.42 dl_preset=17.83
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.58 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.33 imbal=  +0.54 delta=  +0.00
+   DOM[01] load= 10.25 imbal=  -0.54 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:17 +0530, load balance @   -67.2ms ######
+cpu=  99.87 load=   21.79 mig=0 task_err=0 time_used= 2.7ms
+tot=   7464 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.33 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=91.32 greedy_local= 8.35 greedy_xnuma= 0.00
+kick_greedy= 0.27 rep= 0.95
+dl_clamp=83.47 dl_preset=16.20
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.79 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.54 imbal=  +0.65 delta=  +0.00
+   DOM[01] load= 10.25 imbal=  -0.65 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:22 +0530, load balance @ -1079.0ms ######
+cpu=  99.78 load=   22.23 mig=0 task_err=0 time_used= 2.6ms
+tot=   7476 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.67 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=89.25 greedy_local=10.09 greedy_xnuma= 0.00
+kick_greedy= 0.54 rep= 1.22
+dl_clamp=82.12 dl_preset=17.22
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.23 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.87 imbal=  +0.75 delta=  +0.00
+   DOM[01] load= 10.36 imbal=  -0.75 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:27 +0530, load balance @   -83.3ms ######
+cpu=  99.82 load=   21.77 mig=0 task_err=0 time_used= 2.6ms
+tot=   7559 sync_prev_idle= 0.01 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.45 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=89.65 greedy_local= 9.88 greedy_xnuma= 0.00
+kick_greedy= 0.66 rep= 0.83
+dl_clamp=82.09 dl_preset=17.48
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.77 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.58 imbal=  +0.70 delta=  +0.00
+   DOM[01] load= 10.19 imbal=  -0.70 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:32 +0530, load balance @ -1095.0ms ######
+cpu=  99.14 load=   21.95 mig=0 task_err=0 time_used= 4.0ms
+tot=   7339 sync_prev_idle= 0.05 wsync= 0.10
+prev_idle= 0.07 greedy_idle= 0.00 pin= 0.00
+dir= 3.64 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=84.79 greedy_local=11.35 greedy_xnuma= 0.00
+kick_greedy= 1.88 rep= 3.08
+dl_clamp=79.59 dl_preset=16.56
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.95 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 10.29 imbal=  -0.68 delta=  +0.00
+   DOM[01] load= 11.66 imbal=  +0.68 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:37 +0530, load balance @  -117.9ms ######
+cpu=  99.19 load=   14.72 mig=0 task_err=0 time_used= 4.2ms
+tot=   6761 sync_prev_idle= 0.01 wsync= 0.03
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 3.42 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=83.54 greedy_local=13.00 greedy_xnuma= 0.00
+kick_greedy= 2.63 rep= 3.25
+dl_clamp=79.75 dl_preset=16.77
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 14.72 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  6.85 imbal=  -0.51 delta=  +0.00
+   DOM[01] load=  7.87 imbal=  +0.51 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:42 +0530, load balance @ -1119.0ms ######
+cpu=  99.25 load=   22.08 mig=0 task_err=0 time_used= 4.1ms
+tot=   6889 sync_prev_idle= 0.00 wsync= 0.03
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 2.98 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=84.64 greedy_local=12.35 greedy_xnuma= 0.00
+kick_greedy= 2.18 rep= 3.31
+dl_clamp=80.85 dl_preset=16.11
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.08 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 10.35 imbal=  -0.69 delta=  +0.00
+   DOM[01] load= 11.73 imbal=  +0.69 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:47 +0530, load balance @  -130.9ms ######
+cpu=  99.23 load=   22.04 mig=0 task_err=0 time_used= 4.1ms
+tot=   6672 sync_prev_idle= 0.07 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 3.18 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=84.16 greedy_local=12.59 greedy_xnuma= 0.00
+kick_greedy= 1.89 rep= 3.36
+dl_clamp=80.82 dl_preset=15.96
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 10.22 imbal=  -0.80 delta=  +0.00
+   DOM[01] load= 11.82 imbal=  +0.80 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:52 +0530, load balance @ -1127.0ms ######
+cpu=  99.30 load=   21.31 mig=0 task_err=0 time_used= 2.7ms
+tot=   7739 sync_prev_idle= 0.14 wsync= 0.05
+prev_idle= 0.90 greedy_idle= 0.00 pin= 0.00
+dir= 1.54 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=88.36 greedy_local= 9.01 greedy_xnuma= 0.00
+kick_greedy= 0.58 rep= 1.05
+dl_clamp=80.84 dl_preset=16.53
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.31 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.18 imbal=  +0.52 delta=  +0.00
+   DOM[01] load= 10.13 imbal=  -0.52 delta=  +0.00
+###### Fri, 27 Nov 2026 15:11:57 +0530, load balance @  -138.0ms ######
+cpu=  99.98 load=   21.76 mig=0 task_err=0 time_used= 2.7ms
+tot=   7674 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.07 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=91.14 greedy_local= 8.80 greedy_xnuma= 0.00
+kick_greedy= 0.43 rep= 0.46
+dl_clamp=81.65 dl_preset=18.28
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.76 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.56 imbal=  +0.68 delta=  +0.00
+   DOM[01] load= 10.20 imbal=  -0.68 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:02 +0530, load balance @ -1147.0ms ######
+cpu= 100.00 load=   22.18 mig=0 task_err=0 time_used= 2.6ms
+tot=   7638 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.03 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=92.76 greedy_local= 7.21 greedy_xnuma= 0.00
+kick_greedy= 0.04 rep= 0.55
+dl_clamp=82.02 dl_preset=17.95
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.18 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.81 imbal=  +0.72 delta=  +0.00
+   DOM[01] load= 10.36 imbal=  -0.72 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:07 +0530, load balance @  -152.8ms ######
+cpu=  99.95 load=   21.33 mig=0 task_err=0 time_used= 2.6ms
+tot=   7874 sync_prev_idle= 0.00 wsync= 0.00
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 0.23 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=90.39 greedy_local= 9.39 greedy_xnuma= 0.00
+kick_greedy= 0.13 rep= 0.67
+dl_clamp=82.56 dl_preset=17.22
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 21.33 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 11.16 imbal=  +0.50 delta=  +0.00
+   DOM[01] load= 10.17 imbal=  -0.50 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:12 +0530, load balance @ -1156.0ms ######
+cpu=  99.05 load=   22.33 mig=0 task_err=0 time_used= 4.1ms
+tot=   7342 sync_prev_idle= 0.08 wsync= 0.22
+prev_idle= 0.16 greedy_idle= 0.00 pin= 0.00
+dir= 3.02 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=84.19 greedy_local=12.33 greedy_xnuma= 0.00
+kick_greedy= 3.50 rep= 2.79
+dl_clamp=82.51 dl_preset=13.97
+slice=1000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.33 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 13.29 imbal=  +2.13 delta=  +0.00
+   DOM[01] load=  9.04 imbal=  -2.13 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:17 +0530, load balance @  -177.1ms ######
+cpu=  98.75 load=   22.25 mig=0 task_err=0 time_used= 4.1ms
+tot=   6676 sync_prev_idle= 0.13 wsync= 0.18
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 2.29 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=83.67 greedy_local=13.72 greedy_xnuma= 0.00
+kick_greedy= 4.73 rep= 2.73
+dl_clamp=85.29 dl_preset=12.15
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 22.25 imbal=  +0.00 delta=  +0.00
+   DOM[00] load= 13.38 imbal=  +2.25 delta=  +0.00
+   DOM[01] load=  8.87 imbal=  -2.25 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:22 +0530, load balance @ -1181.3ms ######
+cpu=  99.08 load=   14.55 mig=0 task_err=0 time_used= 4.1ms
+tot=   7043 sync_prev_idle= 0.11 wsync= 0.10
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 2.37 dir_greedy= 0.01 dir_greedy_far= 0.00
+dsq=84.24 greedy_local=13.16 greedy_xnuma= 0.00
+kick_greedy= 3.69 rep= 3.19
+dl_clamp=83.40 dl_preset=13.96
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 14.55 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  8.85 imbal=  +1.58 delta=  +0.00
+   DOM[01] load=  5.70 imbal=  -1.58 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:27 +0530, load balance @  -187.4ms ######
+cpu=  98.87 load=   14.82 mig=0 task_err=0 time_used= 4.1ms
+tot=   6785 sync_prev_idle= 0.03 wsync= 0.10
+prev_idle= 0.00 greedy_idle= 0.00 pin= 0.00
+dir= 2.51 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=84.05 greedy_local=13.31 greedy_xnuma= 0.00
+kick_greedy= 4.55 rep= 3.17
+dl_clamp=84.78 dl_preset=12.59
+slice=20000us
+direct_greedy_cpus=000
+  kick_greedy_cpus=fff
+  NODE[00] load= 14.82 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  9.00 imbal=  +1.59 delta=  +0.00
+   DOM[01] load=  5.82 imbal=  -1.59 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:32 +0530, load balance @ -1200.1ms ######
+cpu=   1.01 load=    1.28 mig=0 task_err=0 time_used= 2.7ms
+tot=   6002 sync_prev_idle=13.83 wsync= 2.87
+prev_idle=70.26 greedy_idle= 2.38 pin= 0.00
+dir= 6.73 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 3.78 greedy_local= 0.15 greedy_xnuma= 0.00
+kick_greedy= 0.15 rep= 0.05
+dl_clamp= 1.93 dl_preset= 1.97
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  1.28 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.76 imbal=  +0.12 delta=  +0.00
+   DOM[01] load=  0.52 imbal=  -0.12 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:37 +0530, load balance @  -200.6ms ######
+cpu=   1.12 load=    0.28 mig=0 task_err=0 time_used= 2.8ms
+tot=   5775 sync_prev_idle= 7.91 wsync= 2.48
+prev_idle=73.65 greedy_idle= 4.14 pin= 0.00
+dir= 8.28 dir_greedy= 0.12 dir_greedy_far= 0.00
+dsq= 3.41 greedy_local= 0.02 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 1.89 dl_preset= 1.54
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.28 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.13 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.15 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:42 +0530, load balance @ -1201.1ms ######
+cpu=   0.62 load=    0.12 mig=0 task_err=0 time_used= 2.7ms
+tot=   5555 sync_prev_idle= 4.52 wsync= 3.76
+prev_idle=74.24 greedy_idle= 3.64 pin= 0.00
+dir= 9.45 dir_greedy= 0.00 dir_greedy_far= 0.02
+dsq= 4.37 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 2.11 dl_preset= 2.27
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.12 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.07 imbal=  +0.00 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  -0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:47 +0530, load balance @  -201.5ms ######
+cpu=   1.06 load=    0.13 mig=0 task_err=0 time_used= 2.8ms
+tot=   5956 sync_prev_idle= 5.66 wsync= 3.51
+prev_idle=74.35 greedy_idle= 2.57 pin= 0.00
+dir=11.03 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.89 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.07 rep= 0.00
+dl_clamp= 1.91 dl_preset= 0.97
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.13 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.06 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.07 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:52 +0530, load balance @ -1202.1ms ######
+cpu=   0.84 load=    0.11 mig=0 task_err=0 time_used= 2.8ms
+tot=   5844 sync_prev_idle= 8.03 wsync= 4.24
+prev_idle=73.00 greedy_idle= 3.46 pin= 0.00
+dir= 8.49 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.79 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.02 rep= 0.00
+dl_clamp= 1.75 dl_preset= 1.04
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.11 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.05 imbal=  -0.00 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  +0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:12:57 +0530, load balance @  -202.5ms ######
+cpu=   2.00 load=    0.19 mig=0 task_err=0 time_used= 2.9ms
+tot=   7915 sync_prev_idle= 7.02 wsync= 3.28
+prev_idle=68.60 greedy_idle= 2.60 pin= 0.00
+dir=15.50 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.98 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.01 rep= 0.00
+dl_clamp= 1.93 dl_preset= 1.05
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.19 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.09 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.11 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:02 +0530, load balance @ -1202.9ms ######
+cpu=   0.67 load=    0.11 mig=0 task_err=0 time_used= 2.6ms
+tot=   5486 sync_prev_idle= 4.47 wsync= 5.61
+prev_idle=69.47 greedy_idle= 7.33 pin= 0.00
+dir=10.19 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.93 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.73 dl_preset= 1.20
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.11 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.06 imbal=  +0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  -0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:07 +0530, load balance @  -203.3ms ######
+cpu=   0.94 load=    0.15 mig=0 task_err=0 time_used= 2.8ms
+tot=   6058 sync_prev_idle= 9.64 wsync= 2.58
+prev_idle=72.43 greedy_idle= 2.20 pin= 0.00
+dir=10.27 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 2.89 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.63 dl_preset= 1.25
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.15 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.07 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.08 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:12 +0530, load balance @ -1203.8ms ######
+cpu=   0.59 load=    0.10 mig=0 task_err=0 time_used= 2.6ms
+tot=   5096 sync_prev_idle= 9.34 wsync= 2.57
+prev_idle=73.94 greedy_idle= 3.49 pin= 0.00
+dir= 7.46 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 3.20 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.98 dl_preset= 1.22
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.10 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  -0.00 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:17 +0530, load balance @  -204.3ms ######
+cpu=   0.60 load=    0.07 mig=0 task_err=0 time_used= 2.6ms
+tot=   4079 sync_prev_idle= 3.16 wsync= 3.46
+prev_idle=70.02 greedy_idle= 2.72 pin= 0.00
+dir=17.38 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 3.26 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.37 dl_preset= 1.89
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.07 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:22 +0530, load balance @ -1204.9ms ######
+cpu=   0.40 load=    0.07 mig=0 task_err=0 time_used= 2.5ms
+tot=   3825 sync_prev_idle=12.42 wsync= 3.71
+prev_idle=61.93 greedy_idle= 5.96 pin= 0.00
+dir=10.72 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.25 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 1.91 dl_preset= 3.35
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.07 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:27 +0530, load balance @  -205.3ms ######
+cpu=   0.68 load=    0.10 mig=0 task_err=0 time_used= 2.5ms
+tot=   3508 sync_prev_idle= 6.13 wsync= 2.25
+prev_idle=67.82 greedy_idle= 3.39 pin= 0.00
+dir=15.36 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.05 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.80 dl_preset= 3.25
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.10 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.04 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:32 +0530, load balance @ -1205.9ms ######
+cpu=   0.37 load=    0.07 mig=0 task_err=0 time_used= 2.5ms
+tot=   2937 sync_prev_idle= 6.23 wsync= 0.75
+prev_idle=70.85 greedy_idle= 2.83 pin= 0.00
+dir=14.50 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 4.83 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 1.97 dl_preset= 2.86
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.07 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:37 +0530, load balance @  -206.4ms ######
+cpu=   0.33 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2747 sync_prev_idle= 7.35 wsync= 0.95
+prev_idle=71.35 greedy_idle= 2.66 pin= 0.00
+dir=11.69 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.01 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.22 dl_preset= 3.79
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:42 +0530, load balance @ -1206.9ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   2199 sync_prev_idle= 0.55 wsync= 0.68
+prev_idle=80.35 greedy_idle= 1.77 pin= 0.00
+dir=10.64 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.00 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.36 dl_preset= 3.64
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:47 +0530, load balance @  -207.5ms ######
+cpu=   0.38 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   2129 sync_prev_idle= 0.47 wsync= 0.75
+prev_idle=79.57 greedy_idle= 2.35 pin= 0.00
+dir=10.80 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.06 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.11 dl_preset= 3.95
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:52 +0530, load balance @ -1208.0ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1666 sync_prev_idle= 0.42 wsync= 1.74
+prev_idle=83.25 greedy_idle= 3.54 pin= 0.00
+dir= 2.04 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 9.00 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 3.78 dl_preset= 5.22
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:13:57 +0530, load balance @  -208.5ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2338 sync_prev_idle= 9.11 wsync= 1.41
+prev_idle=74.21 greedy_idle= 7.36 pin= 0.00
+dir= 1.80 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.12 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.14 dl_preset= 3.98
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:02 +0530, load balance @ -1209.0ms ######
+cpu=   0.33 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2220 sync_prev_idle= 9.68 wsync= 0.95
+prev_idle=74.32 greedy_idle= 3.11 pin= 0.00
+dir= 6.26 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.68 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.25 dl_preset= 3.42
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:07 +0530, load balance @  -209.5ms ######
+cpu=   0.33 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1980 sync_prev_idle=10.35 wsync= 1.82
+prev_idle=76.41 greedy_idle= 3.89 pin= 0.00
+dir= 1.62 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.86 greedy_local= 0.05 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.05
+dl_clamp= 2.22 dl_preset= 3.69
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:12 +0530, load balance @ -1210.0ms ######
+cpu=   0.33 load=    0.04 mig=0 task_err=0 time_used= 2.4ms
+tot=   1643 sync_prev_idle= 0.91 wsync= 1.10
+prev_idle=83.93 greedy_idle= 3.16 pin= 0.00
+dir= 1.89 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 9.01 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.06
+dl_clamp= 3.41 dl_preset= 5.60
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:17 +0530, load balance @  -210.6ms ######
+cpu=   0.40 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1807 sync_prev_idle= 0.72 wsync= 1.11
+prev_idle=82.62 greedy_idle= 3.76 pin= 0.00
+dir= 4.87 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.92 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.66 dl_preset= 4.26
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:22 +0530, load balance @ -1211.1ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2027 sync_prev_idle= 9.08 wsync= 1.78
+prev_idle=77.06 greedy_idle= 4.83 pin= 0.00
+dir= 1.18 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.07 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.10 rep= 0.00
+dl_clamp= 2.42 dl_preset= 3.65
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:27 +0530, load balance @  -211.7ms ######
+cpu=   0.35 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   2079 sync_prev_idle=10.10 wsync= 1.54
+prev_idle=75.90 greedy_idle= 3.22 pin= 0.00
+dir= 2.26 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.97 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.31 dl_preset= 4.67
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:32 +0530, load balance @ -1212.2ms ######
+cpu=   0.40 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   2156 sync_prev_idle= 9.46 wsync= 0.93
+prev_idle=75.23 greedy_idle= 3.11 pin= 0.00
+dir= 5.15 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.12 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.27 dl_preset= 3.85
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:37 +0530, load balance @  -212.7ms ######
+cpu=   0.42 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   1691 sync_prev_idle= 0.83 wsync= 1.66
+prev_idle=84.62 greedy_idle= 3.19 pin= 0.00
+dir= 2.07 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.63 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.06 rep= 0.00
+dl_clamp= 2.84 dl_preset= 4.79
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.02 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.02 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:42 +0530, load balance @ -1213.1ms ######
+cpu=   0.47 load=    0.06 mig=0 task_err=0 time_used= 2.4ms
+tot=   2016 sync_prev_idle=10.07 wsync= 1.19
+prev_idle=78.77 greedy_idle= 2.43 pin= 0.00
+dir= 1.04 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.50 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.53 dl_preset= 3.97
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.02 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.02 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:47 +0530, load balance @  -213.5ms ######
+cpu=   2.04 load=    0.36 mig=0 task_err=0 time_used= 2.5ms
+tot=   3954 sync_prev_idle= 0.63 wsync= 1.24
+prev_idle=70.38 greedy_idle= 3.84 pin= 0.00
+dir=19.40 dir_greedy= 0.03 dir_greedy_far= 0.10
+dsq= 4.35 greedy_local= 0.03 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 1.42 dl_preset= 2.96
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.36 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.08 imbal=  -0.10 delta=  +0.00
+   DOM[01] load=  0.28 imbal=  +0.10 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:52 +0530, load balance @ -1214.0ms ######
+cpu=   1.57 load=    0.16 mig=0 task_err=0 time_used= 2.5ms
+tot=   3267 sync_prev_idle= 0.89 wsync= 0.31
+prev_idle=70.00 greedy_idle= 1.65 pin= 0.00
+dir=22.22 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 4.93 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.09 rep= 0.00
+dl_clamp= 1.87 dl_preset= 3.06
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.16 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.03 imbal=  -0.05 delta=  +0.00
+   DOM[01] load=  0.13 imbal=  +0.05 delta=  +0.00
+###### Fri, 27 Nov 2026 15:14:57 +0530, load balance @  -214.4ms ######
+cpu=   0.40 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1697 sync_prev_idle= 1.36 wsync= 0.65
+prev_idle=85.39 greedy_idle= 2.47 pin= 0.00
+dir= 2.18 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.96 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.36 dl_preset= 5.60
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:02 +0530, load balance @ -1214.8ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2260 sync_prev_idle= 9.20 wsync= 0.75
+prev_idle=74.47 greedy_idle= 1.50 pin= 0.00
+dir= 6.77 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.30 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.73 dl_preset= 5.58
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:07 +0530, load balance @  -215.3ms ######
+cpu=   0.33 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2229 sync_prev_idle= 9.60 wsync= 1.30
+prev_idle=78.24 greedy_idle= 2.87 pin= 0.00
+dir= 1.57 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.42 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.53 dl_preset= 4.89
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:12 +0530, load balance @ -1215.8ms ######
+cpu=   0.68 load=    0.09 mig=0 task_err=0 time_used= 2.5ms
+tot=   2671 sync_prev_idle= 8.80 wsync= 1.87
+prev_idle=69.52 greedy_idle= 4.04 pin= 0.00
+dir= 9.28 dir_greedy= 0.11 dir_greedy_far= 0.04
+dsq= 6.14 greedy_local= 0.19 greedy_xnuma= 0.00
+kick_greedy= 0.04 rep= 0.00
+dl_clamp= 2.21 dl_preset= 4.12
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.09 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.04 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:17 +0530, load balance @  -216.3ms ######
+cpu=   0.33 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   1979 sync_prev_idle= 0.66 wsync= 0.66
+prev_idle=81.10 greedy_idle= 4.40 pin= 0.00
+dir= 6.77 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.42 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.43 dl_preset= 3.99
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:22 +0530, load balance @ -1216.8ms ######
+cpu=   0.38 load=    0.06 mig=0 task_err=0 time_used= 2.4ms
+tot=   2287 sync_prev_idle= 0.61 wsync= 1.05
+prev_idle=76.34 greedy_idle= 3.59 pin= 0.00
+dir=13.03 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.38 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.04 rep= 0.00
+dl_clamp= 1.88 dl_preset= 3.50
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:27 +0530, load balance @  -217.4ms ######
+cpu=   0.72 load=    0.10 mig=0 task_err=0 time_used= 2.5ms
+tot=   2953 sync_prev_idle= 4.13 wsync= 2.61
+prev_idle=71.22 greedy_idle= 2.91 pin= 0.00
+dir=14.19 dir_greedy= 0.00 dir_greedy_far= 0.03
+dsq= 4.91 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.03 rep= 0.00
+dl_clamp= 2.03 dl_preset= 2.88
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.10 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.03 imbal=  -0.02 delta=  +0.00
+   DOM[01] load=  0.07 imbal=  +0.02 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:32 +0530, load balance @ -1217.8ms ######
+cpu=   0.32 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   2898 sync_prev_idle= 5.49 wsync= 2.07
+prev_idle=70.19 greedy_idle= 2.52 pin= 0.00
+dir=15.01 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 4.73 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.04 dl_preset= 2.69
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:37 +0530, load balance @  -218.4ms ######
+cpu=   0.37 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   2737 sync_prev_idle= 7.82 wsync= 1.64
+prev_idle=70.41 greedy_idle= 2.74 pin= 0.00
+dir=11.98 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.41 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.94 dl_preset= 3.47
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:42 +0530, load balance @ -1218.9ms ######
+cpu=   0.38 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   2603 sync_prev_idle= 7.57 wsync= 1.34
+prev_idle=72.19 greedy_idle= 2.15 pin= 0.00
+dir=10.76 dir_greedy= 0.00 dir_greedy_far= 0.08
+dsq= 5.92 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.08 rep= 0.00
+dl_clamp= 2.27 dl_preset= 3.65
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:47 +0530, load balance @  -219.4ms ######
+cpu=   0.42 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2159 sync_prev_idle= 0.28 wsync= 0.88
+prev_idle=80.41 greedy_idle= 2.45 pin= 0.00
+dir= 9.82 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.16 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.18 dl_preset= 3.98
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:52 +0530, load balance @ -1219.9ms ######
+cpu=   0.30 load=    0.04 mig=0 task_err=0 time_used= 2.4ms
+tot=   2009 sync_prev_idle=10.10 wsync= 1.64
+prev_idle=76.56 greedy_idle= 3.38 pin= 0.00
+dir= 1.84 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.47 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.39 dl_preset= 4.08
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:15:57 +0530, load balance @  -220.4ms ######
+cpu=   0.38 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1632 sync_prev_idle= 0.92 wsync= 0.80
+prev_idle=84.68 greedy_idle= 3.43 pin= 0.00
+dir= 0.86 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 9.31 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 3.00 dl_preset= 6.31
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:02 +0530, load balance @ -1220.9ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   2102 sync_prev_idle= 8.61 wsync= 1.62
+prev_idle=76.74 greedy_idle= 2.47 pin= 0.00
+dir= 4.76 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.80 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.33 dl_preset= 3.47
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:07 +0530, load balance @  -221.4ms ######
+cpu=   0.30 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   1943 sync_prev_idle=10.91 wsync= 1.24
+prev_idle=77.20 greedy_idle= 2.47 pin= 0.00
+dir= 1.44 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.74 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.37 dl_preset= 4.37
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:12 +0530, load balance @ -1221.9ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1723 sync_prev_idle= 0.75 wsync= 1.57
+prev_idle=85.84 greedy_idle= 2.50 pin= 0.00
+dir= 1.33 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 8.01 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.06 rep= 0.00
+dl_clamp= 2.84 dl_preset= 5.17
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:17 +0530, load balance @  -222.4ms ######
+cpu=   0.38 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1840 sync_prev_idle= 0.60 wsync= 0.92
+prev_idle=81.30 greedy_idle= 3.15 pin= 0.00
+dir= 6.30 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.72 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.88 dl_preset= 4.84
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:22 +0530, load balance @ -1223.0ms ######
+cpu=   0.38 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1684 sync_prev_idle= 0.48 wsync= 1.72
+prev_idle=84.44 greedy_idle= 3.33 pin= 0.00
+dir= 3.44 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.53 greedy_local= 0.06 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.06
+dl_clamp= 2.32 dl_preset= 4.28
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:27 +0530, load balance @  -223.4ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1674 sync_prev_idle= 0.90 wsync= 0.96
+prev_idle=85.19 greedy_idle= 2.45 pin= 0.00
+dir= 1.85 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 8.60 greedy_local= 0.06 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.06
+dl_clamp= 2.87 dl_preset= 5.79
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:32 +0530, load balance @ -1223.9ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   2074 sync_prev_idle= 8.92 wsync= 0.92
+prev_idle=78.06 greedy_idle= 2.31 pin= 0.00
+dir= 3.62 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.12 greedy_local= 0.05 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.05
+dl_clamp= 2.31 dl_preset= 3.86
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:37 +0530, load balance @  -224.5ms ######
+cpu=   0.38 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1966 sync_prev_idle= 9.51 wsync= 1.78
+prev_idle=78.28 greedy_idle= 3.61 pin= 0.00
+dir= 0.97 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.80 greedy_local= 0.05 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.05
+dl_clamp= 2.24 dl_preset= 3.61
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:42 +0530, load balance @ -1225.0ms ######
+cpu=   0.33 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   2160 sync_prev_idle= 8.70 wsync= 1.02
+prev_idle=78.10 greedy_idle= 1.44 pin= 0.00
+dir= 0.97 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 9.77 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.05
+dl_clamp= 2.27 dl_preset= 7.50
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:47 +0530, load balance @  -225.4ms ######
+cpu=   0.32 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   1788 sync_prev_idle= 0.45 wsync= 1.01
+prev_idle=83.72 greedy_idle= 3.52 pin= 0.00
+dir= 3.52 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.77 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 3.02 dl_preset= 4.75
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:52 +0530, load balance @ -1226.0ms ######
+cpu=   0.32 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1951 sync_prev_idle=10.40 wsync= 1.59
+prev_idle=76.01 greedy_idle= 3.69 pin= 0.00
+dir= 1.85 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.46 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.56 dl_preset= 3.90
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:16:57 +0530, load balance @  -226.5ms ######
+cpu=   0.35 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   2098 sync_prev_idle= 9.72 wsync= 1.19
+prev_idle=77.17 greedy_idle= 2.91 pin= 0.00
+dir= 1.67 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.34 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.48 dl_preset= 4.86
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:02 +0530, load balance @ -1227.1ms ######
+cpu=   0.38 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   2232 sync_prev_idle=10.66 wsync= 1.30
+prev_idle=74.51 greedy_idle= 3.23 pin= 0.00
+dir= 4.84 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.47 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.11 dl_preset= 3.36
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:07 +0530, load balance @  -227.5ms ######
+cpu=   0.28 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   1611 sync_prev_idle= 0.68 wsync= 2.42
+prev_idle=84.48 greedy_idle= 3.66 pin= 0.00
+dir= 1.24 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.51 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.86 dl_preset= 4.66
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:12 +0530, load balance @ -1227.9ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1978 sync_prev_idle=10.47 wsync= 1.42
+prev_idle=76.09 greedy_idle= 3.34 pin= 0.00
+dir= 1.72 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.98 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.43 dl_preset= 4.55
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:17 +0530, load balance @  -228.4ms ######
+cpu=   0.67 load=    0.10 mig=0 task_err=0 time_used= 2.5ms
+tot=   2135 sync_prev_idle= 0.56 wsync= 0.66
+prev_idle=78.22 greedy_idle= 2.39 pin= 0.00
+dir=10.73 dir_greedy= 0.00 dir_greedy_far= 0.09
+dsq= 7.35 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.76 dl_preset= 4.59
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.10 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.04 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:22 +0530, load balance @ -1228.9ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1952 sync_prev_idle=10.09 wsync= 1.13
+prev_idle=78.74 greedy_idle= 2.46 pin= 0.00
+dir= 1.23 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.35 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.41 dl_preset= 3.94
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:27 +0530, load balance @  -229.4ms ######
+cpu=   0.38 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   1784 sync_prev_idle= 0.84 wsync= 1.23
+prev_idle=84.02 greedy_idle= 2.75 pin= 0.00
+dir= 1.91 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 9.25 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.11 rep= 0.00
+dl_clamp= 2.91 dl_preset= 6.33
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.02 delta=  +0.00
+   DOM[01] load=  0.05 imbal=  +0.02 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:32 +0530, load balance @ -1230.0ms ######
+cpu=   0.53 load=    0.10 mig=0 task_err=0 time_used= 2.5ms
+tot=   2188 sync_prev_idle= 1.28 wsync= 1.51
+prev_idle=77.15 greedy_idle= 2.65 pin= 0.00
+dir=10.65 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.76 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.61 dl_preset= 4.16
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.10 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.04 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.06 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:37 +0530, load balance @  -230.4ms ######
+cpu=   0.35 load=    0.06 mig=0 task_err=0 time_used= 2.5ms
+tot=   2050 sync_prev_idle= 9.76 wsync= 1.85
+prev_idle=76.68 greedy_idle= 3.07 pin= 0.00
+dir= 1.61 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.02 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.78 dl_preset= 4.24
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.02 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.02 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:42 +0530, load balance @ -1230.9ms ######
+cpu=   0.33 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2520 sync_prev_idle=19.64 wsync= 1.71
+prev_idle=68.81 greedy_idle= 2.42 pin= 0.00
+dir= 1.39 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.03 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.02 dl_preset= 4.01
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:47 +0530, load balance @  -231.4ms ######
+cpu=   0.28 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1765 sync_prev_idle= 0.34 wsync= 1.36
+prev_idle=83.68 greedy_idle= 3.63 pin= 0.00
+dir= 3.97 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.03 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.95 dl_preset= 4.08
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:52 +0530, load balance @ -1231.9ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1899 sync_prev_idle= 8.53 wsync= 1.32
+prev_idle=79.15 greedy_idle= 3.42 pin= 0.00
+dir= 1.11 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.48 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.11 rep= 0.00
+dl_clamp= 2.90 dl_preset= 3.58
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:17:57 +0530, load balance @  -232.4ms ######
+cpu=   0.33 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1941 sync_prev_idle= 8.50 wsync= 0.77
+prev_idle=78.10 greedy_idle= 2.94 pin= 0.00
+dir= 1.08 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 8.60 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.99 dl_preset= 5.62
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:02 +0530, load balance @ -1232.9ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2209 sync_prev_idle= 7.56 wsync= 1.09
+prev_idle=74.56 greedy_idle= 2.63 pin= 0.00
+dir= 7.92 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.25 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.67 dl_preset= 3.58
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  -0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:07 +0530, load balance @  -233.4ms ######
+cpu=   0.32 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2006 sync_prev_idle= 8.57 wsync= 1.15
+prev_idle=77.37 greedy_idle= 2.89 pin= 0.00
+dir= 1.20 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 8.82 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 3.14 dl_preset= 5.68
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:12 +0530, load balance @ -1233.9ms ######
+cpu=   0.33 load=    0.04 mig=0 task_err=0 time_used= 2.4ms
+tot=   1868 sync_prev_idle= 5.57 wsync= 2.62
+prev_idle=80.14 greedy_idle= 2.62 pin= 0.00
+dir= 1.55 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.49 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.78 dl_preset= 4.71
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:17 +0530, load balance @  -234.4ms ######
+cpu=   0.33 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   1865 sync_prev_idle= 0.54 wsync= 1.13
+prev_idle=82.95 greedy_idle= 3.43 pin= 0.00
+dir= 4.02 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.94 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.63 dl_preset= 5.31
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:22 +0530, load balance @ -1235.0ms ######
+cpu=   0.32 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1904 sync_prev_idle= 8.30 wsync= 1.79
+prev_idle=77.78 greedy_idle= 3.36 pin= 0.00
+dir= 1.84 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.93 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.73 dl_preset= 4.20
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:27 +0530, load balance @  -235.4ms ######
+cpu=   0.37 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   2999 sync_prev_idle=22.34 wsync= 1.83
+prev_idle=66.86 greedy_idle= 2.13 pin= 0.00
+dir= 1.47 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.37 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.77 dl_preset= 3.60
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:32 +0530, load balance @ -1236.0ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2250 sync_prev_idle= 8.71 wsync= 1.73
+prev_idle=74.40 greedy_idle= 3.16 pin= 0.00
+dir= 5.33 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.67 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.44 dl_preset= 4.22
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:37 +0530, load balance @  -236.5ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1944 sync_prev_idle=10.70 wsync= 1.39
+prev_idle=76.44 greedy_idle= 3.03 pin= 0.00
+dir= 1.75 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.69 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.62 dl_preset= 4.06
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:42 +0530, load balance @ -1237.0ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   2455 sync_prev_idle= 3.67 wsync= 5.70
+prev_idle=79.19 greedy_idle= 3.34 pin= 0.00
+dir= 2.16 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 5.95 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.28 dl_preset= 3.67
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:47 +0530, load balance @  -237.4ms ######
+cpu=   0.32 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1831 sync_prev_idle= 0.38 wsync= 0.93
+prev_idle=82.63 greedy_idle= 3.77 pin= 0.00
+dir= 4.92 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.37 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.11 rep= 0.00
+dl_clamp= 2.51 dl_preset= 4.86
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:52 +0530, load balance @ -1238.0ms ######
+cpu=   0.33 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   1957 sync_prev_idle=11.19 wsync= 1.38
+prev_idle=76.80 greedy_idle= 2.86 pin= 0.00
+dir= 1.48 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.29 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.55 dl_preset= 3.73
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:18:57 +0530, load balance @  -238.5ms ######
+cpu=   0.35 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   1987 sync_prev_idle=10.87 wsync= 0.96
+prev_idle=76.50 greedy_idle= 2.26 pin= 0.00
+dir= 1.76 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.65 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.62 dl_preset= 5.03
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:19:02 +0530, load balance @ -1239.0ms ######
+cpu=   0.40 load=    0.06 mig=0 task_err=0 time_used= 2.4ms
+tot=   1981 sync_prev_idle= 1.01 wsync= 1.16
+prev_idle=79.45 greedy_idle= 4.59 pin= 0.00
+dir= 7.62 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.16 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.05 rep= 0.00
+dl_clamp= 2.42 dl_preset= 3.74
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.06 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.02 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:19:07 +0530, load balance @  -239.5ms ######
+cpu=   0.35 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   2010 sync_prev_idle=11.14 wsync= 1.09
+prev_idle=75.72 greedy_idle= 3.78 pin= 0.00
+dir= 1.64 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.62 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.64 dl_preset= 3.98
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:19:12 +0530, load balance @ -1240.0ms ######
+cpu=   0.30 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   1718 sync_prev_idle= 0.76 wsync= 1.28
+prev_idle=81.90 greedy_idle= 6.05 pin= 0.00
+dir= 1.69 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 8.32 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.85 dl_preset= 5.47
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:19:17 +0530, load balance @  -240.5ms ######
+cpu=   0.38 load=    0.05 mig=0 task_err=0 time_used= 2.5ms
+tot=   1726 sync_prev_idle= 0.98 wsync= 1.27
+prev_idle=83.55 greedy_idle= 3.07 pin= 0.00
+dir= 4.17 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.95 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.06 rep= 0.00
+dl_clamp= 2.67 dl_preset= 4.29
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:19:22 +0530, load balance @ -1241.0ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1556 sync_prev_idle= 1.41 wsync= 1.29
+prev_idle=85.73 greedy_idle= 3.79 pin= 0.00
+dir= 1.16 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.62 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.38 dl_preset= 4.24
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:19:27 +0530, load balance @  -241.5ms ######
+cpu=   0.35 load=    0.04 mig=0 task_err=0 time_used= 2.5ms
+tot=   2016 sync_prev_idle=10.47 wsync= 0.99
+prev_idle=77.08 greedy_idle= 3.37 pin= 0.00
+dir= 0.99 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 7.09 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.68 dl_preset= 4.41
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.04 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.03 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:19:32 +0530, load balance @ -1242.0ms ######
+cpu=   0.37 load=    0.05 mig=0 task_err=0 time_used= 2.4ms
+tot=   1816 sync_prev_idle= 1.16 wsync= 1.05
+prev_idle=82.93 greedy_idle= 3.03 pin= 0.00
+dir= 4.90 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq= 6.94 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 2.97 dl_preset= 3.96
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.01 imbal=  -0.01 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  +0.01 delta=  +0.00
+###### Fri, 27 Nov 2026 15:19:37 +0530, load balance @  -242.5ms ######
+cpu=   0.43 load=    0.08 mig=0 task_err=0 time_used= 2.5ms
+tot=   3458 sync_prev_idle= 7.95 wsync= 2.72
+prev_idle=68.91 greedy_idle= 6.82 pin= 0.00
+dir= 2.31 dir_greedy= 0.00 dir_greedy_far= 0.00
+dsq=11.28 greedy_local= 0.00 greedy_xnuma= 0.00
+kick_greedy= 0.00 rep= 0.00
+dl_clamp= 1.68 dl_preset= 9.60
+slice=20000us
+direct_greedy_cpus=fff
+  kick_greedy_cpus=fff
+  NODE[00] load=  0.08 imbal=  +0.00 delta=  +0.00
+   DOM[00] load=  0.05 imbal=  +0.00 delta=  +0.00
+   DOM[01] load=  0.04 imbal=  -0.00 delta=  +0.00
+EXIT: unregistered from user space
+15:19:41 [0m[34m[INFO] [0mUnregister scx_rusty scheduler

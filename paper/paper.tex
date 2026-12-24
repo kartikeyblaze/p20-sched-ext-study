@@ -1,0 +1,569 @@
+\documentclass[10pt,onecolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyheadoffset{0.7in}
+\fancyhead[L]{\hspace{0.7in}Sched\_ext schedulers vs EEVDF}
+\fancyhead[R]{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\usepackage[margin=0.7in]{geometry}
+\setlength{\columnsep}{0.25in}
+\setlength{\emergencystretch}{3em}
+\tolerance=1500
+\setcounter{tocdepth}{2}
+\graphicspath{{../final_results/plots/}}
+
+\newcommand{\pauthor}[2]{%
+{\large #1}\\[0.25em]
+{\footnotesize Department of Computer Science and Engineering}\\
+{\footnotesize International Institute of Information Technology Bangalore}\\
+{\footnotesize Bengaluru, India}\\[0.15em]
+{\footnotesize #2}%
+}
+
+\begin{document}
+\fontsize{9pt}{10.5pt}\selectfont
+\thispagestyle{plain}
+
+\begin{center}
+{\LARGE\bfseries Schedulers vs.\ EEVDF: A Cross-Machine Study of Tail Latency, Throughput, and Fairness with sched\_ext}\\[0.45em]
+{\large A Three-Machine Evaluation on Desktop and Laptop Linux Systems}\\[1.0em]
+
+\begin{tabular}{@{}ccc@{}}
+\begin{minipage}[t]{0.30\textwidth}\centering
+\pauthor{Kartikey Dubey}{kartikey.dubey@example.com}
+\end{minipage} &
+\begin{minipage}[t]{0.30\textwidth}\centering
+\pauthor{Vini Singh Rajput}{vini.singh.rajput@example.com}
+\end{minipage} &
+\begin{minipage}[t]{0.30\textwidth}\centering
+\pauthor{Shaikh Affan Rais Ahmed}{shaikh.affan.rais.ahmed@example.com}
+\end{minipage} \\[2.6em]
+\begin{minipage}[t]{0.30\textwidth}\centering
+\pauthor{Rishabh Dewangan}{rishabh.dewangan@example.com}
+\end{minipage} &
+\begin{minipage}[t]{0.30\textwidth}\centering
+\pauthor{B.\ Thangaraju}{b.thangaraju@example.com}
+\end{minipage} &
+\end{tabular}
+\end{center}
+
+\vspace{0.6em}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{center}
+\begin{minipage}{0.90\textwidth}\small
+General-purpose Linux scheduling must balance fairness, throughput, and wakeup
+latency across very different machines. We ask whether BPF schedulers available
+through sched\_ext improve on EEVDF as shipped in linux-cachyos (CachyOS patch
+set, Clang LTO + AutoFDO + Propeller), and under what workload and topology
+conditions. We evaluate three systems: a Ryzen 5 3600 desktop with two L3
+domains, a Core 5 210H hybrid laptop with one shared L3, and a Ryzen 5 5600X
+single-CCX desktop. Workloads include schbench wakeup-latency sweeps,
+throughput/fairness batches, a mixed compile+fio+schbench workload, an
+imbalanced load test, GPU measurements, and RAPL energy measurements. With ten
+repeats and exact statistical tests, bpfland reduces laptop wake p99 at 12 hogs
+from 1804 to 506 $\mu$s, but the improvement is bimodal (values cluster near
+9 or 1000 $\mu$s); at 6 hogs it regresses from 10 to 154 $\mu$s. On the
+5600X, bpfland 1.1.5 wins at 12 hogs (1912 to 209 $\mu$s) but regresses under
+24-hog overload (3212 to 5896 $\mu$s), whereas lavd default reaches 13 and
+11 $\mu$s at 12 and 24 hogs. Short-slice EEVDF controls do not reproduce these
+results. Rusty gives no fairness or throughput benefit even on an imbalanced
+workload. p2dq --deadline improves request p99 and RPS but worsens wake p99,
+while p2dq EAS cuts laptop package energy by 14.7\% without latency gains.
+Cosmos improves desktop CUDA frame tails on an RTX 2070 Super but cuts glmark2
+throughput by 82\% on an RX 6800 XT. These results support workload-,
+topology-, and version-aware selection rather than a single replacement
+scheduler.
+\end{minipage}
+\end{center}
+
+\vspace{0.5em}
+\noindent\textbf{Index Terms:} Linux scheduling, sched\_ext, EEVDF, tail latency, fairness, energy, hybrid CPUs.
+
+\clearpage
+\twocolumn
+
+\section{Introduction}
+\label{sec:intro}
+
+The Linux fair scheduler is designed for broad correctness rather than a single
+workload. EEVDF (Earliest Eligible Virtual Deadline First) selects an eligible
+task with the earliest virtual deadline and has been the fair-class scheduler
+since Linux 6.6~\cite{stoica1995eevdf,linux_eevdf,corbet_eevdf}. The sched\_ext
+framework allows scheduling policies written as BPF programs to be loaded at
+run time with kernel-enforced safety~\cite{corbet_schedext,linux_schedext}.
+This makes controlled comparison of alternative policies practical, but it does
+not by itself establish which policy is preferable.
+
+This study compares several sched\_ext schedulers with the baseline on three
+machines. The baseline throughout is EEVDF as shipped in linux-cachyos
+(7.3.5-2 on the first two machines, 7.3.9-1 on the third; CachyOS patch set,
+Clang LTO + AutoFDO + Propeller), abbreviated \emph{kernel EEVDF}; it is not
+vanilla upstream EEVDF. Scheduler versions are 1.1.4 (cosmos 1.1.4) on the
+first two machines and 1.1.5 (cosmos 1.1.8) on the third. The scope is
+empirical: we hold kernel, governor, GUI, power state, workload, and repeat
+count fixed within each comparison and report tail latency, throughput,
+fairness, cache behavior, migrations, and energy.
+
+The contributions are:
+\begin{enumerate}
+\item a protocol with one discarded warm-up, five or ten repeats, and a
+  1-minute load-average gate;
+\item a controlled short-slice EEVDF baseline that tests whether a tuned
+  baseline explains the bpfland gain;
+\item ten-repeat comparisons with exact Mann-Whitney tests, Cliff's delta, and
+  bootstrap intervals for bimodal latency data;
+\item an imbalanced rusty workload and CPU-time fairness measurement;
+\item RAPL energy measurements for p2dq EAS and lavd power modes; and
+\item a third single-CCX AMD desktop that isolates topology and version effects,
+  including a bpfland overload diagnosis and a second GPU/driver stack; and
+\item a cross-machine selection table that states the cost of each choice.
+\end{enumerate}
+
+\section{Hardware, Software, and Method}
+\label{sec:setup}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Systems used in this study.}
+\label{tab:machines}
+\begin{tabular}{p{0.15\columnwidth}p{0.20\columnwidth}p{0.20\columnwidth}p{0.20\columnwidth}}
+\toprule
+Item & Desktop 1 & Laptop 2 & Desktop 3 \\
+\midrule
+CPU & Ryzen 5 3600, 6C/12T & Core 5 210H (P/E) & Ryzen 5 5600X, 6C/12T \\
+L3 & 2 domains, 32 MiB & 1 shared 12 MiB & 1 domain, 32 MiB \\
+GPU & RTX 2070 Super & Intel iGPU & RX 6800 XT (AMD) \\
+GUI & Hyprland & niri & Hyprland \\
+Governor & performance & performance & performance \\
+Kernel & \texttt{7.3.5-2} & \texttt{7.3.5-2} & \texttt{7.3.9-1} \\
+scx & 1.1.4 & 1.1.4 & 1.1.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three kernels were configured with \texttt{CONFIG\_HZ=1000},
+\texttt{CONFIG\_PREEMPT=y}, and \texttt{CONFIG\_PREEMPT\_DYNAMIC=y}.
+\texttt{perf\_event\_paranoid} was $-1$ for counter-based runs. The laptop used
+mains power with the battery at \texttt{Full}. Missing setup facts (memory,
+storage, BIOS/microcode, boost state, and driver versions) are listed as
+limitations rather than guessed.
+
+\begin{sloppypar}
+On a non-CachyOS system, sched\_ext requires Linux 6.12 or later with
+\texttt{CONFIG\_SCHED\_CLASS\_EXT=y}, \texttt{CONFIG\_BPF=y},
+\texttt{CONFIG\_BPF\_SYSCALL=y}, \texttt{CONFIG\_BPF\_JIT=y},
+\texttt{CONFIG\_DEBUG\_INFO\_BTF=y}, \texttt{CONFIG\_BPF\_JIT\_ALWAYS\_ON=y},
+\texttt{CONFIG\_BPF\_JIT\_DEFAULT\_ON=y}, and \texttt{CONFIG\_KALLSYMS\_ALL=y}.
+The \texttt{scx} repository provides \texttt{kernel.config}; schedulers are
+built with \texttt{cargo build --release} and loaded as root~\cite{scx_repo}.
+Activation was checked with \texttt{/sys/kernel/sched\_ext/state} and
+\texttt{/sys/kernel/sched\_ext/root/ops}. The installed version required
+Clang $\geq18$, libbpf $\geq1.2.2$, and Rust $\geq1.91$; upstream
+requirements vary by commit.
+\end{sloppypar}
+
+Workloads were: (i) foreground \texttt{schbench -m 1 -t 2 -r 30} with
+\texttt{stress-ng --cpu} hogs at 0/6/12/24; (ii) a sysbench and 12-hog batch
+with Jain's index; (iii) 12 parallel \texttt{make} clean/build loops, 4-job
+\texttt{fio} randread (\texttt{direct=1}, \texttt{bs=4k}, \texttt{libaio},
+256 MB file in \texttt{/tmp}), and foreground schbench; (iv) an imbalanced
+batch with 4$\times$30 s matrixprod, 4$\times$15 s prime, and 4$\times$8 s fft
+hogs; and (v) CUDA and glmark2 GPU workloads on the desktop. Wake p99 is the
+99th percentile of worker wakeup latency; a hog is one CPU-burning
+\texttt{stress-ng} process; saturation means 12 hogs on these 12-logical-CPU
+systems. Original sweeps did not fix \texttt{--cpu-method}; the imbalanced test
+did. fio was parsed from text rather than JSON, which loses precision and is a
+limitation.
+
+Each case used one warm-up and five or ten repeats. Scheduler statistics were
+captured with \texttt{--stats 5} from the second experiment onward; the first
+addition lacked stats and was not rerun. The 1-minute load gate was added after
+the initial campaign and was applied to all new runs. Original rows and clean
+reruns are both retained; headline tables use clean reruns where available.
+Run order was not fully interleaved at the repeat level, so protocol drift is a
+threat to validity. Medians, ranges, exact Mann-Whitney tests, Cliff's delta,
+and 20,000-sample bootstrap intervals for median ratios were computed with
+\texttt{scripts/compare\_runs.py}.
+
+\section{Results and Findings}
+\label{sec:results}
+
+\subsection{Wakeup Latency and the bpfland Cost}
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Ten-repeat laptop sweep. Values are median (range). RPS and hog
+bogo-ops/s are also medians. Desktop rows from the earlier five-repeat protocol
+are shown separately for context.}
+\label{tab:sweep}
+\begin{tabular}{llrrrrrr}
+\toprule
+Machine & Hogs & Wake p99 & Wake p99.9 & Req p99 & RPS & Hog bogo/s \\
+\midrule
+Laptop EEVDF & 6 & 10 (10--13) & 165 (118--525) & 4952 & 543 & 10709 \\
+Laptop bpfland & 6 & 154 (153--157) & 183 (172--187) & 5408 & 494 & 10574 \\
+Laptop EEVDF & 12 & 1804 (1766--1834) & 2384 (2124--3204) & 18752 & 173 & 16243 \\
+Laptop bpfland & 12 & 506 (9--999) & 1003 (1001--1005) & 10336 & 336 & 15876 \\
+Laptop EEVDF & 24 & 3212 (3204--3212) & 3612 (3220--4092) & 25600 & 163 & 16481 \\
+Laptop bpfland & 24 & 1003 (1003--1003) & 1005 (1005--1007) & 15168 & 225 & 16198 \\
+Desktop EEVDF & 12/24 & 1814/3220 & 2596/3612 & --- & 171/149 & 15027/15215 \\
+Desktop bpfland & 12/24 & 1005/1007 & 1009/1011 & --- & 300/222 & 14434/14665 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{final_sweep_wakeup_p99}
+\caption{Wake p99 across load levels. The laptop curve is non-monotonic because
+bpfland is bimodal at 12 hogs and sits on a 1 ms bucket at 24 hogs.}
+\label{fig:sweep}
+\end{figure*}
+
+Table~\ref{tab:sweep} corrects the initial headline. At 12 hogs, bpfland is
+strictly better than EEVDF (all ten runs beat all ten; $p=1.08\times10^{-5}$,
+Cliff's $\delta=1$), but the median ratio has a wide interval
+$[0.005,0.557]$ because the raw values are
+$9,9,999,999,9,999,999,13,10,999$ $\mu$s. At 24 hogs bpfland is exactly 1003
+$\mu$s in all ten runs, consistent with a histogram bucket or timer effect.
+At 6 hogs bpfland is clearly worse. Hog progress is 1.3--2.3\% lower, so the
+latency win is not obtained by starving background work. The independent
+\texttt{runqlat} capture agrees in direction: laptop EEVDF bucketed p99 was
+about 4095 $\mu$s versus about 2047 $\mu$s for bpfland, with both showing ms-scale
+bucketing.
+
+To test whether an untuned baseline explains the result, short slices were
+requested on schbench workers with \texttt{sched\_setattr()}. Table~\ref{tab:slice}
+shows no reproduction of bpfland: 100 and 1000 $\mu$s worsen wake p99, while
+500 $\mu$s is wake-neutral but severely degrades request p99 and RPS.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Ten-repeat short-slice EEVDF controls at 12 hogs.}
+\label{tab:slice}
+\begin{tabular}{lrrrr}
+\toprule
+Config & Wake p99 & Req p99 & RPS & $p$ vs default \\
+\midrule
+Default & 1804 & 18752 & 173 & --- \\
+100 $\mu$s & 2260 & 39232 & 121 & $1.08\times10^{-5}$ \\
+500 $\mu$s & 1730 & 35968 & 123 & 0.48 \\
+1000 $\mu$s & 2002 & 32688 & 128 & $1.08\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rusty Under Balanced and Imbalanced Load}
+
+On the original uniform 12-task batch, rusty was throughput- and
+fairness-neutral while adding many migrations. Because balanced CPU-bound tasks
+cannot expose domain load balancing, we added an imbalanced workload and
+computed Jain's index from \texttt{/proc/<pid>/schedstat} CPU time.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Imbalanced laptop workload, ten repeats. Jain is on CPU time; Cache M is millions of cache misses.}
+\label{tab:rusty}
+\begin{tabular}{lrrrr}
+\toprule
+Config & Jain & Mig & Cache M & Hog bogo \\
+\midrule
+EEVDF & 0.7675 & 1114 & 35.6 & 22570 \\
+Rusty default & 0.7677 & 4877 & 30.8 & 21880 \\
+Rusty no-LB & 0.7676 & 5393 & 31.9 & 22450 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neither rusty variant improves fairness ($p=0.075$ and $p=0.63$) or hog
+throughput ($p=0.089$ and $p=0.22$). Migrations increase 4--5x
+($p<10^{-4}$). Cache misses are lower, but this does not translate into
+throughput or fairness. Internal rusty statistics report \texttt{mig=0} even in
+default mode on this build, so perf migrations are not a clean counter of
+rusty's own balancer. The absence of a benefit is therefore a property of the
+workload/topology combination, not evidence that the flag did nothing.
+
+\subsection{p2dq: Trade-offs and Energy}
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Mixed compile+fio+schbench workload. Desktop fio values are normalised
+to raw IOPS. Energies are from the ten-repeat laptop RAPL campaign (30 s).}
+\label{tab:p2dq}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Machine & Config & Wake p99 & Req p99 & RPS & fio IOPS & Cache & Mig & Energy pkg \\
+\midrule
+Desktop & EEVDF & 1630 & 15312 & 269 & 488k & 8.27B & 40344 & --- \\
+Desktop & p2dq default & 10352 & 20256 & 257 & 429k & 8.32B & 123705 & --- \\
+Desktop & p2dq --deadline & 2964 & 10896 & 278 & 445k & 8.50B & 186033 & --- \\
+Laptop & EEVDF & 1878 & 19040 & 227 & 776k & 5.16B & 42108 & --- \\
+Laptop & p2dq default & 2006 & 11984 & 239 & 609k & 6.00B & 221754 & 194.1 J \\
+Laptop & p2dq EAS & 2014 & 11920 & 236 & 617k & 5.62B & 204269 & 165.6 J \\
+Laptop & p2dq --deadline & 2022 & 9584 & 260 & 707k & 5.64B & 249492 & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Default p2dq is severely negative for desktop wake p99 and mildly negative on
+the laptop. \texttt{--deadline} is the best p2dq configuration for request
+p99, RPS, and fio, but it worsens wake p99 relative to EEVDF. EAS lowers cache
+misses and migrations and reduces package energy by 14.7\% ($p=1.08\times10^{-5}$)
+and core energy by 2.0\%, with no latency or RPS gain. This is a real energy
+benefit despite EAS using frequency-based estimates because no kernel energy
+model is present. Virtual-LLC partitioning was excluded: the 4$\times$2-core
+form triggered the sched\_ext watchdog after a 25 s runnable-task stall,
+demonstrating that the safety mechanism works; the 2$\times$4-core form ran but
+was highly variable.
+
+\subsection{Lavd Placement and Power Modes}
+
+Lavd's best laptop result remains P-core-pinned foreground: wake p99 999
+$\mu$s at 12 hogs versus 2046 unpinned. A P-core-pinned EEVDF control changes
+kernel EEVDF only from 1794 to 1754 $\mu$s, so this is a scheduler-placement
+interaction. Power modes do not reproduce it. The new RAPL campaign confirms
+this: lavd \texttt{--powersave} versus \texttt{--performance} gives package
+energy 194.4 J versus 194.9 J ($p=0.48$) and indistinguishable latency/RPS.
+The scheduler flag does not lower OS governor frequency, which stayed
+\texttt{performance}.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Desktop GPU study under 12 CPU hogs. `nogpu' is the non-GPU-aware
+Cosmos control.}
+\label{tab:gpu}
+\begin{tabular}{lrr}
+\toprule
+Case & CUDA frame p99 & glmark score \\
+\midrule
+EEVDF & 14.11 ms & 20870 \\
+Cosmos -g & 9.72 ms & 22847 \\
+Cosmos without -g & 9.53 ms & 22890 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The CUDA frame is timed with \texttt{steady\_clock} around H2D copy, kernel,
+and D2H copy; glmark2 ran jellyfish off-screen at 1280$\times$720. The figure
+plots glmark scores divided by 1000, not FPS. The `nogpu' control shows that
+the CUDA tail improvement is not solely explained by GPU-awareness, a caveat
+missing from the earlier draft.
+
+\subsection{Third Machine: Single-CCX Desktop and Overload Diagnosis}
+
+A third desktop (Ryzen 5 5600X, Zen 3, 6C/12T, one 32~MiB L3, kernel
+7.3.9-1-cachyos, scx-scheds 1.1.5, RX 6800 XT) repeated the protocol to
+separate topology and version effects. Table~\ref{tab:third} and
+Fig.~\ref{fig:three} summarize the sweep; ten repeats were used for the
+headline EEVDF and bpfland rows.
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Third-machine (5600X) results. Sweep entries are median (range) wake
+p99 in $\mu$s. Energy is ten-repeat RAPL package energy over 30~s.}
+\label{tab:third}
+\begin{tabular}{llrrrr}
+\toprule
+Case & Hogs / workload & EEVDF & Scheduler & RPS & Energy \\
+\midrule
+bpfland default & 12 hogs & 1912 (1782--2260) & 209 (138--305) & 191 / 368 & --- \\
+bpfland default & 24 hogs & 3212 (3212--3212) & 5896 (3716--8240) & 128 / 229 & --- \\
+lavd default & 12 hogs & 1912 & 13 (13--14) & 191 / 330 & --- \\
+lavd default & 24 hogs & 3212 & 11 (11--11) & 128 / 319 & --- \\
+scx\_eevdf & 12 / 24 hogs & 1912 / 3212 & 3916 / 5640 & --- & --- \\
+rusty default & uniform / imbalanced & 12771 eps / 0.7677 & 12789 eps / 0.7678 & --- & --- \\
+p2dq --deadline & mixed wake / req p99 & 1622 / 16420 & 2002 / 10450 & 253 / 245 & 329.3 / 328.3~J \\
+lavd default & mixed workload & 1622 & 30 & 257 / 343 & 328.5~J \\
+Cosmos & glmark2 + 12 hogs & 5517 FPS & 967 FPS ($-82\%$) & --- & 329.1~J \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{three_machine_sweep_wake_p99}
+\caption{Same sweep on all three machines. On the single-CCX 5600X, lavd stays
+near 10~$\mu$s while bpfland 1.1.5 crosses above EEVDF at 24 hogs.}
+\label{fig:three}
+\end{figure*}
+
+The 12-hog bpfland result is stable rather than bimodal (exact Mann--Whitney
+$p=1.08\times10^{-5}$, bootstrap ratio 0.111 [0.086, 0.133]), and an
+overlapping \texttt{runqlat} capture confirms it: the share of events at
+$\geq$1024~$\mu$s falls from 37.0\% to 1.85\%, and overlapping schbench wake
+p99 falls from 1958 to 286~$\mu$s. At 24 hogs, however, bpfland regresses to
+5896~$\mu$s (ratio 1.836 [1.222, 1.968], $p=1.08\times10^{-5}$). Five-repeat
+diagnostics isolate the mechanism: \texttt{--no-preempt} restores p99 to
+2996~$\mu$s but raises p50 from 8 to 1001~$\mu$s and drops RPS from 229 to 105,
+while \texttt{--no-vtime-borrowing} (6136~$\mu$s) and \texttt{-m all}
+(4424~$\mu$s) do not help. Default 24-hog stats show 4700--4900 preempts per
+interval, so excessive preemption under overload, not domain placement or
+vtime borrowing, drives the regression. Meanwhile lavd default achieves 13 and
+11~$\mu$s at 12 and 24 hogs with roughly double EEVDF's RPS; no lavd policy
+flag or foreground pinning improves on it on this homogeneous CPU.
+
+Two further topology/version effects appear here. NPB BT.A at 4 and 9 ranks
+is identical across EEVDF, rusty, p2dq, and cosmos (14533 and 24700~Mop/s),
+confirming that the ~40\% 4-rank penalty on the dual-CCX desktop is a
+placement effect rather than sched\_ext overhead. Conversely, generic Cosmos
+cuts glmark2 throughput from 5517 to 967 FPS on the AMD/Mesa stack
+(Fig.~\ref{fig:gpu3}), while \texttt{-g} remains inert
+(\texttt{gpu\_dispatches=0}), reversing the sign of the RTX 2070 Super result.
+Version 1.1.5 removed \texttt{--disable-smt}, \texttt{--enable-eas}, and
+\texttt{--virt-llc-enabled}, so those earlier configuration arms do not exist
+on the third machine.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{three_machine_cosmos_gpu}
+\caption{Cosmos glmark2 FPS change relative to EEVDF on the two discrete-GPU
+machines ($+9.5\%$ on RTX 2070 Super, $-82\%$ on RX 6800 XT).}
+\label{fig:gpu3}
+\end{figure}
+
+\subsection{Selection Guidance}
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Workload- and topology-specific selection table.}
+\label{tab:selection}
+\begin{tabular}{p{0.23\textwidth}p{0.19\textwidth}p{0.22\textwidth}p{0.23\textwidth}}
+\toprule
+Workload/topology & Best observed & Gain & Cost/caveat \\
+\midrule
+Saturated hybrid laptop, tail wake & bpfland at 12 hogs & median 506 vs 1804 $\mu$s & bimodal; 6-hog regression \\
+Saturated laptop, controllable placement & lavd P-pinned & 999 vs 2046 $\mu$s & requires taskset \\
+Single-CCX desktop, tail wake & lavd default & 13/11 vs 1912/3212 $\mu$s & bpfland 1.1.5 regresses at 24 hogs \\
+Mixed laptop request/I/O & p2dq --deadline & req p99 9584 vs 11984 & wake p99 +8\%; fio $-9\%$ \\
+Energy-sensitive mixed laptop & p2dq EAS & package energy $-14.7\%$ & no latency/RPS gain \\
+Uniform batch & kernel EEVDF & baseline & rusty adds migrations without gain \\
+NVIDIA desktop GPU tail & Cosmos -g & frame p99 $-31\%$ & `nogpu' control similar; stack specific \\
+AMD desktop GPU under load & kernel EEVDF & baseline & Cosmos cuts glmark2 FPS by 82\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Related Work}
+
+EEVDF originates with Stoica and Abdel-Wahab~\cite{stoica1995eevdf} and was
+integrated into Linux after a multi-year CFS-to-EEVDF transition~\cite{corbet_eevdf,linux_eevdf}.
+sched\_ext lowered the cost of scheduler experimentation by allowing BPF
+policies to be loaded dynamically~\cite{corbet_schedext,linux_schedext,scx_repo}.
+ghOSt similarly delegated scheduling decisions to userspace with low
+overhead~\cite{ghost2021}, while Lozi et al.~showed that subtle scheduler bugs
+can leave cores idle and distort tail latency~\cite{wastedcores2016}. The ASA
+study evaluates several sched\_ext schedulers, including bpfland, p2dq, lavd,
+and rusty, and reports adaptive selection gains over EEVDF~\cite{asa2025}. Our
+work differs by focusing on reproducibility, bimodal tails, energy, kernel and
+scheduler version effects, and three contrasting commodity machines.
+
+\section{Threats to Validity}
+
+The machines differ in CPU vendor, L3 topology, GUI compositor, cooling, GPU,
+kernel version, and scheduler version, so single-factor causal claims are not
+identified across machines. The dual-CCX explanation for p2dq is supported by
+the single-CCX 5600X null wake result, but a same-machine cpuset ablation was
+not completed. Run order was not interleaved at the repeat level, and early
+baseline rows predate the load gate. Statistics use \texttt{--stats 5}, which
+adds periodic work; the first addition lacked it and was not rerun. The 1 ms
+plateau may reflect schbench histogram buckets or a timer effect; runqlat
+supports the direction but not an exact latency value. fio text parsing loses
+precision. EAS has no kernel energy model. The desktop GPU control uses 36
+one-second samples, too few to rule out idle gaps.
+
+\section{Limitations}
+
+Several review items remain unmeasured: C-state limiting requires a reboot with
+\texttt{intel\_idle.max\_cstate=1}; per-CPU utilization and per-hog CPU time
+were not collected in the original sweep; Nsight Systems was not used; and no
+same-machine L3 cpuset ablation was performed. The desktop Tier B plan was
+carried out on the third machine (ten-repeat sweeps, short-slice EEVDF,
+imbalanced rusty, \texttt{runqlat} cross-checks, and RAPL energy), while
+C-state limiting and Nsight remain outside this study. We therefore limit
+claims to the measured systems and workloads.
+
+\section{Future Work}
+
+Future work should repeat rusty on a NUMA/imbalanced server workload, add a
+same-desktop single-L3 cpuset ablation, collect per-CPU utilization and
+\texttt{runqlat} distributions for every case, add JSON fio parsing, test
+bpfland 1.1.5 overload tuning on additional single-CCX systems, and use Nsight
+Systems for GPU idle-time analysis. Confidence intervals and effect sizes
+should accompany all headline results.
+
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+
+OpenCode (Hy4 flash Free model) assisted with hands-on scripting, benchmark
+orchestration, parsing, and statistical analysis, and later with editing this
+paper. The authors verified the measurements and approved the final text.
+
+\begin{thebibliography}{99}\scriptsize
+\bibitem{stoica1995eevdf} I.~Stoica and H.~Abdel-Wahab, ``Earliest eligible
+virtual deadline first,'' Tech. Rep., Old Dominion University, 1995.
+\url{https://people.eecs.berkeley.edu/~istoica/papers/eevdf-tr-95.pdf}
+
+\bibitem{linux_eevdf} Linux Kernel Documentation, ``EEVDF Scheduler.''
+\url{https://docs.kernel.org/scheduler/sched-eevdf.html}
+
+\bibitem{corbet_eevdf} J.~Corbet, ``An EEVDF CPU scheduler for Linux,''
+LWN.net, 2023. \url{https://lwn.net/Articles/925371/}
+
+\bibitem{corbet_schedext} J.~Corbet, ``The extensible scheduler class,''
+LWN.net, 2023. \url{https://lwn.net/Articles/922405/}
+
+\bibitem{linux_schedext} Linux Kernel Documentation, ``Extensible Scheduler
+Class (sched\_ext).'' \url{https://docs.kernel.org/scheduler/sched-ext.html}
+
+\bibitem{scx_repo} sched-ext, ``scx: sched\_ext schedulers and tools,''
+GitHub. \url{https://github.com/sched-ext/scx}
+
+\bibitem{cachyos} CachyOS, ``linux-cachyos kernel.'' \url{https://github.com/CachyOS/linux-cachyos}
+
+\bibitem{jain1984} R.~K.~Jain et al., ``A quantitative measure of fairness and
+discrimination for resource allocation,'' DEC TR-301, 1984.
+\url{https://www.cs.wustl.edu/~jain/papers/ftp/fairness.pdf}
+
+\bibitem{schbench} M.~Clapham, ``schbench: a scheduler benchmark.'' \url{https://github.com/masoncl/schbench}
+
+\bibitem{fio} J.~Axboe, ``fio: flexible I/O tester.''
+\url{https://fio.readthedocs.io/en/latest/fio_doc.html}
+
+\bibitem{stressng} C.~I.~King, ``stress-ng.'' \url{https://github.com/ColinIanKing/stress-ng}
+
+\bibitem{perf} Linux Kernel Documentation, ``perf: Linux profiling with
+performance counters.'' \url{https://perfwiki.github.io/main/tutorial/}
+
+\bibitem{asa2025} ``Mixture-of-Schedulers: An Adaptive Scheduling Agent as a
+Learned Router for Expert Policies,'' arXiv:2511.11628, 2025.
+\url{https://arxiv.org/abs/2511.11628}
+
+\bibitem{ghost2021} J.~T.~Humphries et al., ``ghOSt: Fast \& Flexible
+User-Space Delegation of Linux Scheduling,'' SOSP '21.
+\url{https://doi.org/10.1145/3477132.3483542}
+
+\bibitem{wastedcores2016} J.-P.~Lozi et al., ``The Linux Scheduler: A Decade
+of Wasted Cores,'' EuroSys '16. \url{https://doi.org/10.1145/2901318.2901326}
+\end{thebibliography}
+
+\end{document}

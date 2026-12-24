@@ -1,0 +1,5 @@
+d5600x_p2dq_deadline_npb4_r1: time=11.58s mops=14535.66 verify=SUCCESSFUL
+d5600x_p2dq_deadline_npb4_r2: time=11.56s mops=14553.49 verify=SUCCESSFUL
+d5600x_p2dq_deadline_npb4_r3: time=11.56s mops=14557.18 verify=SUCCESSFUL
+d5600x_p2dq_deadline_npb4_r4: time=11.63s mops=14468.00 verify=SUCCESSFUL
+d5600x_p2dq_deadline_npb4_r5: time=11.59s mops=14518.82 verify=SUCCESSFUL

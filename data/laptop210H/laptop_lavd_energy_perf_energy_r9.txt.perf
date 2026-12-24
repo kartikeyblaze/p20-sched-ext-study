@@ -1,0 +1,10 @@
+# started on Wed Dec 16 15:08:19 2026
+
+
+ Performance counter stats for 'system wide':
+
+          1,193.71 Joules power/energy-pkg/                                                     
+            949.97 Joules power/energy-cores/                                                   
+
+      30.004890048 seconds time elapsed
+

@@ -1,0 +1,5 @@
+laptop_eevdf_p2dq_r1: p99=1886us rps=228 fio=759 cache-miss=0 mig=42189
+laptop_eevdf_p2dq_r2: p99=1878us rps=226 fio=732 cache-miss=0 mig=42413
+laptop_eevdf_p2dq_r3: p99=1782us rps=225 fio=763 cache-miss=0 mig=41873
+laptop_eevdf_p2dq_r4: p99=1942us rps=228 fio=748 cache-miss=0 mig=42108
+laptop_eevdf_p2dq_r5: p99=1826us rps=227 fio=786 cache-miss=0 mig=41949

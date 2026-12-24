@@ -1,0 +1,5 @@
+laptop_rusty_nolb_rusty_r1: events/s=9274 time=20.0s jain=0.9996 mig=4322
+laptop_rusty_nolb_rusty_r2: events/s=9311 time=20.0s jain=0.9996 mig=4079
+laptop_rusty_nolb_rusty_r3: events/s=9300 time=20.0s jain=0.9996 mig=4885
+laptop_rusty_nolb_rusty_r4: events/s=9322 time=20.0s jain=0.9998 mig=5255
+laptop_rusty_nolb_rusty_r5: events/s=9289 time=20.0s jain=0.9998 mig=4090

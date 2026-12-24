@@ -1,0 +1,5 @@
+d5600x_p2dq_interactive_p2dq_r1: p99=1990us rps=234 fio=295000 cache-miss=16213027517 mig=253641
+d5600x_p2dq_interactive_p2dq_r2: p99=1982us rps=234 fio=295000 cache-miss=15919052569 mig=254192
+d5600x_p2dq_interactive_p2dq_r3: p99=1990us rps=236 fio=293000 cache-miss=15973110176 mig=252840
+d5600x_p2dq_interactive_p2dq_r4: p99=1998us rps=233 fio=295000 cache-miss=16209756107 mig=253391
+d5600x_p2dq_interactive_p2dq_r5: p99=1986us rps=235 fio=291000 cache-miss=15895237320 mig=246581

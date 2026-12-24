@@ -1,0 +1,10 @@
+stress-ng: info:  [409503] setting to a 1 min run per stressor
+stress-ng: info:  [409503] dispatching hogs: 1 cpu
+stress-ng: metrc: [409503] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [409503]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [409503] cpu               78068     60.00     57.65      0.01      1301.09        1354.05
+stress-ng: info:  [409503] skipped: 0
+stress-ng: info:  [409503] passed: 1: cpu (1)
+stress-ng: info:  [409503] failed: 0
+stress-ng: info:  [409503] metrics untrustworthy: 0
+stress-ng: info:  [409503] successful run completed in 1 min

@@ -1,0 +1,6 @@
+run,scheduler,config,kernel,sched_ext_state,wake_p99_us,wake_p99_9_us,req_p99_us,avg_rps,fio_read_iops,cache_misses,context_switches,cpu_migrations
+laptop_p2dq_virtllc_p2dq_r1,p2dq,virt-llc,7.3.5-2-cachyos,enabled,1674,4200,8912,546.40,556000,1831441412,243696,64682
+laptop_p2dq_virtllc_p2dq_r2,p2dq,virt-llc,7.3.5-2-cachyos,enabled,31,124,3620,908.07,266000,1113842215,235632,22133
+laptop_p2dq_virtllc_p2dq_r3,p2dq,virt-llc,7.3.5-2-cachyos,enabled,14992,15856,48448,48.53,184000,765765726,87130,16708
+laptop_p2dq_virtllc_p2dq_r4,p2dq,virt-llc,7.3.5-2-cachyos,enabled,184,3604,4376,682.47,1400000,1379316938,190868,27502
+laptop_p2dq_virtllc_p2dq_r5,p2dq,virt-llc,7.3.5-2-cachyos,enabled,10416,14992,35264,111.70,399000,1484843130,169250,20932

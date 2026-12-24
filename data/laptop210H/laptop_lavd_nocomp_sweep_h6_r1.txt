@@ -1,0 +1,78 @@
+# 2026-11-26T19:30:31+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=6 repeat=1
+Wakeup Latencies percentiles (usec) runtime 10 (s) (6042 total samples)
+	  50.0th: 4          (1507 samples)
+	  90.0th: 19         (1482 samples)
+	* 99.0th: 120        (527 samples)
+	  99.9th: 165        (54 samples)
+	  min=1, max=216
+Request Latencies percentiles (usec) runtime 10 (s) (6046 total samples)
+	  50.0th: 2428       (1780 samples)
+	  90.0th: 4456       (2428 samples)
+	* 99.0th: 4712       (535 samples)
+	  99.9th: 5064       (51 samples)
+	  min=2150, max=5623
+RPS percentiles (requests) runtime 10 (s) (11 total samples)
+	  20.0th: 539        (3 samples)
+	* 50.0th: 603        (3 samples)
+	  90.0th: 679        (4 samples)
+	  min=523, max=708
+sched delay: message 0 (usec) worker 0 (usec)
+current rps: 548.97
+Wakeup Latencies percentiles (usec) runtime 20 (s) (11756 total samples)
+	  50.0th: 4          (2575 samples)
+	  90.0th: 65         (4334 samples)
+	* 99.0th: 114        (885 samples)
+	  99.9th: 165        (102 samples)
+	  min=1, max=216
+Request Latencies percentiles (usec) runtime 20 (s) (11767 total samples)
+	  50.0th: 3092       (3352 samples)
+	  90.0th: 4504       (4758 samples)
+	* 99.0th: 4728       (1022 samples)
+	  99.9th: 5112       (92 samples)
+	  min=2150, max=5623
+RPS percentiles (requests) runtime 20 (s) (21 total samples)
+	  20.0th: 539        (5 samples)
+	* 50.0th: 581        (6 samples)
+	  90.0th: 677        (8 samples)
+	  min=474, max=708
+sched delay: message 0 (usec) worker 0 (usec)
+current rps: 605.96
+Wakeup Latencies percentiles (usec) runtime 30 (s) (17471 total samples)
+	  50.0th: 4          (3546 samples)
+	  90.0th: 65         (7015 samples)
+	* 99.0th: 110        (1316 samples)
+	  99.9th: 169        (158 samples)
+	  min=1, max=216
+Request Latencies percentiles (usec) runtime 30 (s) (17486 total samples)
+	  50.0th: 4036       (4049 samples)
+	  90.0th: 4536       (7073 samples)
+	* 99.0th: 4728       (1501 samples)
+	  99.9th: 5096       (149 samples)
+	  min=2150, max=5679
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 535        (7 samples)
+	* 50.0th: 581        (9 samples)
+	  90.0th: 639        (12 samples)
+	  min=474, max=708
+sched delay: message 0 (usec) worker 0 (usec)
+current rps: 585.97
+Wakeup Latencies percentiles (usec) runtime 30 (s) (17471 total samples)
+	  50.0th: 4          (3546 samples)
+	  90.0th: 65         (7015 samples)
+	* 99.0th: 110        (1316 samples)
+	  99.9th: 169        (158 samples)
+	  min=1, max=216
+Request Latencies percentiles (usec) runtime 30 (s) (17488 total samples)
+	  50.0th: 4036       (4050 samples)
+	  90.0th: 4536       (7074 samples)
+	* 99.0th: 4728       (1501 samples)
+	  99.9th: 5096       (149 samples)
+	  min=2150, max=5679
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 535        (7 samples)
+	* 50.0th: 581        (9 samples)
+	  90.0th: 639        (12 samples)
+	  min=474, max=708
+average rps: 582.93
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1

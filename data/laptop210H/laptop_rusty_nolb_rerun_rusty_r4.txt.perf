@@ -1,0 +1,10 @@
+# started on Sat Nov 28 13:29:45 2026
+
+
+ Performance counter stats for 'system wide':
+
+            13,554      context-switches                                                      
+             6,465      cpu-migrations                                                        
+
+      20.002428260 seconds time elapsed
+

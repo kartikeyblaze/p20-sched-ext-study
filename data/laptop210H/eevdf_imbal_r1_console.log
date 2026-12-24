@@ -1,0 +1,8 @@
+./scripts/run_imbalanced_rusty.sh: line 28: /proc/144188/schedstat: No such file or directory
+
+===== laptop_eevdf_imbal_r1 =====
+# 2026-12-09T19:48:08+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            72,117      context-switches                                                      
+             1,338      cpu-migrations                                                        
+       3,08,67,679      cpu_atom/cache-misses/                                                
+       6,70,53,432      cpu_core/cache-misses/                                                

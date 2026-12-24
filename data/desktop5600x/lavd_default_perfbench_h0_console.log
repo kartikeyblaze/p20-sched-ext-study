@@ -1,0 +1,5 @@
+d5600x_lavd_perfh0_r1: 1.38 usecs/op, 724231 ops/sec, hogs=0
+d5600x_lavd_perfh0_r2: 1.46 usecs/op, 683765 ops/sec, hogs=0
+d5600x_lavd_perfh0_r3: 1.46 usecs/op, 686817 ops/sec, hogs=0
+d5600x_lavd_perfh0_r4: 1.45 usecs/op, 691523 ops/sec, hogs=0
+d5600x_lavd_perfh0_r5: 1.45 usecs/op, 688254 ops/sec, hogs=0

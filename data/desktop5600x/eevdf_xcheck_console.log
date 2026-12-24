@@ -1,0 +1,111 @@
+
+===== d5600x_eevdf_xcheck_sweep_h12_r1 =====
+# 2026-12-24T11:31:47+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=1
+	  50.0th: 549        (1298 samples)
+	  90.0th: 1606       (2409 samples)
+	* 99.0th: 2084       (406 samples)
+	  99.9th: 2460       (52 samples)
+	  min=2, max=2556
+Request Latencies percentiles (usec) runtime 30 (s) (5748 total samples)
+	  50.0th: 9968       (1756 samples)
+	  90.0th: 11280      (2273 samples)
+	* 99.0th: 11952      (510 samples)
+	  99.9th: 12496      (46 samples)
+	  min=4419, max=12822
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 189        (9 samples)
+	* 50.0th: 191        (12 samples)
+	  90.0th: 192        (9 samples)
+	  min=188, max=194
+average rps: 191.60
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== d5600x_eevdf_xcheck_sweep_h12_r2 =====
+# 2026-12-24T11:32:27+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=2
+	  50.0th: 8          (1157 samples)
+	  90.0th: 1606       (2478 samples)
+	* 99.0th: 1958       (328 samples)
+	  99.9th: 2476       (52 samples)
+	  min=2, max=2984
+Request Latencies percentiles (usec) runtime 30 (s) (5728 total samples)
+	  50.0th: 10064      (1722 samples)
+	  90.0th: 11312      (2313 samples)
+	* 99.0th: 11920      (470 samples)
+	  99.9th: 12304      (50 samples)
+	  min=4476, max=12809
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 189        (13 samples)
+	* 50.0th: 190        (8 samples)
+	  90.0th: 192        (9 samples)
+	  min=186, max=193
+average rps: 190.93
+sched delay: message 0 (usec) worker 558 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== d5600x_eevdf_xcheck_sweep_h12_r3 =====
+# 2026-12-24T11:33:07+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=3
+	  50.0th: 441        (1234 samples)
+	  90.0th: 1606       (2512 samples)
+	* 99.0th: 2026       (309 samples)
+	  99.9th: 2548       (52 samples)
+	  min=2, max=2746
+Request Latencies percentiles (usec) runtime 30 (s) (5760 total samples)
+	  50.0th: 9968       (1707 samples)
+	  90.0th: 11280      (2313 samples)
+	* 99.0th: 11952      (510 samples)
+	  99.9th: 12624      (51 samples)
+	  min=4444, max=13225
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 189        (7 samples)
+	* 50.0th: 191        (16 samples)
+	  90.0th: 193        (6 samples)
+	  min=187, max=195
+average rps: 192.00
+sched delay: message 0 (usec) worker 558 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== d5600x_eevdf_xcheck_sweep_h12_r4 =====
+# 2026-12-24T11:33:47+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=4
+	  50.0th: 321        (1196 samples)
+	  90.0th: 1606       (2471 samples)
+	* 99.0th: 1914       (350 samples)
+	  99.9th: 2476       (53 samples)
+	  min=2, max=3066
+Request Latencies percentiles (usec) runtime 30 (s) (5758 total samples)
+	  50.0th: 10000      (1759 samples)
+	  90.0th: 11248      (2262 samples)
+	* 99.0th: 11856      (518 samples)
+	  99.9th: 12336      (46 samples)
+	  min=4502, max=12757
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 190        (12 samples)
+	* 50.0th: 191        (8 samples)
+	  90.0th: 192        (9 samples)
+	  min=188, max=194
+average rps: 191.93
+sched delay: message 0 (usec) worker 558 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== d5600x_eevdf_xcheck_sweep_h12_r5 =====
+# 2026-12-24T11:34:27+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=5
+	  50.0th: 124        (848 samples)
+	  90.0th: 1606       (2560 samples)
+	* 99.0th: 1790       (252 samples)
+	  99.9th: 2484       (52 samples)
+	  min=1, max=3215
+Request Latencies percentiles (usec) runtime 30 (s) (5741 total samples)
+	  50.0th: 10064      (1745 samples)
+	  90.0th: 11280      (2263 samples)
+	* 99.0th: 11952      (521 samples)
+	  99.9th: 12656      (48 samples)
+	  min=4475, max=16516
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 189        (11 samples)
+	* 50.0th: 190        (7 samples)
+	  90.0th: 192        (12 samples)
+	  min=188, max=193
+average rps: 191.37
+sched delay: message 0 (usec) worker 559 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+wrote 187 rows to sweep_summary.csv

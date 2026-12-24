@@ -1,0 +1,12 @@
+# started on Thu Nov 26 15:58:33 2026
+
+
+ Performance counter stats for 'system wide':
+
+          3,75,862      context-switches                                                      
+          2,48,809      cpu-migrations                                                        
+    1,82,77,79,538      cpu_atom/cache-misses/                                                
+    3,81,55,76,968      cpu_core/cache-misses/                                                
+
+      30.035965547 seconds time elapsed
+

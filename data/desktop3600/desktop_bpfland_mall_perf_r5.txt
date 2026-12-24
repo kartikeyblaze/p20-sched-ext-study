@@ -1,0 +1,8 @@
+# 2026-11-27T15:38:23+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=bpfland_1.1.4_x86_64_unknown_linux_gnu hogs=12
+# Running 'sched/pipe' benchmark:
+# Executed 1000000 pipe operations between two processes
+
+     Total time: 7.349 [sec]
+
+       7.349789 usecs/op
+         136058 ops/sec

@@ -1,0 +1,8 @@
+# 2026-12-23T14:19:55+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=rusty_1.1.5_x86_64_unknown_linux_gnu hogs=0
+# Running 'sched/pipe' benchmark:
+# Executed 1000000 pipe operations between two processes
+
+     Total time: 2.868 [sec]
+
+       2.868792 usecs/op
+         348578 ops/sec

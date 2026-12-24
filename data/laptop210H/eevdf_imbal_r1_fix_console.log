@@ -1,0 +1,31 @@
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146496/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146514/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146497/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146515/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146498/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146510/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146499/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146516/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146500/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146513/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146501/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146509/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146502/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146511/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146503/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146512/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146504/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146518/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146505/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146521/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146506/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146519/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146507/schedstat: No such file or directory
+./scripts/run_imbalanced_rusty.sh: line 37: /proc/146520/schedstat: No such file or directory
+
+===== laptop_eevdf_imbal_r1 =====
+# 2026-12-09T20:03:02+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            77,040      context-switches                                                      
+             1,611      cpu-migrations                                                        
+       2,33,46,293      cpu_atom/cache-misses/                                                
+       8,11,71,452      cpu_core/cache-misses/                                                

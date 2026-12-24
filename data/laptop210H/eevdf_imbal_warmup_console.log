@@ -1,0 +1,7 @@
+
+===== laptop_eevdf_imbal_warmup =====
+# 2026-12-09T19:47:27+05:30 kernel=7.3.5-2-cachyos sched_ext=disabled ops=none
+            75,688      context-switches                                                      
+             1,497      cpu-migrations                                                        
+       2,50,98,813      cpu_atom/cache-misses/                                                
+       7,96,75,352      cpu_core/cache-misses/                                                

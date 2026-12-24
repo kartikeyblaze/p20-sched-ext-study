@@ -1,0 +1,2 @@
+"glmark2 --off-screen -b jellyfish:duration=20 --size 1280x720 --results-file /home/kartikey/p20/results/desktop_cosmos_glmark_warmup.txt.glmark.csv","glmark2","2023.01","NVIDIA Corporation","NVIDIA GeForce RTX 2070 SUPER/PCIe/SSE2","4.6.0 NVIDIA 620.73.04","buf=32 r=8 g=8 b=8 a=8 depth=24 stencil=0 samples=0","1280x720 windowed"
+"[jellyfish] duration=20","22921","0.044","Success"

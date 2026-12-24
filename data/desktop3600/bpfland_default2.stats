@@ -1,0 +1,61 @@
+16:14:36 [0m[34m[INFO] [0mNUMA nodes: 1
+16:14:36 [0m[34m[INFO] [0mDisabling NUMA optimizations
+16:14:36 [0m[34m[INFO] [0mscx_bpfland 1.1.4 x86_64-unknown-linux-gnu SMT on
+16:14:36 [0m[34m[INFO] [0mscheduler options: scx_bpfland --stats 5
+16:14:37 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+16:14:37 [0m[34m[INFO] [0mscheduler flags: 0x36
+16:14:37 [0m[34m[INFO] [0mprimary CPU domain = 0xfff
+16:14:37 [0m[34m[INFO] [0mcpufreq performance level: max
+16:14:37 [0m[34m[INFO] [0mSMT sibling CPUs: [6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5]
+[scx_bpfland] tasks -> r:  2/12 | dispatch -> k: 0     d: 4     s: 0    
+[scx_bpfland] tasks -> r:  3/12 | dispatch -> k: 0     d: 5075  s: 0    
+[scx_bpfland] tasks -> r:  4/12 | dispatch -> k: 0     d: 8474  s: 6    
+[scx_bpfland] tasks -> r:  2/12 | dispatch -> k: 0     d: 5727  s: 9    
+[scx_bpfland] tasks -> r:  3/12 | dispatch -> k: 0     d: 351127 s: 0    
+[scx_bpfland] tasks -> r:  2/12 | dispatch -> k: 0     d: 1228134 s: 21   
+[scx_bpfland] tasks -> r:  3/12 | dispatch -> k: 0     d: 1230022 s: 0    
+[scx_bpfland] tasks -> r:  2/12 | dispatch -> k: 0     d: 1225508 s: 4    
+[scx_bpfland] tasks -> r:  4/12 | dispatch -> k: 0     d: 1222440 s: 0    
+[scx_bpfland] tasks -> r:  6/12 | dispatch -> k: 0     d: 784476 s: 0    
+[scx_bpfland] tasks -> r:  6/12 | dispatch -> k: 0     d: 6679  s: 1    
+[scx_bpfland] tasks -> r:  5/12 | dispatch -> k: 0     d: 6638  s: 1    
+[scx_bpfland] tasks -> r:  1/12 | dispatch -> k: 0     d: 6636  s: 3    
+[scx_bpfland] tasks -> r:  6/12 | dispatch -> k: 0     d: 7056  s: 0    
+[scx_bpfland] tasks -> r:  5/12 | dispatch -> k: 0     d: 5914  s: 0    
+[scx_bpfland] tasks -> r:  5/12 | dispatch -> k: 0     d: 6012  s: 8    
+[scx_bpfland] tasks -> r:  5/12 | dispatch -> k: 0     d: 7422  s: 0    
+[scx_bpfland] tasks -> r:  5/12 | dispatch -> k: 0     d: 6020  s: 0    
+[scx_bpfland] tasks -> r:  5/12 | dispatch -> k: 0     d: 5875  s: 0    
+[scx_bpfland] tasks -> r:  1/12 | dispatch -> k: 0     d: 7468  s: 0    
+[scx_bpfland] tasks -> r:  6/12 | dispatch -> k: 0     d: 6238  s: 1    
+[scx_bpfland] tasks -> r:  8/12 | dispatch -> k: 0     d: 5901  s: 0    
+[scx_bpfland] tasks -> r:  6/12 | dispatch -> k: 0     d: 5708  s: 0    
+[scx_bpfland] tasks -> r:  6/12 | dispatch -> k: 0     d: 7611  s: 0    
+[scx_bpfland] tasks -> r:  6/12 | dispatch -> k: 0     d: 5870  s: 0    
+[scx_bpfland] tasks -> r:  6/12 | dispatch -> k: 0     d: 6322  s: 6    
+[scx_bpfland] tasks -> r:  5/12 | dispatch -> k: 0     d: 7670  s: 0    
+[scx_bpfland] tasks -> r:  5/12 | dispatch -> k: 0     d: 5975  s: 86   
+[scx_bpfland] tasks -> r:  5/12 | dispatch -> k: 0     d: 5695  s: 1    
+[scx_bpfland] tasks -> r:  4/12 | dispatch -> k: 0     d: 8568  s: 20   
+[scx_bpfland] tasks -> r: 12/12 | dispatch -> k: 0     d: 7847  s: 186  
+[scx_bpfland] tasks -> r: 12/12 | dispatch -> k: 0     d: 7041  s: 192  
+[scx_bpfland] tasks -> r: 11/12 | dispatch -> k: 0     d: 9020  s: 236  
+[scx_bpfland] tasks -> r:  2/12 | dispatch -> k: 0     d: 5549  s: 167  
+[scx_bpfland] tasks -> r: 12/12 | dispatch -> k: 0     d: 10759 s: 134  
+[scx_bpfland] tasks -> r: 12/12 | dispatch -> k: 0     d: 5668  s: 289  
+[scx_bpfland] tasks -> r: 12/12 | dispatch -> k: 0     d: 10055 s: 49   
+[scx_bpfland] tasks -> r: 11/12 | dispatch -> k: 0     d: 5517  s: 253  
+[scx_bpfland] tasks -> r: 12/12 | dispatch -> k: 0     d: 10599 s: 486  
+[scx_bpfland] tasks -> r: 12/12 | dispatch -> k: 0     d: 5791  s: 341  
+[scx_bpfland] tasks -> r: 10/12 | dispatch -> k: 0     d: 10789 s: 239  
+[scx_bpfland] tasks -> r: 12/12 | dispatch -> k: 0     d: 5859  s: 278  
+[scx_bpfland] tasks -> r:  1/12 | dispatch -> k: 0     d: 5998  s: 31   
+[scx_bpfland] tasks -> r:  2/12 | dispatch -> k: 0     d: 5277  s: 0    
+[scx_bpfland] tasks -> r:  3/12 | dispatch -> k: 0     d: 6986  s: 0    
+[scx_bpfland] tasks -> r:  1/12 | dispatch -> k: 0     d: 5415  s: 0    
+[scx_bpfland] tasks -> r:  2/12 | dispatch -> k: 0     d: 4630  s: 0    
+[scx_bpfland] tasks -> r:  1/12 | dispatch -> k: 0     d: 3029  s: 3    
+[scx_bpfland] tasks -> r:  2/12 | dispatch -> k: 0     d: 4566  s: 0    
+[scx_bpfland] tasks -> r:  2/12 | dispatch -> k: 0     d: 8149  s: 0    
+EXIT: unregistered from user space
+16:18:46 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler

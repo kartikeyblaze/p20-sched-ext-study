@@ -1,0 +1,5 @@
+d5600x_eevdf_perfh12_r1: 4.58 usecs/op, 218574 ops/sec, hogs=12
+d5600x_eevdf_perfh12_r2: 4.30 usecs/op, 232795 ops/sec, hogs=12
+d5600x_eevdf_perfh12_r3: 4.31 usecs/op, 231754 ops/sec, hogs=12
+d5600x_eevdf_perfh12_r4: 4.54 usecs/op, 220026 ops/sec, hogs=12
+d5600x_eevdf_perfh12_r5: 4.23 usecs/op, 236192 ops/sec, hogs=12

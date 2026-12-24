@@ -1,0 +1,5 @@
+laptop_p2dq_tuned_r1: p99=2076us rps=260 fio=702000 cache-miss=5642491974 mig=251735
+laptop_p2dq_tuned_r2: p99=2018us rps=261 fio=709000 cache-miss=5582160142 mig=249395
+laptop_p2dq_tuned_r3: p99=2124us rps=260 fio=713000 cache-miss=5641317094 mig=249492
+laptop_p2dq_tuned_r4: p99=2018us rps=261 fio=707000 cache-miss=5645694590 mig=250448
+laptop_p2dq_tuned_r5: p99=2022us rps=260 fio=701000 cache-miss=5643356506 mig=248809

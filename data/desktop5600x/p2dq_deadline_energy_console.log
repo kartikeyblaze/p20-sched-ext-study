@@ -1,0 +1,51 @@
+
+===== d5600x_p2dq_deadline_energy_r1 =====
+# 2026-12-24T00:12:05+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,327.71 Joules power/energy-pkg/                                                     
+      30.002266687 seconds time elapsed
+
+===== d5600x_p2dq_deadline_energy_r2 =====
+# 2026-12-24T00:12:41+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,327.95 Joules power/energy-pkg/                                                     
+      30.002884072 seconds time elapsed
+
+===== d5600x_p2dq_deadline_energy_r3 =====
+# 2026-12-24T00:13:16+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,328.31 Joules power/energy-pkg/                                                     
+      30.003973324 seconds time elapsed
+
+===== d5600x_p2dq_deadline_energy_r4 =====
+# 2026-12-24T00:13:51+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,328.05 Joules power/energy-pkg/                                                     
+      30.002149275 seconds time elapsed
+
+===== d5600x_p2dq_deadline_energy_r5 =====
+# 2026-12-24T00:14:27+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,328.09 Joules power/energy-pkg/                                                     
+      30.003624398 seconds time elapsed
+
+===== d5600x_p2dq_deadline_energy_r6 =====
+# 2026-12-24T00:15:02+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,328.30 Joules power/energy-pkg/                                                     
+      30.002019593 seconds time elapsed
+
+===== d5600x_p2dq_deadline_energy_r7 =====
+# 2026-12-24T00:15:37+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,328.80 Joules power/energy-pkg/                                                     
+      30.004858443 seconds time elapsed
+
+===== d5600x_p2dq_deadline_energy_r8 =====
+# 2026-12-24T00:16:13+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,328.77 Joules power/energy-pkg/                                                     
+      30.002960801 seconds time elapsed
+
+===== d5600x_p2dq_deadline_energy_r9 =====
+# 2026-12-24T00:16:48+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,328.73 Joules power/energy-pkg/                                                     
+      30.004385854 seconds time elapsed
+
+===== d5600x_p2dq_deadline_energy_r10 =====
+# 2026-12-24T00:17:24+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,328.72 Joules power/energy-pkg/                                                     
+      30.002801792 seconds time elapsed
+wrote 30 rows to energy_summary.csv

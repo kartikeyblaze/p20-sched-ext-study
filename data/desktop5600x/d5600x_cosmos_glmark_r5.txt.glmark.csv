@@ -1,0 +1,2 @@
+"glmark2 --off-screen -b jellyfish:duration=20 --size 1280x720 --results-file /home/kartikey/Documents/p20/results_5600x/d5600x_cosmos_glmark_r5.txt.glmark.csv","glmark2","2023.01","AMD","AMD Radeon RX 6800 XT (radeonsi, navi21, ACO, DRM 3.64, 7.3.9-1-cachyos)","4.6 (Compatibility Profile) Mesa 26.3.2-arch3.2","buf=32 r=8 g=8 b=8 a=8 depth=32 stencil=0 samples=0","1280x720 windowed"
+"[jellyfish] duration=20","938","1.067","Success"

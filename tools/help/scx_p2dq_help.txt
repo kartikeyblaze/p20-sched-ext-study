@@ -1,0 +1,327 @@
+scx_p2dq: A pick 2 dumb queuing load balancing scheduler.
+
+The BPF part does simple vtime or round robin scheduling in each domain while tracking average load
+of each domain and duty cycle of each task.
+
+Usage: scx_p2dq [OPTIONS]
+
+Options:
+  -v, --verbose...
+          Deprecated, noop, use RUST_LOG or --log-level instead
+
+      --log-level <LOG_LEVEL>
+          Specify the logging level. Accepts rust's envfilter syntax for modular logging:
+          https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#example-syntax.
+          Examples: ["info", "warn,tokio=info"]
+          
+          [default: info]
+
+      --stats <STATS>
+          Enable stats monitoring with the specified interval
+
+      --monitor <MONITOR>
+          Run in stats monitoring mode with the specified interval. Scheduler is not launched
+
+      --version
+          Print version and exit
+
+      --run-id <RUN_ID>
+          Optional run ID for tracking scheduler instances
+
+  -k, --disable-kthreads-local
+          Disables per-cpu kthreads directly dispatched into local dsqs
+
+  -a, --autoslice
+          Enables autoslice tuning
+
+  -r, --interactive-ratio <INTERACTIVE_RATIO>
+          Ratio of interactive tasks for autoslice tuning, percent value from 1-99
+          
+          [default: 10]
+
+      --deadline
+          Enables deadline scheduling
+
+  -e, --eager-load-balance
+          DEPRECATED
+
+  -f, --freq-control
+          Enables CPU frequency control
+
+  -g, --greedy-idle-disable <GREEDY_IDLE_DISABLE>
+          ***DEPRECATED*** Disables greedy idle CPU selection, may cause better load balancing on
+          multi-LLC systems
+          
+          [default: false]
+          [possible values: true, false]
+
+  -y, --interactive-sticky
+          Interactive tasks stay sticky to their CPU if no idle CPU is found
+
+      --interactive-fifo
+          ***DEPRECATED*** Interactive tasks are FIFO scheduled
+
+  -d, --dispatch-pick2-disable
+          Disables pick2 load balancing on the dispatch path
+
+      --dispatch-lb-busy <DISPATCH_LB_BUSY>
+          Enables pick2 load balancing on the dispatch path when LLC utilization is under the
+          specified utilization
+          
+          [default: 75]
+
+      --dispatch-lb-interactive <DISPATCH_LB_INTERACTIVE>
+          Enables pick2 load balancing on the dispatch path for interactive tasks
+          
+          [default: true]
+          [possible values: true, false]
+
+      --keep-running
+          Enable tasks to run beyond their timeslice if the CPU is idle
+
+      --atq-enabled <ATQ_ENABLED>
+          Use a arena based queues (ATQ) for task queueing
+          
+          [default: false]
+          [possible values: true, false]
+
+      --dhq-enabled <DHQ_ENABLED>
+          Use a double helix queue (DHQ) for LLC migration. DHQ provides two-strand queue structure
+          for cache-aware task migration between LLCs
+          
+          [default: false]
+          [possible values: true, false]
+
+      --dhq-max-imbalance <DHQ_MAX_IMBALANCE>
+          Maximum imbalance allowed between DHQ strands. Controls how far one strand can dequeue
+          ahead of the other. Lower values maintain tighter balance, higher values allow more
+          asymmetric cross-LLC migration (0 = unlimited)
+          
+          [default: 3]
+
+      --cpu-priority <CPU_PRIORITY>
+          Schedule based on preferred core values available on some x86 systems with the appropriate
+          CPU frequency governor (ex: amd-pstate)
+          
+          [default: false]
+          [possible values: true, false]
+
+      --interactive-dsq <INTERACTIVE_DSQ>
+          ***DEPRECATED*** Use a separate DSQ for interactive tasks
+          
+          [default: true]
+          [possible values: true, false]
+
+      --wakeup-lb-busy <WAKEUP_LB_BUSY>
+          DEPRECATED
+          
+          [default: 0]
+
+      --wakeup-llc-migrations
+          Allow LLC migrations on the wakeup path
+
+      --fork-balance <FORK_BALANCE>
+          Enable fork-time load balancing across LLCs. New child processes are placed on less loaded
+          LLCs when the parent's LLC is overloaded
+          
+          [default: true]
+          [possible values: true, false]
+
+      --exec-balance <EXEC_BALANCE>
+          Enable exec-time load balancing across LLCs. Tasks transitioning from fork to exec are
+          migrated to less loaded LLCs if beneficial
+          
+          [default: true]
+          [possible values: true, false]
+
+      --select-idle-in-enqueue
+          **DEPRECATED*** Allow selecting idle in enqueue path
+
+      --queued-wakeup
+          Allow queued wakeup
+
+      --idle-resume-us <IDLE_RESUME_US>
+          Set idle QoS resume latency based in microseconds
+
+      --max-dsq-pick2 <MAX_DSQ_PICK2>
+          Only pick2 load balance from the max DSQ
+          
+          [default: false]
+          [possible values: true, false]
+
+      --task-slice <TASK_SLICE>
+          Task slice tracking, slices are automatically scaled based on utilization rather than the
+          predetermined slice index
+          
+          [default: false]
+          [possible values: true, false]
+
+  -s, --min-slice-us <MIN_SLICE_US>
+          Scheduling min slice duration in microseconds
+          
+          [default: 100]
+
+      --lb-mode <LB_MODE>
+          ***DEPRECATED*** Load balance mode
+
+          Possible values:
+          - load:      load of the LLC
+          - nr-queued: number of tasks queued
+          
+          [default: load]
+
+      --sched-mode <SCHED_MODE>
+          Scheduler mode
+
+          Possible values:
+          - default:     Default mode for most workloads
+          - performance: Performance mode prioritizes scheduling on Big cores
+          - efficiency:  Efficiency mode prioritizes scheduling on little cores
+          
+          [default: default]
+
+      --lb-slack-factor <LB_SLACK_FACTOR>
+          Slack factor for load balancing, load balancing is not performed if load is within slack
+          factor percent
+          
+          [default: 5]
+
+  -l, --min-llc-runs-pick2 <MIN_LLC_RUNS_PICK2>
+          Number of runs on the LLC before a task becomes eligbile for pick2 migration on the wakeup
+          path
+          
+          [default: 0]
+
+      --saturated-percent <SATURATED_PERCENT>
+          Saturated percent is the percent at which the system is considered saturated in terms of
+          free CPUs
+          
+          [default: 5]
+
+  -t, --dsq-time-slices <DSQ_TIME_SLICES>
+          Manual definition of slice intervals in microseconds for DSQs, must be equal to number of
+          dumb_queues
+          
+          [default: 500 2500 5000]
+
+  -x, --dsq-shift <DSQ_SHIFT>
+          DSQ scaling shift, each queue min timeslice is shifted by the scaling shift
+          
+          [default: 4]
+
+      --llc-shards <LLC_SHARDS>
+          Number of shards for LLC DSQ sharding. Default 0 means use single DSQ per LLC
+          
+          [default: 3]
+
+  -m, --min-nr-queued-pick2 <MIN_NR_QUEUED_PICK2>
+          Minimum number of queued tasks to use pick2 balancing, 0 to always enabled
+          
+          [default: 0]
+
+  -q, --dumb-queues <DUMB_QUEUES>
+          Number of dumb DSQs
+          
+          [default: 3]
+
+  -i, --init-dsq-index <INIT_DSQ_INDEX>
+          Initial DSQ for tasks
+          
+          [default: 0]
+
+      --virt-llc-enabled <VIRT_LLC_ENABLED>
+          Use a arena based queues (ATQ) for task queueing
+          
+          [default: false]
+          [possible values: true, false]
+
+      --hw-auto-optimize <HW_AUTO_OPTIMIZE>
+          Enable hardware-specific optimizations automatically
+          
+          [default: true]
+          [possible values: true, false]
+
+      --single-llc-fast-path
+          Force single-LLC fast path optimizations
+
+      --enable-pelt <ENABLE_PELT>
+          Enable PELT (Per-Entity Load Tracking) for improved load balancing. PELT uses exponential
+          decay to provide more accurate CPU utilization tracking than simple counters. This may
+          improve load balancing decisions but adds computational overhead
+          
+          [default: true]
+          [possible values: true, false]
+
+      --latency-priority
+          Enable latency priority system (uses task nice value)
+
+      --wakeup-preemption
+          Enable wakeup preemption for latency-critical tasks
+
+      --enable-eas <ENABLE_EAS>
+          Enable Energy-Aware Scheduling (EAS) for big.LITTLE CPUs. Places low-utilization tasks on
+          efficient cores and high-utilization tasks on performance cores. Requires PELT to be
+          enabled. Improves battery life on heterogeneous systems
+          
+          [default: false]
+          [possible values: true, false]
+
+      --uncore-max-freq-mhz <UNCORE_MAX_FREQ_MHZ>
+          Set max uncore frequency in MHz for efficiency mode (Intel only). When set, limits the
+          uncore (L3 cache, memory controller) frequency to reduce power consumption. Original
+          values restored on exit
+
+      --turbo <TURBO>
+          Control CPU turbo boost (Intel only). Set to true to enable turbo, false to disable.
+          Original value restored on exit
+          
+          [possible values: true, false]
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+Topology Options:
+      --virt-llc[=<VIRT_LLC>]
+          Configure virtual LLC partitioning with min and max cores per partition. Format:
+          --virt-llc [min_cores-max_cores]
+          
+          Virtual LLCs allow splitting large LLC domains into smaller partitions to improve
+          scheduling locality and reduce contention. The min and max values define the range of
+          cores that can be grouped together in each virtual LLC partition.
+          
+          Examples: --virt-llc=2-8    (partition with 2-8 cores each) --virt-llc        (use default
+          range: 2-8 cores)
+
+Libbpf Options:
+      --relaxed-maps <RELAXED_MAPS>
+          Parse map definitions non-strictly, allowing extra attributes/data
+          
+          [possible values: true, false]
+
+      --pin-root-path <PIN_ROOT_PATH>
+          Maps that set the 'pinning' attribute in their definition will have their pin_path
+          attribute set to a file in this directory, and be auto-pinned to that path on load;
+          defaults to "/sys/fs/bpf"
+
+      --kconfig <KCONFIG>
+          Additional kernel config content that augments and overrides system Kconfig for CONFIG_xxx
+          externs
+
+      --btf-custom-path <BTF_CUSTOM_PATH>
+          Path to the custom BTF to be used for BPF CO-RE relocations. This custom BTF completely
+          replaces the use of vmlinux BTF for the purpose of CO-RE relocations. NOTE: any other BPF
+          feature (e.g., fentry/fexit programs, struct_ops, etc) will need actual kernel BTF at
+          /sys/kernel/btf/vmlinux
+
+      --bpf-token-path <BPF_TOKEN_PATH>
+          Path to BPF FS mount point to derive BPF token from. Created BPF token will be used for
+          all bpf() syscall operations that accept BPF token (e.g., map creation, BTF and program
+          loads, etc) automatically within instantiated BPF object. If bpf_token_path is not
+          specified, libbpf will consult LIBBPF_BPF_TOKEN_PATH environment variable. If set, it will
+          be taken as a value of bpf_token_path option and will force libbpf to either create BPF
+          token from provided custom BPF FS path, or will disable implicit BPF token creation, if
+          envvar value is an empty string. bpf_token_path overrides LIBBPF_BPF_TOKEN_PATH, if both
+          are set at the same time. Setting bpf_token_path option to empty string disables libbpf's
+          automatic attempt to create BPF token from default BPF FS mount point (/sys/fs/bpf), in
+          case this default behavior is undesirable
+

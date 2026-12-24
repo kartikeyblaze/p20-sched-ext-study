@@ -1,0 +1,381 @@
+Topology-aware scheduler that preserves task-to-CPU locality, built on EEVDF concepts.
+
+Usage: scx_eevdf [OPTIONS]
+
+Options:
+      --exit-dump-len <EXIT_DUMP_LEN>
+          Exit debug dump buffer length. 0 indicates default
+          
+          [default: 0]
+
+  -s, --slice-us <SLICE_US>
+          Maximum scheduling slice duration in microseconds.
+          
+          The default is fair.c's sysctl_sched_base_slice as update_sysctl() sets it: the normalized
+          700 us scaled by 1 + ilog2(min(nr_cpus, 8)), 2.8 ms on eight CPUs or more, so the two
+          schedulers issue requests of the same size on the same machine. A kernel that runs fair.c
+          at some other slice, /sys/kernel/debug/sched/base_slice_ns says which, is matched by
+          setting it here. A task that has company on its CPU is asked for the CPU when its request
+          runs out, by a timer armed for its deadline, see --no-hrtick, so the slice is what it says
+          whatever the kernel's HZ. Without the timer a slice is only acted on from the tick, and
+          one of exactly a tick buys two: the task is handed the CPU a few microseconds after the
+          tick that freed it, so at the next tick it is those few microseconds short of its slice
+          and runs a whole further tick.
+
+  -m, --migration-cost-us <MIGRATION_COST_US>
+          Time, in microseconds, that a task stays cache hot on the CPU it last ran on.
+          
+          A task that stopped running within this long is left alone by the idle CPUs looking for
+          work to steal: its own CPU takes it back within a slice, while moving it costs its cache.
+          This is the equivalent of task_hot() with sysctl_sched_migration_cost in fair.c. 0 makes
+          every queued task stealable right away, which spreads the load faster at the cost of cache
+          locality.
+          
+          [default: 500]
+
+  -c, --cache-nice-tries <CACHE_NICE_TRIES>
+          Failed scans an idle CPU tolerates before it stops honouring cache hotness.
+          
+          An idle CPU that finds nothing it is allowed to take, while work is queued somewhere it
+          could have run, counts the attempt; once it has counted more than this many in a row it
+          takes the head of a queue whether or not the task is still hot on the CPU it ran on. This
+          is sd->cache_nice_tries against sd->nr_balance_failed in can_migrate_task(), and the value
+          applies to a scan within the LLC; one more is allowed beyond it. 0 gives up cache locality
+          on the first failure, a large value never gives it up and lets a CPU stay idle beside a
+          runnable task for as long as the task keeps being hot.
+          
+          [default: 1]
+
+      --no-newidle-cost
+          Scan for work on an idle CPU whatever the scan costs.
+          
+          An idle CPU keeps an average of how long it stays idle after a scan and the most a scan at
+          each level has cost, and does not start a scan its idle time would not pay for, since a
+          CPU its own wakeups keep bringing back is about to have work of its own:
+          sched_balance_newidle()'s avg_idle against sd->max_newidle_lb_cost. This drops only the
+          cost budget; --no-newidle-sampling separately disables success-rate sampling.
+
+      --no-newidle-sampling
+          Do not sample new-idle scans from their observed success rate.
+          
+          fair.c's NI_RANDOM and NI_RATE features avoid repeatedly scanning a domain that rarely
+          supplies work. Each cid and topology level tracks successful pulls and call frequency,
+          then probabilistically admits scans in proportion to that estimate. The estimator
+          compensates a successful sampled scan by its inverse sampling probability.
+          
+          Sampling is enabled by default, as both fair.c features are. This option makes every
+          new-idle level eligible to scan, subject only to the separate avg-idle cost budget
+          controlled by --no-newidle-cost.
+
+      --no-sis-util
+          Do not bound wakeup idle scans by the target LLC's utilization.
+          
+          fair.c stops looking for an idle CPU once the LLC it is searching is busy enough to make
+          the search unlikely to pay, SIS_UTIL: periodic load balance leaves a scan budget behind,
+          computed from the LLC's average utilization, which falls quadratically and reaches zero at
+          about 85%. scx_eevdf does the same, over a window that starts at the target and wraps
+          inside the LLC so a bounded scan still reaches every CPU across successive wakeups, and
+          gives up where select_idle_cpu() returns -1 rather than carrying the search on to the node
+          and the machine.
+          
+          This disables it and scans the whole LLC on every wakeup. Worth trying on a machine whose
+          LLC is small: the scan reads the idle bitmap a word at a time, so an LLC of 64 CPUs or
+          fewer costs one read whatever the budget says, and the bound then only loses idle CPUs it
+          would have found.
+
+      --llc-extend
+          Look past the target LLC for an idle CPU.
+          
+          By default, match select_idle_sibling(), which is scoped to sd_llc: when the LLC has no
+          idle CPU, queue the task on its affine target and leave spreading across LLCs to load
+          balance, where the migration cost is weighed against the idle time it would use. This
+          instead extends the wakeup scan to the node and then the whole machine.
+          
+          This can keep work off a busy SMT sibling when a whole idle core exists in another LLC, at
+          the cost of weaker cache locality and a scan fair.c never pays. It has no effect when one
+          LLC spans every CPU.
+
+  -n, --disable-numa
+          Disable NUMA optimizations
+
+  -f, --disable-cpufreq
+          Disable CPU frequency control
+
+  -S, --disable-smt
+          Disable SMT
+
+      --disable-cgroups
+          Do not schedule the cpu controller's cgroups as groups.
+          
+          By default, a cgroup competes with its siblings at its cpu.weight and its tasks share what
+          it gets, the way fair.c's group scheduling does, with cpu.weight meaning the weight per
+          active CPU (fair.c's default cgroup_mode, "concur").
+          
+          This schedules tasks on their nice levels alone and ignores cpu.weight. It avoids walking
+          a nested cgroup hierarchy as tasks wake and sleep, trading the cpu controller's isolation
+          semantics for some throughput.
+          
+          Group scheduling needs a kernel built with CONFIG_EXT_GROUP_SCHED. If the running kernel
+          lacks it, scx_eevdf falls back to this behavior.
+
+      --disable-cpu-max
+          Ignore cpu.max while scheduling cgroups as groups.
+          
+          A cgroup is normally held to the bandwidth its cpu.max asks for: it runs for at most its
+          quota in every period, and its tasks wait for the next one once it is spent. This turns
+          that off and leaves cpu.weight and cpu.idle in place, which is what the comparison against
+          a kernel with no bandwidth control needs.
+          
+          Has no further effect with --disable-cgroups.
+
+  -u, --uniform-capacity
+          Force every CPU to have the same capacity.
+          
+          By default scx_eevdf uses the kernel-exported cpu_capacity values when the kernel has an
+          active SD_ASYM_CPUCAPACITY domain.
+
+      --asym-capacity
+          Force asymmetric capacities using the best available hardware estimate.
+          
+          This uses ACPI CPPC, cpufreq, or cpu_capacity through scx_utils rather than following the
+          kernel's selected capacity classes. It can therefore expose hybrid x86 capacity
+          differences that fair.c does not use.
+
+  -t, --capacity-tier-tolerance-pct <CAPACITY_TIER_TOLERANCE_PCT>
+          Maximum capacity difference, in percent, within one capacity tier.
+          
+          Capacities are compared with the fastest CPU in the current tier, so small differences
+          such as favored versus ordinary P-cores do not make wakeups chase a marginally faster CPU.
+          A larger gap still starts a new tier and retains the preference for P-cores over E-cores.
+          0 restores one tier per distinct reported capacity. The default is 0 when following the
+          kernel and 5 with --asym-capacity.
+
+      --disable-asym-packing
+          Disable the kernel's SD_ASYM_PACKING CPU preference.
+          
+          Placement then follows the capacity tiers selected by the default kernel capacity,
+          --uniform-capacity, or --asym-capacity mode.
+
+      --smt-asym-packing
+          Prefer lower-numbered CPUs within each SMT core.
+          
+          When the kernel exposes no priority between the threads of a core, pick the
+          lowest-numbered idle sibling of the selected core, at wakeup and for balance destinations.
+          Placement only: cores are not ranked by CPU ID and no task is migrated between the threads
+          of one core. A determinism aid for comparisons, not a performance policy.
+
+      --smt-whole-core
+          Let a wakeup leave its LLC to find a whole idle core.
+          
+          An idle SMT sibling of a busy core is half of a core that is already working: placing a
+          task there costs the thread running on the other sibling about half its throughput for as
+          long as the two overlap. By default the idle scan follows select_idle_sibling() and takes
+          that sibling, because fair.c stops at the LLC and leaves the rest to the periodic
+          balancer. This makes the scan prefer a whole idle core in another LLC instead, trading
+          cache locality for core throughput, and only while such a core exists.
+          
+          It matters on machines whose LLC spans a whole NUMA node: once that node is saturated,
+          everything the machine wakes lands on its busy cores' siblings while another node's cores
+          sit fully idle. Barrier- synchronized workloads pay for it many times over, since every
+          thread waits for the halved one. Balancing cannot repair it, as those visits are far
+          shorter than any balance interval.
+
+  -w, --no-wake-sync
+          Disable direct dispatch during synchronous wakeups.
+          
+          Enabling this option can lead to a more uniform load distribution across available cores,
+          potentially improving performance in certain scenarios. However, it may come at the cost
+          of reduced efficiency for pipe-intensive workloads that benefit from tighter
+          producer-consumer coupling.
+
+      --no-wa-weight
+          Do not weigh the waking CPU against the previous one when both are busy.
+          
+          By default, send the wakee to whichever of its previous CPU and the waking CPU would be
+          lighter after the move. Cid load is sampled from the tick and task load reuses its
+          execution-utilization estimate, so the comparison adds no runnable-state accounting.
+          Disable this on systems where the resulting placement performs worse, such as large
+          asymmetric-SMT systems.
+
+      --busy-balance-factor <BUSY_BALANCE_FACTOR>
+          Periodic busy load balancing runs every domain-weight milliseconds times this factor,
+          sd->busy_factor (16 in fair.c)
+          
+          [default: 16]
+
+      --no-capacity-pressure
+          Do not account for CPU capacity unavailable to sched_ext.
+          
+          By default, measure higher-class displacement from stopping/running events and IRQ/steal
+          time from rq_clock - rq_clock_task. Periodic balance normalizes load by the resulting
+          effective capacity, while retaining its normal imbalance, affinity, hotness, and EEVDF
+          gates. A task displaced by a higher class may be requeued into a less-loaded cid's EDQ,
+          where it still competes in EEVDF order. Hardware capacity and wakeup placement remain
+          unchanged.
+
+      --no-task-clock
+          Service is charged in rq_clock_task(), the clock update_curr() uses: wall time less the
+          interrupt time and the hypervisor steal time the CPU spent on something else. This charges
+          plain wall time, the rq clock, instead, so a task pays for the interrupts that land on its
+          CPU and for the time the host took from its vCPU
+
+  -e, --no-eligibility
+          Interrupt on the deadlines alone, without asking who is owed service.
+          
+          The wakeup preemption normally fires only when the woken task is owed service and the
+          running one is not, the way pick_eevdf() drops an ineligible current task and then picks
+          an eligible waiter. This skips both tests and decides on the deadlines alone. For
+          comparing the two rules against each other.
+
+      --no-eligible-scan
+          Take the head of a deadline-ordered queue at dispatch, eligible or not.
+          
+          The EDQ normally uses its augmented tree to find the earliest-deadline task whose vruntime
+          is eligible in logarithmic time. This option takes the head instead; --no-eligibility
+          implies it. Wakeup preemption and keep-running decisions are head-based either way because
+          they cannot observe the current task, queue, and virtual-time frontier atomically.
+
+  -r, --no-run-to-parity
+          Interrupt a running task that is still owed service.
+          
+          The wakeup preemption normally leaves a running task alone until it has had the share its
+          pack owes it, so a woken task with an earlier deadline waits for parity rather than for
+          the slice to end. This drops that protection: the woken task takes the CPU as soon as it
+          is eligible itself. Unlike --no-eligibility the woken task is still asked whether it is
+          owed service; only the task already running loses its protection.
+          
+          This is RUN_TO_PARITY off, in the sense the feature had when EEVDF was merged. For
+          comparing the two rules against each other.
+
+      --no-preempt-short
+          Keep a longer-request running task protected from shorter wakees.
+          
+          Normally an eligible waking task that asks for a shorter request than the task currently
+          running can preempt it despite RUN_TO_PARITY. The wakee is put on an available local DSQ
+          as a one-shot short buddy, matching the wakeup side of PREEMPT_SHORT in fair.c. This
+          option keeps the ordinary protection for comparison.
+
+      --no-place-lag
+          Do not compensate placement lag for joining a virtual-time pack.
+          
+          Normally scx_eevdf inflates a task's placement offset before adding its weight to the
+          destination pack, so the movement of the weighted-average reference does not dilute the
+          requested lag. This disables that PLACE_LAG compensation and restores the older behavior
+          where lag can evaporate as a task repeatedly sleeps and wakes. For comparing the two
+          placement rules against each other.
+
+  -R, --no-place-rel-deadline
+          Give a task a new request every time it is placed.
+          
+          A task that is moved to another CPU, or queued again without having slept, normally keeps
+          what is left of the request it was in the middle of: its deadline is carried relative to
+          its vruntime and re-based where it lands. This grants it a whole new request instead, so
+          it sorts behind tasks that were queued after it. A task that slept gets a new request
+          either way.
+          
+          This is PLACE_REL_DEADLINE off. For comparing the two rules against each other.
+
+  -D, --no-delay-dequeue
+          Let a task that blocks over-served carry its whole debt across the sleep.
+          
+          A task that blocks while it is over-served normally has the debt paid off by the pack it
+          left, with the service delivered there while it slept, and never more than paid off: it
+          wakes owing at most what it owed, and often nothing. This makes it carry the whole debt to
+          its next placement instead, however long it slept.
+          
+          This is DELAY_DEQUEUE and DELAY_ZERO off. For comparing the two rules against each other.
+
+      --no-delay-requeue
+          Wake a task that blocked over-served through the placement.
+          
+          A task that blocks while it is over-served is still on the runqueue it blocked on as far
+          as fair.c is concerned, and a wakeup that comes before its debt is paid requeues it there,
+          ttwu_runnable(), without choosing a CPU for it: it runs there once it is picked, or
+          wherever a balance moves it. That is what happens here too. This option sends such a task
+          through wake_affine() and the idle scan like any other wakeup instead, so it gets an idle
+          CPU when there is one. Implied by --no-delay-dequeue. For comparing the two rules against
+          each other.
+
+      --no-proxy-exec
+          Let a task blocked on a mutex block instead of donating its turn.
+          
+          With proxy execution, a task that blocks on a mutex stays runnable as a donor, and when it
+          is picked its scheduling context runs the mutex owner, which gets the lock released
+          sooner. The donor keeps its place in the queue and is charged for what the owner runs on
+          its behalf, as fair.c does. This makes such a task block and leave the queue instead.
+          Proxy execution is used only on kernels that support it for sched_ext.
+
+  -H, --no-hrtick
+          Notice the end of a request at the tick after it, not when it happens.
+          
+          A request is normally ended on the spot by a timer armed for the running task's deadline
+          whenever it has company, the way HRTICK does in fair.c. Without it a task holds the CPU
+          until the tick that follows the end of its request, up to a whole tick late, and a task
+          waiting behind it waits that long. For comparing the two against each other.
+
+  -p, --no-wakeup-preempt
+          Never interrupt a running task for a woken one with an earlier deadline.
+          
+          Every task then runs until its slice ends or it blocks, and a woken task waits for that,
+          up to a full slice. This is the behavior before wakeup preemption was added, kept for
+          comparison.
+
+  -U, --no-vref-update
+          Place and test tasks against a pack reference that is not up to date.
+          
+          A running task's vruntime is only charged when it stops, so the reference of its pack
+          stands still while it runs and everything read off it in between is behind by up to a
+          request. It is normally brought up to date on the spot, the way update_curr() does before
+          every place_entity() and every entity_eligible(). This reads it as stored, for comparing
+          the two against each other.
+
+      --stats <STATS>
+          Enable stats monitoring with the specified interval
+
+      --monitor <MONITOR>
+          Run in stats monitoring mode with the specified interval. Scheduler is not launched
+
+  -v, --verbose
+          Enable verbose output, including libbpf details
+
+  -V, --version
+          Print scheduler version and exit
+
+      --help-stats
+          Show descriptions for statistics
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+Libbpf Options:
+      --relaxed-maps <RELAXED_MAPS>
+          Parse map definitions non-strictly, allowing extra attributes/data
+          
+          [possible values: true, false]
+
+      --pin-root-path <PIN_ROOT_PATH>
+          Maps that set the 'pinning' attribute in their definition will have their pin_path
+          attribute set to a file in this directory, and be auto-pinned to that path on load;
+          defaults to "/sys/fs/bpf"
+
+      --kconfig <KCONFIG>
+          Additional kernel config content that augments and overrides system Kconfig for CONFIG_xxx
+          externs
+
+      --btf-custom-path <BTF_CUSTOM_PATH>
+          Path to the custom BTF to be used for BPF CO-RE relocations. This custom BTF completely
+          replaces the use of vmlinux BTF for the purpose of CO-RE relocations. NOTE: any other BPF
+          feature (e.g., fentry/fexit programs, struct_ops, etc) will need actual kernel BTF at
+          /sys/kernel/btf/vmlinux
+
+      --bpf-token-path <BPF_TOKEN_PATH>
+          Path to BPF FS mount point to derive BPF token from. Created BPF token will be used for
+          all bpf() syscall operations that accept BPF token (e.g., map creation, BTF and program
+          loads, etc) automatically within instantiated BPF object. If bpf_token_path is not
+          specified, libbpf will consult LIBBPF_BPF_TOKEN_PATH environment variable. If set, it will
+          be taken as a value of bpf_token_path option and will force libbpf to either create BPF
+          token from provided custom BPF FS path, or will disable implicit BPF token creation, if
+          envvar value is an empty string. bpf_token_path overrides LIBBPF_BPF_TOKEN_PATH, if both
+          are set at the same time. Setting bpf_token_path option to empty string disables libbpf's
+          automatic attempt to create BPF token from default BPF FS mount point (/sys/fs/bpf), in
+          case this default behavior is undesirable

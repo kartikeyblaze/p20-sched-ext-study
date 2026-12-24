@@ -1,0 +1,10 @@
+stress-ng: info:  [1612456] setting to a 40 secs run per stressor
+stress-ng: info:  [1612456] dispatching hogs: 12 cpu
+stress-ng: metrc: [1612456] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [1612456]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [1612456] cpu              632667     40.00    431.36      0.18     15816.27        1466.08
+stress-ng: info:  [1612456] skipped: 0
+stress-ng: info:  [1612456] passed: 12: cpu (12)
+stress-ng: info:  [1612456] failed: 0
+stress-ng: info:  [1612456] metrics untrustworthy: 0
+stress-ng: info:  [1612456] successful run completed in 40.01 secs

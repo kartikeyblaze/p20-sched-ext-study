@@ -1,0 +1,8 @@
+# 2026-12-23T13:45:47+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12
+# Running 'sched/pipe' benchmark:
+# Executed 1000000 pipe operations between two processes
+
+     Total time: 4.233 [sec]
+
+       4.233826 usecs/op
+         236192 ops/sec

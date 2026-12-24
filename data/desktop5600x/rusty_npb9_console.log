@@ -1,0 +1,5 @@
+d5600x_rusty_npb9_r1: time=6.82s mops=24679.26 verify=SUCCESSFUL
+d5600x_rusty_npb9_r2: time=6.82s mops=24686.31 verify=SUCCESSFUL
+d5600x_rusty_npb9_r3: time=6.81s mops=24701.78 verify=SUCCESSFUL
+d5600x_rusty_npb9_r4: time=6.82s mops=24671.08 verify=SUCCESSFUL
+d5600x_rusty_npb9_r5: time=6.82s mops=24679.54 verify=SUCCESSFUL

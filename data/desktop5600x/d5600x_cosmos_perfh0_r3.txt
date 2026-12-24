@@ -1,0 +1,8 @@
+# 2026-12-24T16:25:08+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=cosmos_1.1.8_x86_64_unknown_linux_gnu hogs=0
+# Running 'sched/pipe' benchmark:
+# Executed 1000000 pipe operations between two processes
+
+     Total time: 2.773 [sec]
+
+       2.773956 usecs/op
+         360495 ops/sec

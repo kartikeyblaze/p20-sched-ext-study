@@ -1,0 +1,5 @@
+d5600x_cosmos_glmark_r1: p50=1.03ms p99=1.03ms fps=967 idle=0/0
+d5600x_cosmos_glmark_r2: p50=1.05ms p99=1.05ms fps=955 idle=0/0
+d5600x_cosmos_glmark_r3: p50=1.01ms p99=1.01ms fps=989 idle=0/0
+d5600x_cosmos_glmark_r4: p50=1.01ms p99=1.01ms fps=986 idle=0/0
+d5600x_cosmos_glmark_r5: p50=1.07ms p99=1.07ms fps=938 idle=0/0

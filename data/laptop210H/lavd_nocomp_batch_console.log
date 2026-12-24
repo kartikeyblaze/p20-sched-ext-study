@@ -1,0 +1,441 @@
+
+===== laptop_lavd_nocomp_sweep_h0_r1 =====
+# 2026-11-26T19:29:56+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=0 repeat=1
+	  50.0th: 55         (7034 samples)
+	  90.0th: 82         (11903 samples)
+	* 99.0th: 112        (2522 samples)
+	  99.9th: 171        (267 samples)
+	  min=1, max=257
+Request Latencies percentiles (usec) runtime 30 (s) (29691 total samples)
+	  50.0th: 1850       (4142 samples)
+	  90.0th: 1878       (9521 samples)
+	* 99.0th: 3580       (2616 samples)
+	  99.9th: 3644       (246 samples)
+	  min=1794, max=4047
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 997        (11 samples)
+	* 50.0th: 999        (9 samples)
+	  90.0th: 1001       (9 samples)
+	  min=768, max=1004
+average rps: 989.70
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=35 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h6_r1 =====
+# 2026-11-26T19:30:31+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=6 repeat=1
+	  50.0th: 4          (3546 samples)
+	  90.0th: 65         (7015 samples)
+	* 99.0th: 110        (1316 samples)
+	  99.9th: 169        (158 samples)
+	  min=1, max=216
+Request Latencies percentiles (usec) runtime 30 (s) (17488 total samples)
+	  50.0th: 4036       (4050 samples)
+	  90.0th: 4536       (7074 samples)
+	* 99.0th: 4728       (1501 samples)
+	  99.9th: 5096       (149 samples)
+	  min=2150, max=5679
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 535        (7 samples)
+	* 50.0th: 581        (9 samples)
+	  90.0th: 639        (12 samples)
+	  min=474, max=708
+average rps: 582.93
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h12_r1 =====
+# 2026-11-26T19:31:11+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=1
+	  50.0th: 5          (3414 samples)
+	  90.0th: 901        (3608 samples)
+	* 99.0th: 2006       (932 samples)
+	  99.9th: 3620       (83 samples)
+	  min=1, max=5522
+Request Latencies percentiles (usec) runtime 30 (s) (10255 total samples)
+	  50.0th: 5256       (2979 samples)
+	  90.0th: 6408       (4104 samples)
+	* 99.0th: 7864       (900 samples)
+	  99.9th: 9008       (90 samples)
+	  min=3608, max=11247
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 338        (8 samples)
+	* 50.0th: 341        (9 samples)
+	  90.0th: 345        (12 samples)
+	  min=328, max=351
+average rps: 341.83
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h24_r1 =====
+# 2026-11-26T19:31:51+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=24 repeat=1
+	  50.0th: 6          (1685 samples)
+	  90.0th: 1590       (3648 samples)
+	* 99.0th: 3556       (821 samples)
+	  99.9th: 5000       (88 samples)
+	  min=1, max=6000
+Request Latencies percentiles (usec) runtime 30 (s) (9134 total samples)
+	  50.0th: 5432       (2739 samples)
+	  90.0th: 6888       (3655 samples)
+	* 99.0th: 9040       (823 samples)
+	  99.9th: 10768      (75 samples)
+	  min=4257, max=12702
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 296        (7 samples)
+	* 50.0th: 304        (10 samples)
+	  90.0th: 316        (12 samples)
+	  min=287, max=329
+average rps: 304.47
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== laptop_lavd_nocomp_sweep_h24_r2 =====
+# 2026-11-26T19:32:31+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=24 repeat=2
+	  50.0th: 6          (1821 samples)
+	  90.0th: 1386       (3682 samples)
+	* 99.0th: 3564       (831 samples)
+	  99.9th: 5000       (87 samples)
+	  min=1, max=5999
+Request Latencies percentiles (usec) runtime 30 (s) (9209 total samples)
+	  50.0th: 5432       (2827 samples)
+	  90.0th: 6840       (3578 samples)
+	* 99.0th: 8848       (831 samples)
+	  99.9th: 11024      (79 samples)
+	  min=4188, max=15019
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 297        (7 samples)
+	* 50.0th: 303        (9 samples)
+	  90.0th: 320        (12 samples)
+	  min=291, max=325
+average rps: 306.97
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h12_r2 =====
+# 2026-11-26T19:33:11+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=2
+	  50.0th: 5          (3525 samples)
+	  90.0th: 839        (3478 samples)
+	* 99.0th: 2006       (939 samples)
+	  99.9th: 3772       (79 samples)
+	  min=1, max=5003
+Request Latencies percentiles (usec) runtime 30 (s) (10285 total samples)
+	  50.0th: 5256       (3087 samples)
+	  90.0th: 6360       (4052 samples)
+	* 99.0th: 7688       (920 samples)
+	  99.9th: 8944       (90 samples)
+	  min=4178, max=11182
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 338        (9 samples)
+	* 50.0th: 342        (7 samples)
+	  90.0th: 347        (13 samples)
+	  min=334, max=351
+average rps: 342.83
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h6_r2 =====
+# 2026-11-26T19:33:51+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=6 repeat=2
+	  50.0th: 9          (4182 samples)
+	  90.0th: 88         (5649 samples)
+	* 99.0th: 140        (1204 samples)
+	  99.9th: 160        (127 samples)
+	  min=1, max=224
+Request Latencies percentiles (usec) runtime 30 (s) (14350 total samples)
+	  50.0th: 4360       (4176 samples)
+	  90.0th: 4584       (5952 samples)
+	* 99.0th: 4744       (1084 samples)
+	  99.9th: 5000       (114 samples)
+	  min=2169, max=5905
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 439        (7 samples)
+	* 50.0th: 444        (9 samples)
+	  90.0th: 581        (12 samples)
+	  min=435, max=627
+average rps: 478.33
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h0_r2 =====
+# 2026-11-26T19:34:31+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=0 repeat=2
+	  50.0th: 59         (7711 samples)
+	  90.0th: 84         (9864 samples)
+	* 99.0th: 112        (2026 samples)
+	  99.9th: 171        (217 samples)
+	  min=1, max=291
+Request Latencies percentiles (usec) runtime 30 (s) (24887 total samples)
+	  50.0th: 1854       (4111 samples)
+	  90.0th: 3612       (9375 samples)
+	* 99.0th: 3660       (1664 samples)
+	  99.9th: 3820       (169 samples)
+	  min=1793, max=4455
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 531        (8 samples)
+	* 50.0th: 997        (9 samples)
+	  90.0th: 1001       (12 samples)
+	  min=529, max=1003
+average rps: 829.57
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=35 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== laptop_lavd_nocomp_sweep_h0_r3 =====
+# 2026-11-26T19:35:06+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=0 repeat=3
+	  50.0th: 51         (7524 samples)
+	  90.0th: 73         (9554 samples)
+	* 99.0th: 116        (2199 samples)
+	  99.9th: 168        (215 samples)
+	  min=1, max=2005
+Request Latencies percentiles (usec) runtime 30 (s) (24438 total samples)
+	  50.0th: 1850       (1449 samples)
+	  90.0th: 3612       (9319 samples)
+	* 99.0th: 3660       (2158 samples)
+	  99.9th: 3844       (216 samples)
+	  min=1793, max=4683
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 767        (12 samples)
+	* 50.0th: 769        (8 samples)
+	  90.0th: 999        (9 samples)
+	  min=765, max=1001
+average rps: 814.60
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=35 scx_utime_ticks=1 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h6_r3 =====
+# 2026-11-26T19:35:41+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=6 repeat=3
+	  50.0th: 5          (4167 samples)
+	  90.0th: 80         (6344 samples)
+	* 99.0th: 141        (1471 samples)
+	  99.9th: 160        (144 samples)
+	  min=1, max=288
+Request Latencies percentiles (usec) runtime 30 (s) (16788 total samples)
+	  50.0th: 4184       (4928 samples)
+	  90.0th: 4536       (6615 samples)
+	* 99.0th: 4728       (1433 samples)
+	  99.9th: 5048       (140 samples)
+	  min=2170, max=5538
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 508        (7 samples)
+	* 50.0th: 553        (9 samples)
+	  90.0th: 623        (12 samples)
+	  min=442, max=703
+average rps: 559.60
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h12_r3 =====
+# 2026-11-26T19:36:21+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=3
+	  50.0th: 5          (3565 samples)
+	  90.0th: 847        (3490 samples)
+	* 99.0th: 2002       (930 samples)
+	  99.9th: 3004       (84 samples)
+	  min=1, max=5002
+Request Latencies percentiles (usec) runtime 30 (s) (10236 total samples)
+	  50.0th: 5272       (2991 samples)
+	  90.0th: 6424       (4103 samples)
+	* 99.0th: 7720       (901 samples)
+	  99.9th: 9104       (91 samples)
+	  min=4178, max=10652
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 336        (7 samples)
+	* 50.0th: 340        (11 samples)
+	  90.0th: 345        (11 samples)
+	  min=330, max=349
+average rps: 341.20
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== laptop_lavd_nocomp_sweep_h24_r3 =====
+# 2026-11-26T19:37:01+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=24 repeat=3
+	  50.0th: 7          (2534 samples)
+	  90.0th: 1410       (3006 samples)
+	* 99.0th: 3756       (828 samples)
+	  99.9th: 5000       (85 samples)
+	  min=1, max=5995
+Request Latencies percentiles (usec) runtime 30 (s) (9196 total samples)
+	  50.0th: 5432       (2747 samples)
+	  90.0th: 6872       (3621 samples)
+	* 99.0th: 8688       (828 samples)
+	  99.9th: 10640      (81 samples)
+	  min=4238, max=12928
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 300        (8 samples)
+	* 50.0th: 306        (9 samples)
+	  90.0th: 312        (11 samples)
+	  min=293, max=313
+average rps: 306.53
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h24_r4 =====
+# 2026-11-26T19:37:41+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=24 repeat=4
+	  50.0th: 6          (1715 samples)
+	  90.0th: 1254       (3656 samples)
+	* 99.0th: 3004       (846 samples)
+	  99.9th: 4504       (65 samples)
+	  min=2, max=5248
+Request Latencies percentiles (usec) runtime 30 (s) (9209 total samples)
+	  50.0th: 5432       (2701 samples)
+	  90.0th: 6824       (3631 samples)
+	* 99.0th: 8816       (827 samples)
+	  99.9th: 11056      (83 samples)
+	  min=4118, max=14500
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 301        (8 samples)
+	* 50.0th: 305        (8 samples)
+	  90.0th: 314        (12 samples)
+	  min=290, max=326
+average rps: 306.97
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h12_r4 =====
+# 2026-11-26T19:38:21+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=4
+	  50.0th: 5          (3417 samples)
+	  90.0th: 959        (3529 samples)
+	* 99.0th: 2002       (929 samples)
+	  99.9th: 3316       (88 samples)
+	  min=1, max=5443
+Request Latencies percentiles (usec) runtime 30 (s) (10271 total samples)
+	  50.0th: 5240       (3054 samples)
+	  90.0th: 6408       (4122 samples)
+	* 99.0th: 7784       (898 samples)
+	  99.9th: 9424       (91 samples)
+	  min=4103, max=11469
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 336        (7 samples)
+	* 50.0th: 341        (9 samples)
+	  90.0th: 349        (14 samples)
+	  min=331, max=351
+average rps: 342.37
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h6_r4 =====
+# 2026-11-26T19:39:01+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=6 repeat=4
+	  50.0th: 3          (0 samples)
+	  90.0th: 8          (8400 samples)
+	* 99.0th: 30         (1206 samples)
+	  99.9th: 150        (181 samples)
+	  min=1, max=361
+Request Latencies percentiles (usec) runtime 30 (s) (20010 total samples)
+	  50.0th: 2364       (5467 samples)
+	  90.0th: 4360       (8127 samples)
+	* 99.0th: 4616       (1642 samples)
+	  99.9th: 4840       (169 samples)
+	  min=2159, max=5280
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 543        (7 samples)
+	* 50.0th: 655        (9 samples)
+	  90.0th: 805        (12 samples)
+	  min=502, max=831
+average rps: 667.00
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=41 scx_utime_ticks=0 scx_stime_ticks=0
+
+===== laptop_lavd_nocomp_sweep_h0_r4 =====
+# 2026-11-26T19:39:42+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=0 repeat=4
+	  50.0th: 50         (7013 samples)
+	  90.0th: 70         (9052 samples)
+	* 99.0th: 113        (2018 samples)
+	  99.9th: 167        (200 samples)
+	  min=1, max=3396
+Request Latencies percentiles (usec) runtime 30 (s) (22966 total samples)
+	  50.0th: 1858       (1551 samples)
+	  90.0th: 3620       (9423 samples)
+	* 99.0th: 3676       (1656 samples)
+	  99.9th: 3924       (158 samples)
+	  min=1792, max=6914
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 767        (14 samples)
+	* 50.0th: 769        (3 samples)
+	  90.0th: 791        (12 samples)
+	  min=543, max=792
+average rps: 765.53
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=35 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h0_r5 =====
+# 2026-11-26T19:40:17+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=0 repeat=5
+	  50.0th: 45         (4797 samples)
+	  90.0th: 84         (6757 samples)
+	* 99.0th: 108        (1435 samples)
+	  99.9th: 163        (153 samples)
+	  min=1, max=279
+Request Latencies percentiles (usec) runtime 30 (s) (17095 total samples)
+	  50.0th: 3604       (4189 samples)
+	  90.0th: 3636       (6485 samples)
+	* 99.0th: 3700       (1301 samples)
+	  99.9th: 3956       (152 samples)
+	  min=1822, max=4237
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 531        (12 samples)
+	* 50.0th: 541        (6 samples)
+	  90.0th: 543        (10 samples)
+	  min=529, max=999
+average rps: 569.83
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=35 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h6_r5 =====
+# 2026-11-26T19:40:52+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=6 repeat=5
+	  50.0th: 4          (5172 samples)
+	  90.0th: 8          (3604 samples)
+	* 99.0th: 143        (1512 samples)
+	  99.9th: 167        (154 samples)
+	  min=1, max=214
+Request Latencies percentiles (usec) runtime 30 (s) (17437 total samples)
+	  50.0th: 4092       (5071 samples)
+	  90.0th: 4424       (7030 samples)
+	* 99.0th: 4680       (1495 samples)
+	  99.9th: 5000       (154 samples)
+	  min=2155, max=6825
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 510        (7 samples)
+	* 50.0th: 571        (9 samples)
+	  90.0th: 677        (12 samples)
+	  min=486, max=762
+average rps: 581.23
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+
+===== laptop_lavd_nocomp_sweep_h12_r5 =====
+# 2026-11-26T19:41:32+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=12 repeat=5
+	  50.0th: 5          (3479 samples)
+	  90.0th: 819        (3479 samples)
+	* 99.0th: 2002       (926 samples)
+	  99.9th: 3796       (89 samples)
+	  min=1, max=5733
+Request Latencies percentiles (usec) runtime 30 (s) (10251 total samples)
+	  50.0th: 5256       (2934 samples)
+	  90.0th: 6440       (4098 samples)
+	* 99.0th: 7848       (915 samples)
+	  99.9th: 9104       (92 samples)
+	  min=4149, max=11096
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 337        (8 samples)
+	* 50.0th: 341        (9 samples)
+	  90.0th: 345        (13 samples)
+	  min=328, max=352
+average rps: 341.70
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=1 scx_stime_ticks=0
+
+===== laptop_lavd_nocomp_sweep_h24_r5 =====
+# 2026-11-26T19:42:12+05:30 kernel=7.3.5-2-cachyos sched_ext=enabled ops=lavd_1.1.4_x86_64_unknown_linux_gnu hogs=24 repeat=5
+	  50.0th: 7          (2435 samples)
+	  90.0th: 1406       (2973 samples)
+	* 99.0th: 3708       (824 samples)
+	  99.9th: 5000       (90 samples)
+	  min=1, max=5075
+Request Latencies percentiles (usec) runtime 30 (s) (9153 total samples)
+	  50.0th: 5448       (2656 samples)
+	  90.0th: 6952       (3632 samples)
+	* 99.0th: 8848       (818 samples)
+	  99.9th: 10384      (81 samples)
+	  min=4195, max=12079
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 297        (7 samples)
+	* 50.0th: 302        (9 samples)
+	  90.0th: 313        (12 samples)
+	  min=288, max=330
+average rps: 305.10
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1
+wrote 160 rows to sweep_summary.csv

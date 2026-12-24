@@ -1,0 +1,5 @@
+d5600x_p2dq_perfh0_r1: 1.04 usecs/op, 960445 ops/sec, hogs=0
+d5600x_p2dq_perfh0_r2: 1.05 usecs/op, 949125 ops/sec, hogs=0
+d5600x_p2dq_perfh0_r3: 1.07 usecs/op, 931215 ops/sec, hogs=0
+d5600x_p2dq_perfh0_r4: 1.07 usecs/op, 934258 ops/sec, hogs=0
+d5600x_p2dq_perfh0_r5: 1.10 usecs/op, 913048 ops/sec, hogs=0

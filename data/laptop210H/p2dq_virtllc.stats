@@ -1,0 +1,388 @@
+[2m2026-11-27T14:32:02.607580Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m147:[0m Running scx_p2dq (build ID: 1.1.4 x86_64-unknown-linux-gnu)
+[2m2026-11-27T14:32:02.611426Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::topology[0m[2m:[0m [2mrust/scx_utils/src/topology.rs[0m[2m:[0m[2m1204:[0m Node 0: split 1 LLC(s) into 4 virtual LLCs with 2 cores each
+[2m2026-11-27T14:32:02.619247Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::compat[0m[2m:[0m [2mrust/scx_utils/src/compat.rs[0m[2m:[0m[2m564:[0m kernel features: arena_fetch_bitops=no prog_stream_fds=no
+[2m2026-11-27T14:32:02.619297Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/lib.rs[0m[2m:[0m[2m124:[0m Single LLC detected - disabling multi-LLC optimizations
+[2m2026-11-27T14:32:02.619301Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m179:[0m DSQ[0] slice_ns 500000
+[2m2026-11-27T14:32:02.619305Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m179:[0m DSQ[1] slice_ns 2500000
+[2m2026-11-27T14:32:02.619307Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m179:[0m DSQ[2] slice_ns 5000000
+[2m2026-11-27T14:32:02.658251Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::libbpf_logger[0m[2m:[0m [2mrust/scx_utils/src/libbpf_logger.rs[0m[2m:[0m[2m11:[0m libbpf: struct_ops p2dq: member sub_cid_sched_updated not found in kernel, skipping it as it's set to zero
+
+[2m2026-11-27T14:32:02.658271Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::libbpf_logger[0m[2m:[0m [2mrust/scx_utils/src/libbpf_logger.rs[0m[2m:[0m[2m11:[0m libbpf: struct_ops p2dq: member sub_child_ecaps_updated not found in kernel, skipping it as it's set to zero
+
+[2m2026-11-27T14:32:02.721549Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq::energy[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/energy.rs[0m[2m:[0m[2m50:[0m Kernel energy model not available, using frequency-based estimates
+[2m2026-11-27T14:32:02.753041Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m339:[0m P2DQ scheduler started! Run `scx_p2dq --monitor` for metrics.
+direct/idle/keep 0/4/0
+	dsq same/migrate 2/2
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 571/3295/0
+	dsq same/migrate 3822/92
+	enq cpu/llc/intr 0/52/0
+	wake prev 14
+direct/idle/keep 420/2364/0
+	dsq same/migrate 2772/57
+	enq cpu/llc/intr 0/32/0
+	wake prev 11
+direct/idle/keep 448/2801/0
+	dsq same/migrate 3272/58
+	enq cpu/llc/intr 0/55/0
+	wake prev 13
+direct/idle/keep 466/3670/0
+	dsq same/migrate 4204/126
+	enq cpu/llc/intr 0/200/0
+	wake prev 1
+direct/idle/keep 1293/5439/0
+	dsq same/migrate 6851/89
+	enq cpu/llc/intr 0/191/0
+	wake prev 2
+direct/idle/keep 1350/5967/0
+	dsq same/migrate 11430/2584
+	enq cpu/llc/intr 46/8366/0
+	wake prev 2
+direct/idle/keep 1744/6965/0
+	dsq same/migrate 16589/5849
+	enq cpu/llc/intr 0/17027/0
+	wake prev 0
+direct/idle/keep 1174/4479/0
+	dsq same/migrate 11724/4095
+	enq cpu/llc/intr 0/14459/0
+	wake prev 0
+direct/idle/keep 897/3673/0
+	dsq same/migrate 9814/4232
+	enq cpu/llc/intr 0/13639/0
+	wake prev 0
+direct/idle/keep 923/3717/0
+	dsq same/migrate 10125/4240
+	enq cpu/llc/intr 0/13932/0
+	wake prev 0
+direct/idle/keep 1567/3535/0
+	dsq same/migrate 10285/4197
+	enq cpu/llc/intr 0/13560/0
+	wake prev 1
+direct/idle/keep 950/3476/0
+	dsq same/migrate 9415/4184
+	enq cpu/llc/intr 49/13308/0
+	wake prev 0
+direct/idle/keep 1066/5237/0
+	dsq same/migrate 11870/4802
+	enq cpu/llc/intr 35/13535/0
+	wake prev 2
+direct/idle/keep 1621/11435/0
+	dsq same/migrate 15408/8846
+	enq cpu/llc/intr 0/14624/0
+	wake prev 0
+direct/idle/keep 1678/14152/0
+	dsq same/migrate 16864/10785
+	enq cpu/llc/intr 0/15267/0
+	wake prev 2
+direct/idle/keep 831/11490/0
+	dsq same/migrate 11639/9266
+	enq cpu/llc/intr 0/12050/0
+	wake prev 1
+direct/idle/keep 1240/12532/0
+	dsq same/migrate 12144/10106
+	enq cpu/llc/intr 0/11999/0
+	wake prev 0
+direct/idle/keep 1001/11391/0
+	dsq same/migrate 12557/10172
+	enq cpu/llc/intr 0/13829/0
+	wake prev 1
+direct/idle/keep 1044/7461/0
+	dsq same/migrate 11996/7864
+	enq cpu/llc/intr 49/14421/0
+	wake prev 0
+direct/idle/keep 1141/6691/0
+	dsq same/migrate 10649/4442
+	enq cpu/llc/intr 41/8892/0
+	wake prev 2
+direct/idle/keep 1095/10371/0
+	dsq same/migrate 9644/6990
+	enq cpu/llc/intr 0/6101/0
+	wake prev 0
+direct/idle/keep 897/16067/0
+	dsq same/migrate 10340/11756
+	enq cpu/llc/intr 0/6209/0
+	wake prev 1
+direct/idle/keep 1376/16904/0
+	dsq same/migrate 11798/11703
+	enq cpu/llc/intr 0/6396/0
+	wake prev 0
+direct/idle/keep 1139/16129/0
+	dsq same/migrate 10797/11650
+	enq cpu/llc/intr 0/6372/0
+	wake prev 0
+direct/idle/keep 1031/15984/0
+	dsq same/migrate 10537/11614
+	enq cpu/llc/intr 0/6262/0
+	wake prev 1
+direct/idle/keep 884/15535/0
+	dsq same/migrate 9951/11581
+	enq cpu/llc/intr 50/6220/0
+	wake prev 0
+direct/idle/keep 1036/9495/0
+	dsq same/migrate 8721/6751
+	enq cpu/llc/intr 40/6014/0
+	wake prev 0
+direct/idle/keep 1150/2272/0
+	dsq same/migrate 6148/2285
+	enq cpu/llc/intr 0/6635/0
+	wake prev 0
+direct/idle/keep 1259/2267/0
+	dsq same/migrate 6209/2452
+	enq cpu/llc/intr 0/6955/0
+	wake prev 0
+direct/idle/keep 1023/2289/0
+	dsq same/migrate 5995/2442
+	enq cpu/llc/intr 0/6932/0
+	wake prev 0
+direct/idle/keep 1014/1974/0
+	dsq same/migrate 5179/2087
+	enq cpu/llc/intr 0/5657/0
+	wake prev 0
+direct/idle/keep 1017/1554/0
+	dsq same/migrate 4636/1874
+	enq cpu/llc/intr 0/5126/0
+	wake prev 0
+direct/idle/keep 1005/1648/0
+	dsq same/migrate 4528/1854
+	enq cpu/llc/intr 48/4857/0
+	wake prev 0
+direct/idle/keep 931/2553/0
+	dsq same/migrate 6736/2469
+	enq cpu/llc/intr 39/6233/0
+	wake prev 2
+direct/idle/keep 1038/5102/0
+	dsq same/migrate 10407/5334
+	enq cpu/llc/intr 0/9015/0
+	wake prev 0
+direct/idle/keep 996/11013/0
+	dsq same/migrate 11108/8958
+	enq cpu/llc/intr 0/8701/0
+	wake prev 0
+direct/idle/keep 906/11017/0
+	dsq same/migrate 10166/9209
+	enq cpu/llc/intr 0/8040/0
+	wake prev 1
+direct/idle/keep 741/11169/0
+	dsq same/migrate 10059/9324
+	enq cpu/llc/intr 0/8040/0
+	wake prev 0
+direct/idle/keep 481/12749/0
+	dsq same/migrate 9708/10892
+	enq cpu/llc/intr 0/7755/0
+	wake prev 0
+direct/idle/keep 485/12963/0
+	dsq same/migrate 10410/10553
+	enq cpu/llc/intr 48/7909/0
+	wake prev 0
+direct/idle/keep 760/10295/0
+	dsq same/migrate 9704/7828
+	enq cpu/llc/intr 41/6816/0
+	wake prev 0
+direct/idle/keep 1071/3757/0
+	dsq same/migrate 7045/2233
+	enq cpu/llc/intr 0/6037/0
+	wake prev 1
+direct/idle/keep 1047/3217/0
+	dsq same/migrate 6495/2455
+	enq cpu/llc/intr 0/6480/0
+	wake prev 0
+direct/idle/keep 1070/3337/0
+	dsq same/migrate 6669/2458
+	enq cpu/llc/intr 0/6540/0
+	wake prev 0
+direct/idle/keep 1194/3227/0
+	dsq same/migrate 6676/2437
+	enq cpu/llc/intr 0/6473/0
+	wake prev 0
+
+DEBUG DUMP
+================================================================================
+
+p2dq_1.1.4_x86_64_unknown_linux_gnu: root
+kworker/u48:2[1369465] triggered exit kind 1026 on CPU 8:
+  runnable task stall (localsearch-3[50043] failed to run for 25.299s)
+
+Backtrace:
+  __scx_exit+0xa4/0xe0
+  scx_watchdog_workfn+0x14e/0x1f0
+  process_scheduled_works+0x21f/0x6a0
+  worker_thread+0x197/0x340
+  kthread+0xfd/0x130
+  ret_from_fork.cold+0x3c/0x1f2
+  ret_from_fork_asm+0x1a/0x30
+
+CPU states
+----------
+
+CPU 8   : nr_run=3 flags=0x1 cpu_rel=0 ksync=8286363
+          rescue=0 budget=0us rescuing=none[-1]
+          curr=cc1[1427891] class=ext_sched_class
+
+ *R cc1[1427891] *root -13ms
+      scx_state/flags=4/0x5 dsq_flags=0x0 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=(n/a)
+      dsq_vtime=317482405434 slice=13318437 weight=244
+      cpus=fff no_mig=0
+
+  R localsearch-3[50043] *root -25299ms
+      scx_state/flags=4/0x3 dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=371967213821 slice=500000 weight=1
+      cpus=fff no_mig=0
+
+    asm_sysvec_reschedule_ipi+0x1a/0x20
+
+  R make[1427892] *root -7ms
+      scx_state/flags=4/0x3 dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=317503281759 slice=20000000 weight=244
+      cpus=fff no_mig=0
+
+CPU 9   : nr_run=9 flags=0x1 cpu_rel=0 ksync=6734793
+          rescue=0 budget=0us rescuing=none[-1]
+          curr=fio[1423107] class=ext_sched_class
+
+ *R fio[1423107] *root -7ms
+      scx_state/flags=4/0x5 dsq_flags=0x0 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=(n/a)
+      dsq_vtime=317503281759 slice=1220000 weight=244
+      cpus=fff no_mig=0
+
+  R vicinae-file-in[44227] *root -11ms
+      scx_state/flags=4/0xb dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=317503700915 slice=500000 weight=100
+      cpus=fff no_mig=0
+
+    __se_sys_futex+0x133/0x320
+    x64_sys_call.cold+0x5a5/0x2158
+    do_syscall_64+0x93/0x3a0
+    entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+  R gcc[1427889] *root -7ms
+      scx_state/flags=4/0xb dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=317503566833 slice=5000000 weight=244
+      cpus=fff no_mig=0
+
+    __x64_sys_clone3+0xe6/0x120
+    x64_sys_call.cold+0xf37/0x2158
+    do_syscall_64+0x93/0x3a0
+    entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+  R fio[1423103] *root -6ms
+      scx_state/flags=4/0x3 dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=317505625124 slice=1220000 weight=244
+      cpus=fff no_mig=0
+
+    asm_sysvec_apic_timer_interrupt+0x1a/0x20
+
+  R fio[1423100] *root -4ms
+      scx_state/flags=4/0x3 dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=317507622822 slice=1220000 weight=244
+      cpus=fff no_mig=0
+
+    asm_sysvec_apic_timer_interrupt+0x1a/0x20
+    __get_user_4+0x16/0x30
+    lookup_ioctx+0x20/0xb0
+    __se_sys_io_submit+0x82/0x1b0
+    x64_sys_call.cold+0x1c3c/0x2158
+    do_syscall_64+0x93/0x3a0
+    entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+  R gcc[1427893] *root -4ms
+      scx_state/flags=4/0x3 dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=317507793832 slice=20000000 weight=244
+      cpus=fff no_mig=0
+
+  R schbench[1424072] *root -2ms
+      scx_state/flags=4/0xb dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=317509619639 slice=1220000 weight=244
+      cpus=fff no_mig=0
+
+    asm_sysvec_apic_timer_interrupt+0x1a/0x20
+
+  R fio[1423095] *root +0ms
+      scx_state/flags=4/0x3 dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=317511622548 slice=1220000 weight=244
+      cpus=fff no_mig=0
+
+    asm_sysvec_apic_timer_interrupt+0x1a/0x20
+    __get_user_4+0x1b/0x30
+    lookup_ioctx+0x20/0xb0
+    do_io_getevents+0x67/0x2d0
+    __x64_sys_io_getevents+0x7c/0xe0
+    x64_sys_call.cold+0x19c9/0x2158
+    do_syscall_64+0x93/0x3a0
+    entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+  R schbench[1424071] *root +0ms
+      scx_state/flags=4/0xb dsq_flags=0x1 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=0x42
+      dsq_vtime=317511639043 slice=5000000 weight=244
+      cpus=fff no_mig=0
+
+    __se_sys_futex+0x133/0x320
+    x64_sys_call.cold+0x5a5/0x2158
+    do_syscall_64+0x93/0x3a0
+    entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+CPU 11  : nr_run=1 flags=0x1 cpu_rel=0 ksync=6079902
+          rescue=0 budget=0us rescuing=none[-1]
+          curr=kworker/u48:2[1369465] class=ext_sched_class
+
+ *R kworker/u48:2[1369465] *root +0ms
+      scx_state/flags=4/0xd dsq_flags=0x0 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=(n/a)
+      dsq_vtime=346398399848 slice=500000 weight=100
+      cpus=fff no_mig=0
+
+    scx_dump_cpu+0x593/0x760
+    scx_dump_state+0x44e/0x980
+    scx_disable_irq_workfn+0x30/0x50
+    irq_work_run+0x63/0xd0
+    __sysvec_irq_work+0x1c/0x30
+    sysvec_irq_work+0x4f/0x80
+    asm_sysvec_irq_work+0x1a/0x20
+    scx_watchdog_workfn+0x181/0x1f0
+    process_scheduled_works+0x21f/0x6a0
+    worker_thread+0x197/0x340
+    kthread+0xfd/0x130
+    ret_from_fork.cold+0x3c/0x1f2
+    ret_from_fork_asm+0x1a/0x30
+
+Event counters
+--------------
+              SCX_EV_SELECT_CPU_FALLBACK:                0
+       SCX_EV_DISPATCH_LOCAL_DSQ_OFFLINE:                0
+               SCX_EV_DISPATCH_KEEP_LAST:            68728
+                 SCX_EV_ENQ_SKIP_EXITING:              236
+      SCX_EV_ENQ_SKIP_MIGRATION_DISABLED:                3
+                      SCX_EV_REENQ_IMMED:                0
+                     SCX_EV_REENQ_REPEAT:                0
+                 SCX_EV_REFILL_SLICE_DFL:            68967
+                    SCX_EV_SLICE_CLAMPED:                0
+                     SCX_EV_SLICE_DENIED:                0
+                  SCX_EV_BYPASS_DURATION:         12706519
+                  SCX_EV_BYPASS_DISPATCH:                0
+                  SCX_EV_BYPASS_ACTIVATE:                1
+                 SCX_EV_INSERT_NOT_OWNED:                0
+              SCX_EV_SUB_BYPASS_DISPATCH:                0
+                 SCX_EV_SUB_FORCED_ADMIT:                0
+               SCX_EV_SUB_PREEMPT_DENIED:                0
+                  SCX_EV_SUB_KICK_DENIED:                0
+                 SCX_EV_SUB_REENQ_DENIED:                0
+               SCX_EV_SUB_CIDPERF_DENIED:                0
+                       SCX_EV_SUB_RESCUE:                0
+
+================================================================================
+
+[2m2026-11-27T14:35:54.316664Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m347:[0m Unregister scx_p2dq scheduler
+[2m2026-11-27T14:35:54.328520Z[0m [33m WARN[0m ThreadId(03) [2mscx_utils::misc[0m[2m:[0m [2mrust/scx_utils/src/misc.rs[0m[2m:[0m[2m51:[0m Error handling stats_server result: Invalid argument (os error 22)
+Error: EXIT: runnable task stall (localsearch-3[50043] failed to run for 25.299s) on CPU 8
