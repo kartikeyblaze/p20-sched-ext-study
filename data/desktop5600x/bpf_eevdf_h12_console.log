@@ -1,0 +1,22 @@
+
+===== d5600x_bpf_eevdf_h12_sweep_h12_r1 =====
+# 2026-12-25T15:11:35+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=1
+	  50.0th: 278        (1320 samples)
+	  90.0th: 1606       (2444 samples)
+	* 99.0th: 1970       (328 samples)
+	  99.9th: 2452       (51 samples)
+	  min=2, max=3212
+Request Latencies percentiles (usec) runtime 30 (s) (5657 total samples)
+	  50.0th: 10064      (1732 samples)
+	  90.0th: 11344      (2233 samples)
+	* 99.0th: 19104      (496 samples)
+	  99.9th: 25696      (51 samples)
+	  min=4487, max=44305
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 188        (7 samples)
+	* 50.0th: 191        (15 samples)
+	  90.0th: 193        (7 samples)
+	  min=124, max=197
+average rps: 188.57
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0

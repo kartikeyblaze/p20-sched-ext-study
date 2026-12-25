@@ -469,9 +469,15 @@ on the AMD RX 6800 XT desktop. On the RTX desktop, the non-GPU-aware control
 is marginally faster than \texttt{-g} (22887 vs 22847 FPS; CUDA iteration p99
 9.53 vs 9.72 ms), and \texttt{gpu\_dispatches=0} throughout, so the gain over
 EEVDF comes from generic Cosmos policy rather than GPU awareness. On the AMD
-stack \texttt{-g} is likewise inert (`gpu\_dispatches=0`); why generic Cosmos
-costs 82\% of glmark2 throughput there (possibly misclassifying a CPU-bound
-render thread as a hog) remains to be diagnosed with per-thread CPU-time data.
+stack \texttt{-g} is likewise inert (`gpu\_dispatches=0`). A three-repeat
+per-thread CPU-time diagnosis explains the $-79\%$ glmark2 loss under generic
+Cosmos (5438 vs 1151 FPS): total CPU time consumed by glmark2 threads falls
+from 7.61~s to 2.18~s ($-71\%$), the number of observed threads rises from 11
+to 14, mean AMD GPU busy drops from 10.1\% to 5.0\%, and CPU time per frame
+rises from 1.40 to 1.89~ms. Cosmos's general placement/policy therefore gives
+the render threads much less CPU and leaves the GPU underutilized, without any
+GPU-aware dispatch (`gpu\_dispatches=0`) or overload event
+(`overload\_events=0`).
 
 \subsection{Third Machine: Single-CCX Desktop and Overload Diagnosis}
 \label{sec:third}
@@ -530,6 +536,42 @@ from 37.0\% to 1.85\%, and overlapping schbench wake p99 falling from 1958 to
 At 24 hogs bpfland both loses on wake p99 (3212 to 5896~$\mu$s, ratio 1.836
 [1.222, 1.968], $p=1.08\times10^{-5}$) and gains on throughput (RPS 128 to
 229, $+79\%$), with request p99 rising from 41856 to 46912~$\mu$s.
+A microsecond-resolution \texttt{bpftrace} capture of
+\texttt{sched\_wakeup}$\to$\texttt{sched\_switch} for \texttt{schbench} threads
+(45~s overlapping one 40~s sweep per case; Table~\ref{tab:bpf}) tests whether
+the ms-scale schbench plateaus are kernel wakeup-to-run latency. For EEVDF the
+two agree (bpftrace p99 1024--2047 at 12 hogs and 2048--4095 at 24 hogs versus
+schbench p99 1970 and 3212 $\mu$s). For bpfland at 24 hogs, however, 99.84\% of
+21548 traced wakeups complete within 7~$\mu$s and p99.9 is only 8--15~$\mu$s,
+while schbench reports p99 3828~$\mu$s (5896~$\mu$s over ten repeats); lavd at
+24 hogs shows the reverse (bpftrace p99 2048--4095~$\mu$s versus schbench
+12~$\mu$s). These tracer counts include only sleep-to-runnable wakeups of
+threads named \texttt{schbench} (1434--31883 samples per case), so thread
+populations are not identical to schbench's own per-worker accounting;
+nevertheless, the ms-scale schbench plateaus cannot be interpreted as kernel
+wakeup-to-run latency without qualification.
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Microsecond-resolution \texttt{bpftrace} wakeup-to-run percentile
+buckets for \texttt{schbench} threads versus overlapping schbench wake p99
+($\mu$s).}
+\label{tab:bpf}
+\begin{tabular}{lrrrrrr}
+\toprule
+Case & Samples & p50 & p90 & p99 & p99.9 & schbench p99 \\
+\midrule
+EEVDF 12 hogs & 3285 & 1024--2047 & 1024--2047 & 1024--2047 & 2048--4095 & 1970 \\
+EEVDF 24 hogs & 1434 & 1024--2047 & 1024--2047 & 2048--4095 & 2048--4095 & 3212 \\
+bpfland 12 hogs & 31883 & 4--7 & 4--7 & 4--7 & 512--1023 & 326 \\
+bpfland 24 hogs & 21548 & 4--7 & 4--7 & 4--7 & 8--15 & 3828 \\
+lavd 24 hogs & 28576 & 4--7 & 512--1023 & 2048--4095 & 2048--4095 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 Five-repeat diagnostics are consistent with preemption pressure under overload
 but do not prove a single causal mechanism: \texttt{--no-preempt} lowers p99 to
 2996~$\mu$s while raising p50 from 8 to 1001~$\mu$s and cutting RPS from 229
@@ -647,9 +689,12 @@ Mann--Whitney $p=1.08\times10^{-5}$ for 10 vs 10 is the minimum attainable
 value and indicates complete separation rather than a calibrated probability.
 \texttt{--stats 5} adds periodic in-scheduler work; experiment 1 on the laptop
 predates its introduction and has no stats file. The 1~ms plateaus may reflect
-schbench histogram buckets or a \texttt{HZ=1000} timer effect; \texttt{runqlat}
-counts all tasks in power-of-two buckets and does not calibrate exact p99
-values. In the legacy campaigns the fio target file was placed in \texttt{/tmp}, which
+schbench application-level queueing, histogram buckets, or a \texttt{HZ=1000}
+timer effect; \texttt{runqlat} counts all tasks in power-of-two buckets and
+does not calibrate exact p99 values, and the \texttt{bpftrace} wakeup-to-run
+traces (Table~\ref{tab:bpf}) sample only sleep-to-runnable transitions of
+threads named \texttt{schbench}, so their thread populations differ from
+schbench's own accounting. In the legacy campaigns the fio target file was placed in \texttt{/tmp}, which
 is tmpfs on these systems, so \texttt{direct=1} did not exercise disk storage
 and fio was parsed from text rather than JSON; Table~\ref{tab:diskfio} corrects
 this for the 5600X p2dq comparison, but the two-machine p2dq rows remain
@@ -659,8 +704,8 @@ GPU control uses 36 one-second samples, too few to rule out idle gaps.
 \section{Limitations}
 
 C-state limiting was not applied (no \texttt{nohz\_full} and no runtime
-\texttt{cpupower idle-set -D}); per-thread CPU time for the AMD glmark2
-regression, per-CPU utilization and per-hog CPU time for the original sweeps,
+\texttt{cpupower idle-set -D}); per-CPU utilization and per-hog CPU time for
+the original sweeps,
 cgroup-weight baselines, and Nsight Systems GPU idle analysis were not
 collected; no same-machine L3 cpuset ablation or same-kernel/scheduler-version
 comparison was performed; and the legacy two-machine p2dq fio runs used tmpfs.
@@ -672,12 +717,10 @@ Claims are limited to the measured systems and workloads.
 
 Future work should interleave and randomize scheduler order within repeat
 blocks, add a same-version kernel/scheduler comparison and a same-desktop
-single-L3 cpuset ablation, collect microsecond-resolution
-\texttt{sched\_wakeup}/\texttt{sched\_switch} traces filtered to schbench
-threads, move the remaining fio targets off tmpfs and parse JSON output, test
+single-L3 cpuset ablation, obtain per-thread \texttt{schedstat} for all
+schbench workers in the tracer captures, move the remaining fio targets off tmpfs and parse JSON output, test
 cgroup-weight baselines and runtime idle-state disabling, verify short-slice application to all worker
-threads, diagnose the AMD Cosmos glmark2 regression with per-thread CPU time,
-and use Nsight Systems for GPU idle-time analysis. Confidence intervals and effect sizes
+threads, and use Nsight Systems for GPU idle-time analysis. Confidence intervals and effect sizes
 should accompany all headline results.
 
 \section*{Acknowledgments}

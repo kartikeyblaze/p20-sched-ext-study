@@ -1,0 +1,22 @@
+
+===== d5600x_bpf_lavd_h24_sweep_h24_r1 =====
+# 2026-12-25T15:28:27+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=lavd_1.1.5_x86_64_unknown_linux_gnu hogs=24 repeat=1
+	  50.0th: 8          (0 samples)
+	  90.0th: 10         (2429 samples)
+	* 99.0th: 12         (495 samples)
+	  99.9th: 212        (75 samples)
+	  min=1, max=2021
+Request Latencies percentiles (usec) runtime 30 (s) (9529 total samples)
+	  50.0th: 5832       (2880 samples)
+	  90.0th: 8040       (3778 samples)
+	* 99.0th: 9968       (841 samples)
+	  99.9th: 11856      (83 samples)
+	  min=4471, max=14427
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 313        (7 samples)
+	* 50.0th: 316        (10 samples)
+	  90.0th: 323        (12 samples)
+	  min=307, max=325
+average rps: 317.63
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=1

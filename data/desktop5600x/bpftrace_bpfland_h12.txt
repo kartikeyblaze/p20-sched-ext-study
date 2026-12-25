@@ -1,0 +1,28 @@
+/home/kartikey/Documents/p20/scripts_5600x/../tools/bpftrace_wakeup.bt:19:19-24: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+  $us = ((uint64)(nsecs - @wake[args->next_pid])) / 1000;
+                  ~~~~~
+/home/kartikey/Documents/p20/scripts_5600x/../tools/bpftrace_wakeup.bt:19:27-48: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+  $us = ((uint64)(nsecs - @wake[args->next_pid])) / 1000;
+                          ~~~~~~~~~~~~~~~~~~~~~
+/home/kartikey/Documents/p20/scripts_5600x/../tools/bpftrace_wakeup.bt:22:3-32: WARNING: Return value discarded.
+  delete(@wake[args->next_pid]);
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Attached 4 probes
+tracing schbench wakeup-to-run latency (us), duration=45 s
+samples=31912
+
+
+@count: 31912
+@lat_us:
+[1]                   38 |                                                    |
+[2, 4)              2003 |@@@                                                 |
+[4, 8)             29633 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[8, 16)               22 |                                                    |
+[16, 32)               9 |                                                    |
+[32, 64)              17 |                                                    |
+[64, 128)             15 |                                                    |
+[128, 256)            42 |                                                    |
+[256, 512)            70 |                                                    |
+[512, 1K)             68 |                                                    |
+[1K, 2K)               4 |                                                    |
+

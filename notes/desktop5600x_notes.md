@@ -535,3 +535,25 @@ Following the paper review, additional 5600X baselines and controls were run
 - New helper scripts: `wait_gate.sh` fixed (`pgrep -x` avoids self-match),
   `run_nice_one.sh`, `run_nice_baseline.sh`, `run_imbalanced_oversub.sh`,
   `normalized_jain.py`, `interleaved_plan.py`, `tools/bpftrace_wakeup.bt`.
+- **Narrow sudoers drop-in** `/etc/sudoers.d/p20-agent` (user-created, fish
+  shell): NOPASSWD for `scx_*`, `pkill -x scx_*`, `bpftrace *`, enabling
+  automated scheduler control and tracing by the agent.
+
+### High-priority review follow-ups — 2026-12-25 afternoon
+- **Cosmos −82% glmark2 diagnosis (3 repeats each, per-thread CPU time):**
+  EEVDF 5438 FPS (5424-5509), glmark2 thread CPU time 7.61 s (7.60-7.62),
+  11 threads, mean AMD GPU busy 10.1%, 1.40 ms CPU/frame; `scx_cosmos`
+  1151 FPS (1142-1292), CPU time 2.18 s (2.17-2.44), 14 threads,
+  GPU busy 5.0%, 1.89 ms CPU/frame; `gpu_dispatches=0` and
+  `overload_events=0` throughout. Generic cosmos gives render threads ~3×
+  less CPU and halves GPU utilization.
+- **Microsecond `bpftrace` wakeup-to-run trace (5 cases, 45 s overlap):**
+  EEVDF 12 hogs p99 [1024,2048) us (n=3285) vs schbench p99 1970;
+  EEVDF 24 p99 [2048,4096) (n=1434) vs 3212; bpfland 12 p99 [4,8) (n=31883)
+  vs 326; bpfland 24 p99 [4,8), p99.9 [8,16) (n=21548) vs schbench 3828;
+  lavd 24 p99 [2048,4096) (n=28576) vs schbench 12. Scripts:
+  `scripts_5600x/run_bpftrace_case.sh`, `parse_bpftrace.py`.
+  Conclusion: ms-scale schbench plateaus are not direct kernel wakeup-to-run
+  latency on bpfland/lavd; report with qualification.
+- Paper/report updated with both findings; `paper.pdf` 8 pages, 0 overfull,
+  0 LaTeX errors; pushed to `kartikeyblaze/p20-sched-ext-study`.

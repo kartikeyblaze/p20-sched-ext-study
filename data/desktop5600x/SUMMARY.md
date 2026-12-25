@@ -1,8 +1,14 @@
 # Ryzen 5 5600X third-machine results summary
 
-Total result rows: 511 from 8 CSVs.
+Total result rows: 525 from 8 CSVs.
 
-## sweep_summary.csv (260 rows)
+## sweep_summary.csv (265 rows)
+
+### sched=bpf, cfg=default, hogs=12 (n=2)
+  wake_p99_us: 1148 (326-1970); wake_p99_9_us: 1686 (919-2452); req_p99_us: 1.39e+04 (8688-19104); avg_rps: 274.7 (188.57-360.83); hog_bogo_ops_s: 1.754e+04 (16868-18206)
+
+### sched=bpf, cfg=default, hogs=24 (n=3)
+  wake_p99_us: 3212 (12-3828); wake_p99_9_us: 3732 (212-5112); req_p99_us: 4.192e+04 (9968-43712); avg_rps: 243.1 (130.5-317.63); hog_bogo_ops_s: 1.766e+04 (17217-18390)
 
 ### sched=bpfland, cfg=all-domains, hogs=24 (n=5)
   wake_p99_us: 4424 (3812-6472); wake_p99_9_us: 6552 (6072-7992); req_p99_us: 4.666e+04 (42816-53184); avg_rps: 234.3 (172.43-244.1); hog_bogo_ops_s: 1.761e+04 (17532-17963)
@@ -232,11 +238,11 @@ Total result rows: 511 from 8 CSVs.
 ### sched=rusty, cfg=default, ranks=9 (n=5)
   time_s: 6.82 (6.81-6.82); mops_total: 2.468e+04 (24671.1-24701.8); mops_per_process: 2742 (2741.23-2744.64)
 
-## cosmos_summary.csv (11 rows)
+## cosmos_summary.csv (20 rows)
 
-### sched=cosmos, cfg=default, mode=glmark (n=6)
-  frame_p99_ms: 1.041 (1.012-1.067); fps: 961 (938-989); gpu_idle_samples: 0 (0-0); gpu_samples: 0 (0-0)
+### sched=cosmos, cfg=default, mode=glmark (n=9)
+  frame_p99_ms: 1.014 (0.774-1.067); fps: 986 (938-1292); gpu_idle_samples: 0 (0-0); gpu_samples: 0 (0-0)
 
-### sched=eevdf, cfg=default, mode=glmark (n=5)
-  frame_p99_ms: 0.181 (0.181-0.183); fps: 5517 (5468-5533); gpu_idle_samples: 0 (0-0); gpu_samples: 0 (0-0)
+### sched=eevdf, cfg=default, mode=glmark (n=11)
+  frame_p99_ms: 0.183 (0.181-0.185); fps: 5468 (5404-5533); gpu_idle_samples: 0 (0-0); gpu_samples: 0 (0-0)
 

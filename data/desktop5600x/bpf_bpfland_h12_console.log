@@ -1,0 +1,22 @@
+
+===== d5600x_bpf_bpfland_h12_sweep_h12_r1 =====
+# 2026-12-25T15:19:49+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=bpfland_1.1.5_x86_64_unknown_linux_gnu hogs=12 repeat=1
+	  50.0th: 9          (0 samples)
+	  90.0th: 11         (4306 samples)
+	* 99.0th: 326        (449 samples)
+	  99.9th: 919        (97 samples)
+	  min=1, max=1850
+Request Latencies percentiles (usec) runtime 30 (s) (10825 total samples)
+	  50.0th: 5144       (3205 samples)
+	  90.0th: 6952       (4334 samples)
+	* 99.0th: 8688       (971 samples)
+	  99.9th: 11408      (97 samples)
+	  min=4414, max=13759
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 357        (7 samples)
+	* 50.0th: 360        (16 samples)
+	  90.0th: 366        (6 samples)
+	  min=352, max=368
+average rps: 360.83
+sched delay: message 0 (usec) worker 0 (usec)
+# elapsed_s=40 scx_utime_ticks=0 scx_stime_ticks=0

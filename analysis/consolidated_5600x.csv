@@ -1,4 +1,9 @@
 source,run,scheduler,config,kernel,sched_ext_state,hogs,repeat,ranks,mode,wake_p50_us,wake_p90_us,wake_p99_us,wake_p99_9_us,req_p99_us,avg_rps,hog_bogo_ops_s,elapsed_s,scx_cpu_pct,sysbench_events_per_s,sysbench_total_time_s,hog_total_bogo_ops_s,jain_index,context_switches,cpu_migrations,hog_count,fio_read_iops,cache_misses,jain_cpu_time,energy_pkg_J,energy_cores_J,total_time_s,usecs_per_op,ops_per_sec,time_s,mops_total,mops_per_process,verification,frame_p50_ms,frame_p99_ms,frame_p99_9_ms,fps,gpu_idle_samples,gpu_samples
+sweep_summary.csv,d5600x_bpf_bpfland_h12_sweep_h12_r1,bpf,default,7.3.9-1-cachyos,enabled,12,1,,,9,11,326,919,8688,360.83,16868,40,0.00,,,,,,,,,,,,,,,,,,,,,,,,,
+sweep_summary.csv,d5600x_bpf_bpfland_h24_sweep_h24_r1,bpf,default,7.3.9-1-cachyos,enabled,24,1,,,10,11,3828,5112,41920,243.10,17658,40,0.00,,,,,,,,,,,,,,,,,,,,,,,,,
+sweep_summary.csv,d5600x_bpf_eevdf_h12_sweep_h12_r1,bpf,default,7.3.9-1-cachyos,disabled,12,1,,,278,1606,1970,2452,19104,188.57,18206,40,0.00,,,,,,,,,,,,,,,,,,,,,,,,,
+sweep_summary.csv,d5600x_bpf_eevdf_h24_sweep_h24_r1,bpf,default,7.3.9-1-cachyos,disabled,24,1,,,915,1610,3212,3732,43712,130.50,18390,40,0.00,,,,,,,,,,,,,,,,,,,,,,,,,
+sweep_summary.csv,d5600x_bpf_lavd_h24_sweep_h24_r1,bpf,default,7.3.9-1-cachyos,enabled,24,1,,,8,10,12,212,9968,317.63,17217,40,0.03,,,,,,,,,,,,,,,,,,,,,,,,,
 sweep_summary.csv,d5600x_bpfland_mall_sweep_h24_r1,bpfland,all-domains,7.3.9-1-cachyos,enabled,24,1,,,8,9,3812,6072,42816,243.50,17608,40,0.00,,,,,,,,,,,,,,,,,,,,,,,,,
 sweep_summary.csv,d5600x_bpfland_mall_sweep_h24_r2,bpfland,all-domains,7.3.9-1-cachyos,enabled,24,2,,,8,9,5672,6552,46656,227.13,17676,40,0.03,,,,,,,,,,,,,,,,,,,,,,,,,
 sweep_summary.csv,d5600x_bpfland_mall_sweep_h24_r3,bpfland,all-domains,7.3.9-1-cachyos,enabled,24,3,,,8,2292,6472,6600,53184,172.43,17963,40,0.00,,,,,,,,,,,,,,,,,,,,,,,,,
@@ -510,3 +515,12 @@ cosmos_summary.csv,d5600x_cosmos_glmark_r3,cosmos,default,7.3.9-1-cachyos,enable
 cosmos_summary.csv,d5600x_cosmos_glmark_r4,cosmos,default,7.3.9-1-cachyos,enabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1.014,1.014,0.000,986.0,0,0
 cosmos_summary.csv,d5600x_cosmos_glmark_r5,cosmos,default,7.3.9-1-cachyos,enabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1.067,1.067,0.000,938.0,0,0
 cosmos_summary.csv,d5600x_cosmos_gpu_glmark_r1,cosmos,default,7.3.9-1-cachyos,enabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1.057,1.057,0.000,947.0,0,0
+cosmos_summary.csv,d5600x_eevdf_gdiag_r1,eevdf,default,7.3.9-1-cachyos,disabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.183,0.183,0.000,5454.0,0,0
+cosmos_summary.csv,d5600x_eevdf_gdiag_r2,eevdf,default,7.3.9-1-cachyos,disabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.184,0.184,0.000,5425.0,0,0
+cosmos_summary.csv,d5600x_eevdf_gdiag_r3,eevdf,default,7.3.9-1-cachyos,disabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.182,0.182,0.000,5509.0,0,0
+cosmos_summary.csv,d5600x_eevdf_gdiag_r1,eevdf,default,7.3.9-1-cachyos,disabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.184,0.184,0.000,5424.0,0,0
+cosmos_summary.csv,d5600x_eevdf_gdiag_r2,eevdf,default,7.3.9-1-cachyos,disabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.185,0.185,0.000,5404.0,0,0
+cosmos_summary.csv,d5600x_eevdf_gdiag_r3,eevdf,default,7.3.9-1-cachyos,disabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.184,0.184,0.000,5438.0,0,0
+cosmos_summary.csv,d5600x_cosmos_gdiag_r1,cosmos,default,7.3.9-1-cachyos,enabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.774,0.774,0.000,1292.0,0,0
+cosmos_summary.csv,d5600x_cosmos_gdiag_r2,cosmos,default,7.3.9-1-cachyos,enabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.876,0.876,0.000,1142.0,0,0
+cosmos_summary.csv,d5600x_cosmos_gdiag_r3,cosmos,default,7.3.9-1-cachyos,enabled,,,,glmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.869,0.869,0.000,1151.0,0,0

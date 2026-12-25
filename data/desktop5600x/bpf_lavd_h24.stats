@@ -1,0 +1,137 @@
+[2m2026-12-25T09:54:23.284144Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m396:[0m Autopilot mode is enabled.
+[2m2026-12-25T09:54:23.293375Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m446:[0m Completion-time migration is disabled on a homogeneous machine.
+[2m2026-12-25T09:54:23.293799Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m462:[0m Energy model won't be used for CPU preference order.
+[2m2026-12-25T09:54:23.293804Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m475:[0m Pinned task slice mode is enabled (5000 us). Pinned tasks will use per-CPU DSQs.
+[2m2026-12-25T09:54:23.293807Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m1246:[0m Opts {
+    verbose: 0,
+    autopilot: true,
+    autopower: false,
+    performance: false,
+    powersave: false,
+    balanced: false,
+    slice_max_us: 5000,
+    slice_min_us: 500,
+    lat_load_target_pct: 100,
+    mig_delta_pct: 0,
+    warm_cpu_us: 0,
+    lb_low_util_pct: 25,
+    lb_local_dsq_util_pct: 10,
+    xmig_min_gain_us: 0,
+    pinned_slice_us: Some(
+        5000,
+    ),
+    preempt_shift: 6,
+    cpu_pref_order: "",
+    no_use_em: true,
+    no_futex_boost: false,
+    no_fast_lb: false,
+    no_force_steal_limit: false,
+    no_ovrflw_extend: false,
+    no_preemption: false,
+    no_wake_sync: false,
+    no_slice_boost: false,
+    per_cpu_dsq: false,
+    enable_cpu_bw: false,
+    cpu_bw_max_cgroups: 2048,
+    cpu_bw_max_tree_height: 32,
+    partial: false,
+    no_core_compaction: false,
+    no_freq_scaling: false,
+    stats: Some(
+        5.0,
+    ),
+    monitor: None,
+    monitor_sched_samples: None,
+    log_level: "info",
+    exit_dump_len: 262144,
+    version: false,
+    run_id: None,
+    help_stats: false,
+    libbpf: LibbpfOpts {
+        relaxed_maps: None,
+        pin_root_path: None,
+        kconfig: None,
+        btf_custom_path: None,
+        bpf_token_path: None,
+    },
+    topology: None,
+}
+[2m2026-12-25T09:54:23.317921Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::compat[0m[2m:[0m [2mrust/scx_utils/src/compat.rs[0m[2m:[0m[2m572:[0m kernel features: arena_fetch_bitops=no prog_stream_fds=no
+[2m2026-12-25T09:54:23.343798Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m708:[0m capacity bound:  1024 (8.728264%)
+  primary CPUs:  [1]
+  overflow CPUs: [7, 4, 10, 5, 11, 2, 8, 3, 9, 0, 6]
+[2m2026-12-25T09:54:23.343806Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m708:[0m capacity bound:  11732 (100%)
+  primary CPUs:  [1]
+  overflow CPUs: [4, 5, 2, 3, 0, 7, 10, 11, 8, 9, 6]
+[2m2026-12-25T09:54:23.343838Z[0m [32m INFO[0m ThreadId(01) [2mscx_utils::cgroup[0m[2m:[0m [2mrust/scx_utils/src/cgroup.rs[0m[2m:[0m[2m224:[0m cgroup_bw: cpu.max status: SLEEPABLE (contexts allocated on demand)
+[2m2026-12-25T09:54:24.294022Z[0m [32m INFO[0m ThreadId(03) [2mscx_utils::misc[0m[2m:[0m [2mrust/scx_utils/src/misc.rs[0m[2m:[0m[2m53:[0m Stats server not available, retrying...
+[2m2026-12-25T09:54:26.586869Z[0m [33m WARN[0m ThreadId(01) [2mscx_utils::libbpf_logger[0m[2m:[0m [2mrust/scx_utils/src/libbpf_logger.rs[0m[2m:[0m[2m12:[0m libbpf: map 'lavd_ops': BPF map skeleton link is uninitialized
+
+[2m2026-12-25T09:54:26.602861Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m1279:[0m scx_lavd scheduler is initialized (build ID: 1.1.5 x86_64-unknown-linux-gnu)
+[2m2026-12-25T09:54:26.602871Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m1283:[0m scx_lavd scheduler starts running.
+[93m| MSEQ     | # Q TASK  | # ACT CPU | # SCHED  | # PREEMPT | PERF-CR% | LAT-CR%  | X-MIG%   | # STLEE  | BIG%     | PC/BIG%  | LC/BIG%  | POWER MODE  | PERFORMANCE% | BALANCED%    | POWERSAVE%   |[0m
+[37m|        1 |         0 |         1 |      435 |         4 |      100 |  68.5057 |        0 |        0 |      100 |      100 |  68.5057 | powersave   |      3.70121 |      3.54393 |      92.7549 |[0m
+[90m|        2 |         0 |         1 |     1019 |         7 |      100 |  60.9421 |        0 |        0 |      100 |      100 |  60.9421 | powersave   |     0.202369 |      2.33512 |      97.4625 |[0m
+[37m|        3 |         0 |         1 |      708 |         7 |      100 |  64.9718 |        0 |        0 |      100 |      100 |  64.9718 | powersave   |    0.0322848 |     0.574978 |      99.3927 |[0m
+[90m|        4 |         0 |         1 |     1126 |         3 |      100 |  58.9698 |        0 |        0 |      100 |      100 |  58.9698 | powersave   |   0.00578493 |     0.103027 |      99.8912 |[0m
+[37m|        5 |         0 |         1 |      748 |         2 |      100 |  68.4492 |        0 |        0 |      100 |      100 |  68.4492 | powersave   |   0.00104424 |     0.646593 |      99.3524 |[0m
+[90m|        6 |         0 |         1 |     1027 |         3 |      100 |  69.9124 |        0 |        0 |      100 |      100 |  69.9124 | powersave   |  0.000186664 |     0.714478 |      99.2853 |[0m
+[37m|        7 |         0 |         1 |      556 |         1 |      100 |  69.2446 |        0 |        0 |      100 |      100 |  69.2446 | powersave   |  3.46969e-05 |     0.132658 |      99.8673 |[0m
+[90m|        8 |         0 |         1 |      947 |         3 |      100 |  60.8237 |        0 |        0 |      100 |      100 |  60.8237 | powersave   |  6.15918e-06 |    0.0234885 |      99.9765 |[0m
+[37m|        9 |         0 |         1 |      538 |         2 |      100 |  58.7361 |        0 |        0 |      100 |      100 |  58.7361 | powersave   |  1.21502e-06 |     0.248089 |      99.7519 |[0m
+[90m|       10 |         0 |         1 |      815 |         3 |      100 |  59.0184 |        0 |        0 |      100 |      100 |  59.0184 | powersave   |  2.33502e-07 |    0.0425691 |      99.9574 |[0m
+[93m| MSEQ     | # Q TASK  | # ACT CPU | # SCHED  | # PREEMPT | PERF-CR% | LAT-CR%  | X-MIG%   | # STLEE  | BIG%     | PC/BIG%  | LC/BIG%  | POWER MODE  | PERFORMANCE% | BALANCED%    | POWERSAVE%   |[0m
+[37m|       11 |         0 |         1 |     1050 |        37 |      100 |  60.5714 |        0 |        0 |      100 |      100 |  60.5714 | powersave   |   5.0994e-08 |      4.48124 |      95.5188 |[0m
+[90m|       12 |         0 |         1 |      693 |         5 |      100 |  64.6465 |        0 |        0 |      100 |      100 |  64.6465 | powersave   |   3.5703e-08 |     0.784375 |      99.2156 |[0m
+[37m|       13 |         0 |         1 |     1137 |         3 |      100 |  69.4811 |        0 |        0 |      100 |      100 |  69.4811 | powersave   |  2.69523e-08 |     0.823663 |      99.1763 |[0m
+[90m|       14 |         0 |         1 |      846 |         1 |      100 |  61.1111 |        0 |        0 |      100 |      100 |  61.1111 | powersave   |  3.82257e-08 |     0.146022 |       99.854 |[0m
+[37m|       15 |         0 |         1 |      943 |         2 |      100 |   66.596 |        0 |        0 |      100 |      100 |   66.596 | powersave   |   2.8289e-08 |    0.0270161 |       99.973 |[0m
+[90m|       16 |         0 |         1 |      683 |         0 |      100 |  62.6647 |        0 |        0 |      100 |      100 |  62.6647 | powersave   |  4.10299e-08 |   0.00489798 |      99.9951 |[0m
+[37m|       17 |         0 |         1 |      881 |         3 |      100 |  64.1317 |        0 |        0 |      100 |      100 |  64.1317 | powersave   |  2.98213e-08 |     0.898267 |      99.1017 |[0m
+[90m|       18 |         0 |         1 |      565 |         0 |      100 |  67.6106 |        0 |        0 |      100 |      100 |  67.6106 | powersave   |  4.40024e-08 |     0.165678 |      99.8343 |[0m
+[37m|       19 |         0 |         1 |      816 |         3 |      100 |  71.6912 |        0 |        0 |      100 |      100 |  71.6912 | powersave   |  3.11148e-08 |     0.419465 |      99.5805 |[0m
+[90m|       20 |         0 |         1 |      713 |         1 |      100 |  58.2048 |        0 |        0 |      100 |      100 |  58.2048 | powersave   |  4.70797e-08 |    0.0793362 |      99.9207 |[0m
+[93m| MSEQ     | # Q TASK  | # ACT CPU | # SCHED  | # PREEMPT | PERF-CR% | LAT-CR%  | X-MIG%   | # STLEE  | BIG%     | PC/BIG%  | LC/BIG%  | POWER MODE  | PERFORMANCE% | BALANCED%    | POWERSAVE%   |[0m
+[37m|       21 |         0 |         1 |      850 |         3 |      100 |  62.2353 |        0 |        0 |      100 |      100 |  62.2353 | powersave   |  3.26176e-08 |    0.0137414 |      99.9863 |[0m
+[90m|       22 |         0 |         1 |     1125 |         5 |      100 |  63.1111 |        0 |        0 |      100 |      100 |  63.1111 | powersave   |  2.51964e-08 |   0.00265374 |      99.9973 |[0m
+[37m|       23 |         0 |         1 |      806 |         3 |      100 |  65.1365 |        0 |        0 |      100 |      100 |  65.1365 | powersave   |  3.52808e-08 |     0.976977 |       99.023 |[0m
+[90m|       24 |         0 |         1 |     1183 |         5 |      100 |  70.0761 |        0 |        0 |      100 |      100 |  70.0761 | powersave   |  2.65745e-08 |     0.450505 |      99.5495 |[0m
+[37m|       25 |         0 |         1 |      865 |         5 |      100 |  69.0173 |        0 |        0 |      100 |      100 |  69.0173 | powersave   |  3.78296e-08 |     0.459451 |      99.5405 |[0m
+[90m|       26 |         0 |         1 |     1085 |         3 |      100 |  62.1198 |        0 |        0 |      100 |      100 |  62.1198 | powersave   |  2.79623e-08 |     0.926429 |      99.0736 |[0m
+[37m|       27 |         0 |         1 |      671 |         1 |      100 |   66.617 |        0 |        0 |      100 |      100 |   66.617 | powersave   |  4.05856e-08 |     0.168082 |      99.8319 |[0m
+[90m|       28 |         0 |         1 |     1215 |         3 |      100 |  52.6749 |        0 |        0 |      100 |      100 |  52.6749 | powersave   |   2.9456e-08 |     0.178009 |       99.822 |[0m
+[37m|       29 |         0 |         1 |      715 |         3 |      100 |  62.2378 |        0 |        0 |      100 |      100 |  62.2378 | powersave   |  4.35032e-08 |     0.359876 |      99.6401 |[0m
+[90m|       30 |         0 |         1 |      931 |         4 |      100 |  63.4801 |        0 |        0 |      100 |      100 |  63.4801 | powersave   |  3.08485e-08 |     0.682355 |      99.3176 |[0m
+[93m| MSEQ     | # Q TASK  | # ACT CPU | # SCHED  | # PREEMPT | PERF-CR% | LAT-CR%  | X-MIG%   | # STLEE  | BIG%     | PC/BIG%  | LC/BIG%  | POWER MODE  | PERFORMANCE% | BALANCED%    | POWERSAVE%   |[0m
+[37m|       31 |         0 |         1 |      623 |         4 |      100 |  70.1445 |        0 |        0 |      100 |      100 |  70.1445 | powersave   |  4.74408e-08 |     0.131171 |      99.8688 |[0m
+[90m|       32 |         0 |         1 |      930 |         3 |      100 |  62.9032 |        0 |        0 |      100 |      100 |  62.9032 | powersave   |   3.2985e-08 |    0.0228005 |      99.9772 |[0m
+[37m|       33 |         0 |         1 |     1084 |         4 |      100 |  64.0221 |        0 |        0 |      100 |      100 |  64.0221 | powersave   |  2.52416e-08 |     0.257505 |      99.7425 |[0m
+[90m|       34 |         0 |         1 |      799 |         3 |      100 |  62.5782 |        0 |        0 |      100 |      100 |  62.5782 | powersave   |  3.49282e-08 |     0.307321 |      99.6927 |[0m
+[37m|       35 |         0 |         1 |      952 |         5 |      100 |  66.3866 |        0 |        0 |      100 |      100 |  66.3866 | powersave   |  2.63481e-08 |      1.24728 |      98.7527 |[0m
+[90m|       36 |         0 |         1 |      771 |         3 |      100 |  69.7795 |        0 |        0 |      100 |      100 |  69.7795 | powersave   |  3.74249e-08 |     0.221454 |      99.7785 |[0m
+[37m|       37 |         0 |         1 |      984 |         1 |      100 |  63.2114 |        0 |        0 |      100 |      100 |  63.2114 | powersave   |  2.75927e-08 |    0.0408186 |      99.9592 |[0m
+[90m|       38 |         0 |         1 |      815 |         3 |      100 |  55.5828 |        0 |        0 |      100 |      100 |  55.5828 | powersave   |  3.89177e-08 |   0.00719651 |      99.9928 |[0m
+[37m|       39 |         0 |         1 |      872 |         3 |      100 |  59.9771 |        0 |        0 |      100 |      100 |  59.9771 | powersave   |  2.86517e-08 |   0.00132454 |      99.9987 |[0m
+[90m|       40 |         0 |         1 |      660 |         0 |      100 |  62.5758 |        0 |        0 |      100 |      100 |  62.5758 | powersave   |  4.14854e-08 |  0.000239744 |      99.9998 |[0m
+[93m| MSEQ     | # Q TASK  | # ACT CPU | # SCHED  | # PREEMPT | PERF-CR% | LAT-CR%  | X-MIG%   | # STLEE  | BIG%     | PC/BIG%  | LC/BIG%  | POWER MODE  | PERFORMANCE% | BALANCED%    | POWERSAVE%   |[0m
+[37m|       41 |         0 |         1 |      900 |         2 |      100 |  63.6667 |        0 |        0 |      100 |      100 |  63.6667 | powersave   |  2.96868e-08 |     0.372247 |      99.6278 |[0m
+[90m|       42 |         0 |         1 |      559 |         2 |      100 |  66.0107 |        0 |        0 |      100 |      100 |  66.0107 | powersave   |  4.41941e-08 |     0.512667 |      99.4873 |[0m
+[37m|       43 |         0 |         1 |      753 |         2 |      100 |  66.7995 |        0 |        0 |      100 |      100 |  66.7995 | powersave   |  3.15393e-08 |    0.0914667 |      99.9085 |[0m
+[90m|       44 |         0 |         1 |      647 |         2 |      100 |  55.0232 |        0 |        0 |      100 |      100 |  55.0232 | powersave   |   4.8574e-08 |    0.0176086 |      99.9824 |[0m
+[37m|       45 |         0 |         1 |      967 |         6 |      100 |  62.4612 |        0 |        0 |      100 |      100 |  62.4612 | powersave   |  3.35021e-08 |      0.50701 |       99.493 |[0m
+[90m|       46 |         0 |         1 |     1306 |         8 |      100 |  56.9678 |        0 |        0 |      100 |      100 |  56.9678 | powersave   |  2.57176e-08 |     0.226321 |      99.7737 |[0m
+[37m|       47 |         0 |         1 |      737 |         3 |      100 |  61.4654 |        0 |        0 |      100 |      100 |  61.4654 | powersave   |  3.61338e-08 |     0.673998 |       99.326 |[0m
+[90m|       48 |         0 |         1 |     1181 |         4 |      100 |  64.8603 |        0 |        0 |      100 |      100 |  64.8603 | powersave   |  2.70544e-08 |      0.12616 |      99.8738 |[0m
+[37m|       49 |         0 |         1 |      847 |         3 |      100 |  60.5667 |        0 |        0 |      100 |      100 |  60.5667 | powersave   |   3.8688e-08 |      3.51377 |      96.4862 |[0m
+[90m|       50 |        12 |        12 |     6769 |      3639 |  99.9852 |  29.5612 |        0 |        0 |  99.9852 |      100 |  29.5508 | performance |      80.7749 |     0.784515 |      18.4406 |[0m
+[93m| MSEQ     | # Q TASK  | # ACT CPU | # SCHED  | # PREEMPT | PERF-CR% | LAT-CR%  | X-MIG%   | # STLEE  | BIG%     | PC/BIG%  | LC/BIG%  | POWER MODE  | PERFORMANCE% | BALANCED%    | POWERSAVE%   |[0m
+[37m|       51 |        15 |        12 |     7446 |      3048 |  100.013 |  37.8995 |        0 |        0 |      100 |  100.013 |  37.8995 | performance |      96.5943 |     0.138976 |      3.26672 |[0m
+[90m|       52 |        15 |        12 |    11077 |      4309 |  100.009 |  38.5754 |        0 |        0 |      100 |  100.009 |  38.5754 | performance |      99.3873 |    0.0250036 |     0.587727 |[0m
+[37m|       53 |        15 |        12 |     7784 |      3021 |  99.9872 |  38.7847 |        0 |        0 |      100 |  99.9872 |  38.7847 | performance |      99.8909 |   0.00445052 |     0.104612 |[0m
+[90m|       54 |        15 |        12 |    10965 |      4254 |  99.9909 |  38.7232 |        0 |        0 |  99.9909 |      100 |  38.7267 | performance |      99.9805 |  0.000795351 |     0.018695 |[0m
+[37m|       55 |        15 |        12 |     7592 |      2936 |  99.9737 |  38.6723 |        0 |        0 |  99.9868 |  99.9737 |  38.6774 | performance |      99.9965 |  0.000142623 |   0.00335182 |[0m
+[90m|       56 |        15 |        12 |    10758 |      4134 |  99.9907 |  39.2359 |        0 |        0 |      100 |  99.9907 |  39.2359 | performance |      99.9994 |  2.53018e-05 |  0.000594622 |[0m
+[37m|       57 |        15 |        12 |     5512 |      2865 |  99.9819 |  32.9644 |        0 |        0 |      100 |  99.9819 |  32.9644 | performance |      99.9999 |  4.58264e-06 |  0.000107476 |[0m
+BPF stream dump unavailable (requires kernel/libbpf support for BPF streams)
+EXIT: unregistered from user space
+[2m2026-12-25T09:59:12.353733Z[0m [32m INFO[0m ThreadId(01) [2mscx_lavd[0m[2m:[0m [2mscheds/rust/scx_lavd/src/main.rs[0m[2m:[0m[2m1163:[0m Unregister scx_lavd scheduler

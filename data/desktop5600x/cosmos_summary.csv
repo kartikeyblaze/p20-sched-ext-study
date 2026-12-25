@@ -10,3 +10,12 @@ d5600x_cosmos_glmark_r3,glmark,cosmos,7.3.9-1-cachyos,enabled,1.012,1.012,0.000,
 d5600x_cosmos_glmark_r4,glmark,cosmos,7.3.9-1-cachyos,enabled,1.014,1.014,0.000,986.0,0,0,default
 d5600x_cosmos_glmark_r5,glmark,cosmos,7.3.9-1-cachyos,enabled,1.067,1.067,0.000,938.0,0,0,default
 d5600x_cosmos_gpu_glmark_r1,glmark,cosmos,7.3.9-1-cachyos,enabled,1.057,1.057,0.000,947.0,0,0,default
+d5600x_eevdf_gdiag_r1,glmark,eevdf,7.3.9-1-cachyos,disabled,0.183,0.183,0.000,5454.0,0,0,default
+d5600x_eevdf_gdiag_r2,glmark,eevdf,7.3.9-1-cachyos,disabled,0.184,0.184,0.000,5425.0,0,0,default
+d5600x_eevdf_gdiag_r3,glmark,eevdf,7.3.9-1-cachyos,disabled,0.182,0.182,0.000,5509.0,0,0,default
+d5600x_eevdf_gdiag_r1,glmark,eevdf,7.3.9-1-cachyos,disabled,0.184,0.184,0.000,5424.0,0,0,default
+d5600x_eevdf_gdiag_r2,glmark,eevdf,7.3.9-1-cachyos,disabled,0.185,0.185,0.000,5404.0,0,0,default
+d5600x_eevdf_gdiag_r3,glmark,eevdf,7.3.9-1-cachyos,disabled,0.184,0.184,0.000,5438.0,0,0,default
+d5600x_cosmos_gdiag_r1,glmark,cosmos,7.3.9-1-cachyos,enabled,0.774,0.774,0.000,1292.0,0,0,default
+d5600x_cosmos_gdiag_r2,glmark,cosmos,7.3.9-1-cachyos,enabled,0.876,0.876,0.000,1142.0,0,0,default
+d5600x_cosmos_gdiag_r3,glmark,cosmos,7.3.9-1-cachyos,enabled,0.869,0.869,0.000,1151.0,0,0,default

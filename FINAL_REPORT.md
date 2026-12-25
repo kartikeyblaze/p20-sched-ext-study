@@ -256,7 +256,11 @@ Cosmos's CUDA iteration-time and glmark2 gain on the RTX 2070 Super comes from
 generic cosmos policy (`gpu_dispatches=0` even during CUDA; the no-`-g` control
 is marginally faster), not GPU-aware detection; on the same glmark2 workload,
 the AMD RX 6800 XT / Mesa 26.3.2 stack loses 82% of throughput under 12 CPU
-hogs. NPB confirms that the ~40% 4-rank sched_ext penalty on the dual-CCX
+hogs. A 3-repeat per-thread CPU-time diagnosis shows glmark2 thread CPU time
+falls 7.61 → 2.18 s (−71%), observed threads rise 11 → 14, mean GPU busy falls
+10.1% → 5.0%, and CPU per frame rises 1.40 → 1.89 ms, with
+`overload_events=0` and `gpu_dispatches=0` — a general cosmos
+placement/policy interaction, not GPU-aware dispatch. NPB confirms that the ~40% 4-rank sched_ext penalty on the dual-CCX
 desktop is a topology/placement effect, absent on the single-CCX 5600X.
 Caveat: the fio target file was in `/tmp` (tmpfs), so the mixed workload did
 not exercise disk storage.
@@ -272,7 +276,24 @@ not exercise disk storage.
 
 Both cross-checks support the direction of the schbench result and the ms-scale
 bucket/plateau concern; runqlat includes all runnable tasks, so its absolute
-buckets are not Schbench-equivalent.
+buckets are not schbench-equivalent.
+
+**Microsecond `bpftrace` wakeup-to-run capture (5600X, `sched_wakeup`→`sched_switch`
+for threads named `schbench`, 45 s overlapping one 40 s sweep):**
+| Case | Samples | p50 / p90 / p99 / p99.9 (µs buckets) | schbench p99 µs |
+|---|---:|---|---:|
+| EEVDF 12 hogs | 3285 | 1024–2047 / 1024–2047 / 1024–2047 / 2048–4095 | 1970 |
+| EEVDF 24 hogs | 1434 | 1024–2047 / 1024–2047 / 2048–4095 / 2048–4095 | 3212 |
+| bpfland 12 hogs | 31883 | 4–7 / 4–7 / 4–7 / 512–1023 | 326 |
+| bpfland 24 hogs | 21548 | **4–7 / 4–7 / 4–7 / 8–15** | **3828** |
+| lavd 24 hogs | 28576 | 4–7 / 512–1023 / 2048–4095 / 2048–4095 | **12** |
+
+EEVDF agrees with schbench, but bpfland at 24 hogs has ≤15 µs kernel
+wakeup-to-run latency for 99.9% of traced wakeups while schbench reports ms-scale
+p99 — and lavd shows the reverse. The ms-scale plateaus therefore cannot be
+read as kernel wakeup-to-run latency without qualification. Sample counts vary
+with sleep→runnable transitions, so thread populations are not identical to
+schbench's own per-worker accounting.
 
 ## 5. Excluded and intentionally absent
 
