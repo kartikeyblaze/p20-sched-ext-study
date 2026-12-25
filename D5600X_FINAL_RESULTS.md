@@ -37,11 +37,11 @@ laptop/desktop CSVs, `final_results/`, and `paper/` were not modified.
 | Lowest wake tail at 24 hogs | `scx_lavd` default **11 µs** | kernel EEVDF **3212 µs**, bpfland **5896 µs**, `scx_eevdf` **5640 µs** | **New bpfland 1.1.5 overload regression**, absent on both earlier machines |
 | Overload mechanism | bpfland `--no-preempt`: p99 **2996 µs** | bpfland default 5896 µs, `--no-vtime-borrowing` 6136 µs, `-m all` 4424 µs | `--no-preempt` destroys p50 (8→1001 µs) and RPS (229→105) |
 | Short-slice EEVDF control | 100 µs slice wake p99 **859 µs** | default 1912 µs, 500 µs 1622, 1000 µs 3044 | RPS 191→104 and request p99 12560→42820; no slice reproduces lavd/bpfland |
-| Rusty uniform / imbalanced | null | EEVDF 12771 events/s, Jain 0.9999/0.7677 vs rusty 12789, 1.0000/0.7678 | 86× perf migrations (70→6029); `--no-load-balance` changes nothing |
-| Best p2dq config | `--deadline`: request p99 **10450 µs**, fio **323k**, RPS **245** | default 12750 / 293k / 234; EEVDF 16420 / 362k / 253 | wake p99 2002 µs > EEVDF 1622 µs; interactive flags equal default |
+| Rusty uniform / imbalanced / oversubscribed | null | EEVDF 12771 events/s, normalized Jain 0.9520–0.9530 vs rusty 12789, 0.9521–0.9524 | 86× perf migrations on uniform, ~95× on 24-task oversubscribed burst; `--no-load-balance` changes nothing |
+| Best p2dq config (tmpfs fio) | `--deadline`: request p99 **10450 µs**, fio **323k**, RPS **245** | default 12750 / 293k / 234; EEVDF 16420 / 362k / 253 | wake p99 2002 µs > EEVDF 1622 µs; tmpfs fio measured RAM, see corrected NVMe control in §3.4 |
 | Energy (RAPL `energy-pkg`) | all schedulers ~328–329 J vs EEVDF 329.3 J | lavd 328.3–328.5, p2dq 328.1–328.3, cosmos 329.1 | neutral; `energy-cores` absent on this CPU |
 | Reference-paper controls | NPB BT.A identical across all schedulers; ping-pong p2dq best | EEVDF `perf bench` 1.653 µs/op vs p2dq 1.054, lavd 1.452, cosmos 2.719, rusty 3.878 | no 4-rank sched_ext penalty (single CCX), unlike machine 1 |
-| GPU (glmark2 + 12 hogs) | **cosmos −82% FPS** | EEVDF 5517 FPS vs cosmos 967 FPS (`-g`: 947) | `gpu_dispatches=0`; generic cosmos policy negative on AMD/Mesa |
+| GPU (glmark2 + 12 hogs) | **cosmos −79 to −82% FPS** | EEVDF 5517 FPS vs cosmos 967 FPS (`-g`: 947) | `gpu_dispatches=0`; per-thread diagnosis: render-thread CPU 7.61→2.18 s, GPU busy 10.1→5.0% |
 
 There is no universal winner; lavd default dominates this machine's latency
 and interactive throughput, while cosmos is a severe negative here.
@@ -108,17 +108,26 @@ or bpfland's 209 µs.
 | `scx_rusty --no-load-balance` | 5 | 12789 | 1.0000 | 6109 | 12500 |
 
 Imbalanced workload (4×30 s matrixprod + 4×15 s prime + 4×8 s fft, 10 repeats;
-fairness from `/proc/<pid>/schedstat` CPU time including worker children):
+fairness from `/proc/<pid>/schedstat` CPU time). Raw CPU-time Jain (~0.767) is
+set by the workload design (ideal 0.7875 for 12 tasks each getting one full CPU
+for its duration); the corrected metric below normalizes CPU time by each
+task's observed lifetime:
 
-| Case | Jain (CPU time) | Hog bogo/s | Perf cpu-migrations | Cache misses (r1) |
-|---|---:|---:|---:|---:|
-| kernel EEVDF | 0.7677 (0.767577-0.767839) | 22090 | 391 | 68.6B |
-| `scx_rusty` default | 0.7678 (0.7676-0.7681) | 20460 | 3316 | 70.9B |
-| `scx_rusty --no-load-balance` | 0.7677 (0.767658-0.768023) | 20030 | 3305 | — |
+| Case | Normalized Jain | Hog bogo/s | Perf cpu-migrations |
+|---|---:|---:|---:|
+| kernel EEVDF | 0.9521 (0.95201–0.95220) | 22090 | 391 |
+| `scx_rusty` default | 0.9522 (0.95202–0.95239) | 20460 | 3316 |
+| `scx_rusty --no-load-balance` | 0.9521 (0.95208–0.95236) | 20030 | 3305 |
 
+A genuinely oversubscribed 24-task/12-CPU burst (8×30 s matrixprod, 8×15 s
+prime, 8×8 s fft; 10 repeats) gives normalized Jain **0.9530
+(0.9518–0.9562)** for EEVDF vs **0.9524 (0.9524–0.9525)** for rusty default
+(exact Mann-Whitney p=0.0015, Cliff's δ=0.80 favoring EEVDF, absolute gap
+0.0006), while perf migrations rise 784 → 74316 (~95×) and cache misses fall
+7%. Rusty provides no fairness benefit even under 2× oversubscription.
 Stats show a single `DOM[00] mask=fff` and internal `mig=0` in all intervals
 even in default mode, so perf cpu-migrations is not a clean counter of rusty's
-own balancer here. Null result on both uniform and imbalanced workloads.
+own balancer here.
 
 ### 3.4 p2dq: mixed compile + fio + schbench (5 repeats)
 
@@ -127,6 +136,19 @@ own balancer here. Null result on both uniform and imbalanced workloads.
 | kernel EEVDF | 1622 | 1658 | 16420 | 253 | 362k | 15.31B | 40640 |
 | `scx_p2dq` default | 1994 | 3004 | 12750 | 234 | 293k | 15.96B | 251900 |
 | `scx_p2dq --deadline` | 2002 | 2772 | **10450** | 245 | 323k | 15.87B | 260500 |
+
+**Corrected disk-fio control (5 repeats, NVMe file + JSON output):** the table
+above used `/tmp`, which is tmpfs, so its fio IOPS measured RAM rather than
+disk. With the fio file on NVMe:
+
+| Case | Wake p99 µs | Req p99 µs | RPS | fio IOPS | Migrations |
+|---|---:|---:|---:|---:|---:|
+| kernel EEVDF | 1306 | 11410 | 318.5 | **55280** | 157000 |
+| `scx_p2dq` default | 2476 | 13140 | 263.6 | 14650 | 447900 |
+| `scx_p2dq --deadline` | 1550 | **8976** | 302.3 | 15350 | 533000 |
+
+Real disk I/O reveals ~72% fio loss under both p2dq configs, invisible in the
+tmpfs runs; `--deadline` rescues wake/request/RPS relative to default.
 | `scx_p2dq -r 50 --wakeup-preemption -y` | 1990 | 2996 | 12528 | 235 | 295k | 15.97B | 253391 |
 
 Default p2dq is mildly negative on wake/fio but improves request p99 and
@@ -165,8 +187,20 @@ P-core-pinned placement interaction. Energy differences are within noise
 Verified from raw `.glmark.csv`: generic cosmos reduces glmark2 throughput by
 82% under CPU contention on RX 6800 XT / Mesa 26.3.2. `ev_dispatches=0` and
 `gpu_dispatches=0` throughout both generic and `-g` runs (no NVML on AMD), so
-this is generic cosmos policy, not a GPU-awareness effect. CUDA frame-time
-and Nsight studies are not applicable.
+this is generic cosmos policy, not a GPU-awareness effect. A 3-repeat
+per-thread CPU-time diagnosis (12 hogs) gives:
+
+| Metric | EEVDF | `scx_cosmos` |
+|---|---:|---:|
+| glmark2 FPS | 5438 (5424–5509) | 1151 (1142–1292) |
+| glmark2 thread CPU time | 7.61 s | 2.18 s (−71%) |
+| threads seen | 11 | 14 |
+| mean AMD GPU busy | 10.1% | 5.0% |
+| CPU time per frame | 1.40 ms | 1.89 ms |
+
+Cosmos's general placement/policy gives the render threads ~3× less CPU and
+halves GPU utilization, with `gpu_dispatches=0` and `overload_events=0`.
+CUDA frame-time and Nsight studies are not applicable.
 
 ### 3.7 Reference-paper controls (5 repeats)
 
@@ -210,6 +244,31 @@ Overlapping second-tool cross-check at 12 hogs (user `sudo runqlat 1` for 240 s,
 | runqlat bucketed p50 / p90 / p99 | 128-255 / 1024-2047 / 2048-4095 µs | 32-63 / 512-1023 / 1024-2047 µs |
 | runqlat share >=1024 µs | 37.04% | **1.85%** |
 
+### 3.9 Administrator baselines and microsecond `bpftrace` trace
+
+EEVDF with `nice -n 19` or `SCHED_IDLE` hogs (10 repeats, 12 hogs) gives wake
+p99 1610 µs for both (vs EEVDF default 1912), RPS 178 / 285 (vs 191), and hog
+bogo 17870 / 17130 (vs 18184) — neither reproduces bpfland (209 µs) or lavd
+(13 µs).
+
+`bpftrace` microsecond `sched_wakeup`→`sched_switch` capture for threads named
+`schbench` (45 s overlapping one 40 s sweep per case):
+
+| Case | Samples | p50 / p90 / p99 / p99.9 (µs buckets) | schbench p99 µs |
+|---|---:|---|---:|
+| EEVDF 12 hogs | 3285 | 1024–2047 / 1024–2047 / 1024–2047 / 2048–4095 | 1970 |
+| EEVDF 24 hogs | 1434 | 1024–2047 / 1024–2047 / 2048–4095 / 2048–4095 | 3212 |
+| bpfland 12 hogs | 31883 | 4–7 / 4–7 / 4–7 / 512–1023 | 326 |
+| bpfland 24 hogs | 21548 | **4–7 / 4–7 / 4–7 / 8–15** | **3828** |
+| lavd 24 hogs | 28576 | 4–7 / 512–1023 / 2048–4095 / 2048–4095 | **12** |
+
+EEVDF agrees with schbench, but bpfland at 24 hogs has ≤15 µs kernel
+wakeup-to-run latency for 99.9% of traced wakeups while schbench reports ms-scale
+p99 — and lavd shows the reverse. The ms-scale schbench plateaus therefore
+cannot be read as kernel wakeup-to-run latency without qualification; only
+sleep→runnable transitions are captured, so tracer thread populations differ
+from schbench's own per-worker accounting.
+
 ## 4. Exclusions and limitations
 
 - `scx_bpfland --disable-smt`, `scx_p2dq --enable-eas`,
@@ -220,6 +279,9 @@ Overlapping second-tool cross-check at 12 hogs (user `sudo runqlat 1` for 240 s,
 - RAPL `power/energy-cores/`: absent on this CPU; only `power/energy-pkg/`
   measured (`power_core/energy-core/` exists but was not used, to keep the
   energy metric consistent across all configs).
+- fio target file was in `/tmp` (tmpfs) in the original mixed-workload runs;
+  corrected NVMe + JSON runs are reported in §3.4 for EEVDF and both p2dq
+  configs.
 - Tickless / `nohz_full`: no `nohz_full` and GUI kept as a design choice.
 - One reboot mid-campaign reset `perf_event_paranoid` to 2; restored to -1
   and verified with RAPL `perf stat` before resuming (no perf-based batch ran
@@ -237,7 +299,8 @@ Overlapping second-tool cross-check at 12 hogs (user `sudo runqlat 1` for 240 s,
    vs EEVDF 3212 µs, driven by preemption pressure. `--no-preempt` fixes the
    p99 but collapses p50 and RPS.
 3. **Mixed compile + fio:** kernel EEVDF still has the best wake p99 and fio
-   IOPS; among p2dq configs, `--deadline` is best for request p99/RPS/fio.
+   IOPS; among p2dq configs, `--deadline` is best for request p99/RPS/fio, but
+   on genuine NVMe disk I/O both p2dq configs lose ~72% of fio IOPS.
 4. **Uniform or imbalanced batch:** kernel EEVDF suffices; rusty adds ~86×
    migrations with no throughput/fairness gain.
 5. **GPU under CPU contention:** avoid `scx_cosmos` on this AMD/Mesa stack
@@ -248,9 +311,13 @@ Overlapping second-tool cross-check at 12 hogs (user `sudo runqlat 1` for 240 s,
 ## 6. Artifacts
 
 - `notes_5600x.md` — full experiment log, preflights, and resume queue
-- `results_5600x/` — 476 raw result rows across 8 summary CSVs, per-run logs,
-  `.stats`, `.perf`, `.stress`, `.fio`, `.glmark.csv`, `runqlat_*.txt`
+- `results_5600x/` — 525 raw result rows across 8 summary CSVs, per-run logs,
+  `.stats`, `.perf`, `.stress`, `.fio.json`, `.glmark.csv`, `runqlat_*.txt`,
+  `bpftrace_*.txt`, `*.threads`
 - `results_5600x/consolidated_5600x.csv` and `results_5600x/SUMMARY.md`
 - `scripts_5600x/` — adapted scripts (`preflight.sh`, `wait_gate.sh`,
-  `run_*`, `parse_*`, `compare_runs.py`, `report_summary.py`, `consolidate.py`)
+  `run_*`, `parse_*`, `compare_runs.py`, `report_summary.py`, `consolidate.py`,
+  `normalized_jain.py`, `interleaved_plan.py`, `run_bpftrace_case.sh`,
+  `parse_bpftrace.py`, `run_glmark_diag.sh`, `parse_glmark_threads.py`)
+- `tools/bpftrace_wakeup.bt` — microsecond wakeup-to-run tracing script
 - Cross-machine reports: `FINAL_REPORT.md`, `LAPTOP_FINAL_RESULTS.md`
