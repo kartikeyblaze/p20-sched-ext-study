@@ -79,13 +79,18 @@ def load(path, machine):
 
 
 def prefer_clean(rows, keys):
+    """Prefer clean reruns, then 10-repeat stat10 batches, over original 5-repeat rows."""
     groups = {}
     for r in rows:
         groups.setdefault(tuple(r.get(k, "") for k in keys), []).append(r)
     out = []
     for g in groups.values():
         reruns = [r for r in g if r["run_type"] == "rerun"]
-        out.extend(reruns if reruns else g)
+        if reruns:
+            out.extend(reruns)
+            continue
+        stat10 = [r for r in g if "stat10" in r.get("run", "")]
+        out.extend(stat10 if stat10 else g)
     return out
 
 
@@ -147,25 +152,36 @@ def get(study, machine, sched, cfg, hogs=None, metric="wake_p99_us"):
 
 
 def three_sweep():
+    """Per-run points (small dots) plus median line for each series."""
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.5), sharey=True)
+    import numpy as np
     series = [("eevdf", "default", "kernel EEVDF", "black"),
               ("bpfland", "default", "bpfland", "tab:blue"),
               ("lavd", "default", "lavd default", "tab:green"),
               ("eevdf", "scx-eevdf", "scx_eevdf", "tab:red")]
     for ax, m in zip(axes, MACHINES):
         for sched, cfg, label, color in series:
-            xs, ys = [], []
+            xs, ys, medians = [], [], []
             for h in (0, 6, 12, 24):
-                v = get("sweep", m, sched, cfg, h)
-                if v is not None:
-                    xs.append(h); ys.append(v)
+                vals = [float(r["wake_p99_us"]) for r in clean["sweep"]
+                        if r["machine"] == m and r["scheduler"] == sched
+                        and r["config"] == cfg and r.get("hogs") == str(h)
+                        and r.get("wake_p99_us", "") != ""]
+                if vals:
+                    xs.extend([h] * len(vals))
+                    ys.extend(vals)
+                    medians.append((h, st.median(vals)))
             if xs:
-                ax.plot(xs, ys, marker="o", color=color, label=label, linewidth=1.5)
+                rng = np.random.default_rng(7)
+                ax.scatter(np.array(xs) + rng.uniform(-0.22, 0.22, len(xs)), ys,
+                           s=8, alpha=0.45, color=color, edgecolors="none")
+                ax.plot([p[0] for p in medians], [p[1] for p in medians],
+                        marker="o", markersize=5, color=color, label=label, linewidth=1.5)
         axes_style(ax, m, log=True)
         ax.set_xlabel("stress-ng CPU hogs")
         ax.set_ylabel("schbench wake p99 (us)")
         ax.legend(fontsize=7)
-    fig.suptitle("Wakeup p99 across three machines (kernel EEVDF vs sched_ext)")
+    fig.suptitle("Wakeup p99 per run and medians across three machines")
     return fig
 
 

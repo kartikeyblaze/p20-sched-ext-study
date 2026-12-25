@@ -1,0 +1,151 @@
+
+===== d5600x_eevdf_nice19_sweep_h12_r1 =====
+# 2026-12-25T12:23:25+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=1 hog_mode=nice19
+	  50.0th: 8240       (1648 samples)
+	  90.0th: 19296      (2192 samples)
+	* 99.0th: 21792      (474 samples)
+	  99.9th: 23456      (48 samples)
+	  min=4463, max=29171
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 157        (10 samples)
+	* 50.0th: 172        (6 samples)
+	  90.0th: 226        (12 samples)
+	  min=133, max=243
+average rps: 182.47
+sched delay: message 28 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_nice19_sweep_h12_r2 =====
+# 2026-12-25T12:24:05+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=2 hog_mode=nice19
+	  50.0th: 8496       (1568 samples)
+	  90.0th: 19424      (2101 samples)
+	* 99.0th: 21856      (465 samples)
+	  99.9th: 23392      (46 samples)
+	  min=4458, max=31682
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 142        (7 samples)
+	* 50.0th: 161        (9 samples)
+	  90.0th: 227        (12 samples)
+	  min=135, max=262
+average rps: 175.03
+sched delay: message 0 (usec) worker 433 (usec)
+
+===== d5600x_eevdf_nice19_sweep_h12_r3 =====
+# 2026-12-25T12:24:45+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=3 hog_mode=nice19
+	  50.0th: 8560       (1570 samples)
+	  90.0th: 19360      (2126 samples)
+	* 99.0th: 21920      (448 samples)
+	  99.9th: 23200      (46 samples)
+	  min=4427, max=29765
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 154        (7 samples)
+	* 50.0th: 166        (10 samples)
+	  90.0th: 204        (11 samples)
+	  min=131, max=275
+average rps: 175.37
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_nice19_sweep_h12_r4 =====
+# 2026-12-25T12:25:25+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=4 hog_mode=nice19
+	  50.0th: 8240       (1613 samples)
+	  90.0th: 19424      (2198 samples)
+	* 99.0th: 21920      (448 samples)
+	  99.9th: 23264      (49 samples)
+	  min=4485, max=23552
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 154        (7 samples)
+	* 50.0th: 178        (9 samples)
+	  90.0th: 210        (12 samples)
+	  min=136, max=255
+average rps: 180.30
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_nice19_sweep_h12_r5 =====
+# 2026-12-25T12:26:05+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=5 hog_mode=nice19
+	  50.0th: 7704       (1672 samples)
+	  90.0th: 19360      (2282 samples)
+	* 99.0th: 21728      (470 samples)
+	  99.9th: 23328      (52 samples)
+	  min=4472, max=37057
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 160        (7 samples)
+	* 50.0th: 185        (10 samples)
+	  90.0th: 218        (11 samples)
+	  min=145, max=272
+average rps: 187.60
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_nice19_sweep_h12_r6 =====
+# 2026-12-25T12:26:45+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=6 hog_mode=nice19
+	  50.0th: 8528       (1576 samples)
+	  90.0th: 19296      (2141 samples)
+	* 99.0th: 21600      (464 samples)
+	  99.9th: 23136      (41 samples)
+	  min=4484, max=38442
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 155        (8 samples)
+	* 50.0th: 171        (8 samples)
+	  90.0th: 211        (12 samples)
+	  min=132, max=243
+average rps: 177.37
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_nice19_sweep_h12_r7 =====
+# 2026-12-25T12:27:25+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=7 hog_mode=nice19
+	  50.0th: 8496       (1576 samples)
+	  90.0th: 19424      (2107 samples)
+	* 99.0th: 21728      (453 samples)
+	  99.9th: 23200      (45 samples)
+	  min=4457, max=28661
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 148        (8 samples)
+	* 50.0th: 168        (8 samples)
+	  90.0th: 216        (12 samples)
+	  min=132, max=275
+average rps: 174.80
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_nice19_sweep_h12_r8 =====
+# 2026-12-25T12:28:05+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=8 hog_mode=nice19
+	  50.0th: 8088       (1626 samples)
+	  90.0th: 19360      (2216 samples)
+	* 99.0th: 21664      (478 samples)
+	  99.9th: 23264      (48 samples)
+	  min=4520, max=35055
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 155        (7 samples)
+	* 50.0th: 168        (9 samples)
+	  90.0th: 234        (12 samples)
+	  min=137, max=245
+average rps: 183.77
+sched delay: message 0 (usec) worker 422 (usec)
+
+===== d5600x_eevdf_nice19_sweep_h12_r9 =====
+# 2026-12-25T12:28:45+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=9 hog_mode=nice19
+	  50.0th: 8368       (1600 samples)
+	  90.0th: 19360      (2160 samples)
+	* 99.0th: 21664      (470 samples)
+	  99.9th: 23136      (42 samples)
+	  min=4380, max=29878
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 156        (7 samples)
+	* 50.0th: 168        (9 samples)
+	  90.0th: 212        (12 samples)
+	  min=136, max=255
+average rps: 178.77
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_nice19_sweep_h12_r10 =====
+# 2026-12-25T12:29:25+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=10 hog_mode=nice19
+	  50.0th: 8816       (1500 samples)
+	  90.0th: 19552      (2003 samples)
+	* 99.0th: 22368      (448 samples)
+	  99.9th: 23456      (45 samples)
+	  min=4460, max=30152
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 144        (7 samples)
+	* 50.0th: 161        (9 samples)
+	  90.0th: 190        (12 samples)
+	  min=133, max=233
+average rps: 167.57
+sched delay: message 0 (usec) worker 0 (usec)
+wrote 250 rows to sweep_summary.csv

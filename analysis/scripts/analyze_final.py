@@ -73,14 +73,18 @@ def load(name, machine):
 
 
 def prefer_clean(rows, keys):
-    """Prefer rerun rows for each group; keep original rows when no rerun exists."""
+    """Prefer clean reruns, then 10-repeat stat10 batches, over original 5-repeat rows."""
     groups = {}
     for row in rows:
         groups.setdefault(tuple(row.get(k, "") for k in keys), []).append(row)
     out = []
     for group in groups.values():
         reruns = [r for r in group if r["run_type"] == "rerun"]
-        out.extend(reruns if reruns else group)
+        if reruns:
+            out.extend(reruns)
+            continue
+        stat10 = [r for r in group if "stat10" in r.get("run", "")]
+        out.extend(stat10 if stat10 else group)
     return out
 
 
@@ -181,31 +185,36 @@ def finish_axes(ax, title=None, yscale=None, rotation=35):
 
 
 def sweep_p99():
+    """Per-run points plus medians; stat10 batches preferred over original 5-repeat rows."""
     fig, axes = plt.subplots(1, 2, figsize=(13, 5), sharey=True)
+    import numpy as np
     configs = [
         ("eevdf", "default", "EEVDF", "black"),
         ("bpfland", "default", "bpfland", "tab:blue"),
-        ("bpfland", "mall", "bpfland/mall", "tab:cyan"),
         ("lavd", "pinned", "lavd P-pinned", "tab:green"),
     ]
     for ax, machine in zip(axes, ["desktop", "laptop"]):
         for sched, cfg, label, color in configs:
-            xs, ys = [], []
+            xs, ys, meds = [], [], []
             for h in (0, 6, 12, 24):
-                group = [r for r in plot["sweep"]
-                         if r["machine"] == machine and r["scheduler"] == sched
-                         and r["config"] == cfg and int(r["hogs"]) == h]
-                val = median(group, "wake_p99_us")
-                if val is not None:
-                    xs.append(h)
-                    ys.append(val)
+                vals = [float(r["wake_p99_us"]) for r in plot["sweep"]
+                        if r["machine"] == machine and r["scheduler"] == sched
+                        and r["config"] == cfg and int(r["hogs"]) == h
+                        and r.get("wake_p99_us", "") != ""]
+                if vals:
+                    xs.extend([h] * len(vals)); ys.extend(vals)
+                    meds.append((h, st.median(vals)))
             if xs:
-                ax.plot(xs, ys, marker="o", color=color, label=label)
+                rng = np.random.default_rng(7)
+                ax.scatter(np.array(xs) + rng.uniform(-0.22, 0.22, len(xs)), ys,
+                           s=8, alpha=0.45, color=color, edgecolors="none")
+                ax.plot([p[0] for p in meds], [p[1] for p in meds],
+                        marker="o", markersize=5, color=color, label=label)
         finish_axes(ax, machine, yscale="symlog")
         ax.set_xlabel("background stress-ng CPU hogs")
         ax.set_ylabel("wakeup p99 (us)")
         ax.legend(fontsize=8)
-    fig.suptitle("Foreground schbench wakeup p99 — both machines")
+    fig.suptitle("Foreground schbench wakeup p99 per run and medians — both machines")
     return fig
 
 

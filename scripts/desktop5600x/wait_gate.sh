@@ -8,7 +8,8 @@ start=$(date +%s)
 while true; do
   now=$(date +%s)
   load1=$(awk '{print $1}' /proc/loadavg)
-  busy=$(pgrep -f 'schbench|stress-ng|sysbench|fio|runqlat|glmark2|mpiexec|perf stat' || true)
+  # Match process names only, so this script's own command line never self-matches.
+  busy=$(pgrep -x 'schbench|stress-ng|stress-ng-cpu|sysbench|fio|runqlat|glmark2|mpiexec|perf' || true)
   printf '%s 1min=%s gate=%s busy=%s\n' "$(date -Is)" "$load1" "$gate" "${busy:+yes}"
   if awk -v l="$load1" -v g="$gate" 'BEGIN{exit !(l <= g)}' && [ -z "$busy" ]; then
     echo "gate clean"

@@ -68,6 +68,10 @@ for path in sorted(glob.glob(os.path.join(results, "*.txt"))):
         config = "all-domains"
     elif "slice800" in name:
         config = "slice-800us"
+    elif "nice19" in name:
+        config = "hogs-nice19"
+    elif "schedidle" in name:
+        config = "hogs-SCHED_IDLE"
     if "pinned" in name:
         config = "pinned"
     elif "perf" in name:

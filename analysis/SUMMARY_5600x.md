@@ -1,8 +1,8 @@
 # Ryzen 5 5600X third-machine results summary
 
-Total result rows: 476 from 8 CSVs.
+Total result rows: 511 from 8 CSVs.
 
-## sweep_summary.csv (240 rows)
+## sweep_summary.csv (260 rows)
 
 ### sched=bpfland, cfg=all-domains, hogs=24 (n=5)
   wake_p99_us: 4424 (3812-6472); wake_p99_9_us: 6552 (6072-7992); req_p99_us: 4.666e+04 (42816-53184); avg_rps: 234.3 (172.43-244.1); hog_bogo_ops_s: 1.761e+04 (17532-17963)
@@ -36,6 +36,12 @@ Total result rows: 476 from 8 CSVs.
 
 ### sched=eevdf, cfg=default, hogs=6 (n=10)
   wake_p99_us: 5 (5-5); wake_p99_9_us: 6 (5-6); req_p99_us: 6296 (6232-6312); avg_rps: 408.9 (403.87-412.13); hog_bogo_ops_s: 1.197e+04 (11848-12025)
+
+### sched=eevdf, cfg=hogs-SCHED_IDLE, hogs=12 (n=10)
+  wake_p99_us: 1610 (1610-1610); wake_p99_9_us: 1614 (1614-1614); req_p99_us: 1.022e+04 (9808-11664); avg_rps: 284.9 (266.8-303.07); hog_bogo_ops_s: 1.713e+04 (17060-17157)
+
+### sched=eevdf, cfg=hogs-nice19, hogs=12 (n=10)
+  wake_p99_us: 1610 (1610-1610); wake_p99_9_us: 1700 (1618-1998); req_p99_us: 2.176e+04 (21600-22368); avg_rps: 178.1 (167.57-187.6); hog_bogo_ops_s: 1.787e+04 (17795-17911)
 
 ### sched=eevdf, cfg=pinned, hogs=0 (n=5)
   wake_p99_us: 4 (4-5); wake_p99_9_us: 98 (91-101); req_p99_us: 4076 (4036-4092); avg_rps: 509.1 (505.67-514.87)
@@ -120,16 +126,16 @@ Total result rows: 476 from 8 CSVs.
 ### sched=rusty, cfg=nolb (n=5)
   sysbench_events_per_s: 1.279e+04 (12787.3-12790); hog_total_bogo_ops_s: 1.954e+04 (19506-19608); jain_index: 1 (1-1); context_switches: 1.25e+04 (12063-12614); cpu_migrations: 6109 (5898-6212)
 
-## p2dq_summary.csv (20 rows)
+## p2dq_summary.csv (35 rows)
 
-### sched=eevdf, cfg=default (n=5)
-  wake_p99_us: 1622 (1622-1626); wake_p99_9_us: 1658 (1646-2316); req_p99_us: 1.642e+04 (16272-16928); avg_rps: 252.8 (250.8-253.67); context_switches: 5.412e+05 (453452-543000); cpu_migrations: 4.064e+04 (35840-40896); fio_read_iops: 3.62e+05 (359000-364000); cache_misses: 1.531e+10 (1.48997e+10-1.54821e+10)
+### sched=eevdf, cfg=default (n=10)
+  wake_p99_us: 1548 (1230-1626); wake_p99_9_us: 1664 (1646-2316); req_p99_us: 1.397e+04 (11248-16928); avg_rps: 285.2 (250.8-322.43); context_switches: 2.037e+06 (453452-3.5678e+06); cpu_migrations: 9.591e+04 (35840-159574); fio_read_iops: 2.075e+05 (55012-364000); cache_misses: 1.818e+10 (1.48997e+10-2.12847e+10)
 
-### sched=p2dq, cfg=--deadline (n=5)
-  wake_p99_us: 2002 (1998-2002); wake_p99_9_us: 2772 (2588-2980); req_p99_us: 1.045e+04 (10352-10576); avg_rps: 245 (243.67-245.23); context_switches: 4.015e+05 (400370-403326); cpu_migrations: 2.605e+05 (259750-261402); fio_read_iops: 3.23e+05 (322000-326000); cache_misses: 1.587e+10 (1.5779e+10-1.60698e+10)
+### sched=p2dq, cfg=--deadline (n=10)
+  wake_p99_us: 1838 (1378-2002); wake_p99_9_us: 2297 (1998-2980); req_p99_us: 9728 (8784-10576); avg_rps: 272.8 (243.67-303.23); context_switches: 7.905e+05 (400370-1.19785e+06); cpu_migrations: 3.972e+05 (259750-539817); fio_read_iops: 1.687e+05 (15254-326000); cache_misses: 1.839e+10 (1.5779e+10-2.0891e+10)
 
-### sched=p2dq, cfg=default (n=5)
-  wake_p99_us: 1994 (1994-2002); wake_p99_9_us: 3004 (2996-3892); req_p99_us: 1.275e+04 (12688-12912); avg_rps: 233.8 (232.77-234.87); context_switches: 3.89e+05 (381291-391711); cpu_migrations: 2.519e+05 (245004-252404); fio_read_iops: 2.93e+05 (292000-320000); cache_misses: 1.596e+10 (1.59532e+10-1.6036e+10)
+### sched=p2dq, cfg=default (n=10)
+  wake_p99_us: 2199 (1994-2860); wake_p99_9_us: 4358 (2996-5256); req_p99_us: 1.298e+04 (12688-13456); avg_rps: 249.2 (232.77-263.93); context_switches: 7.396e+05 (381291-1.11679e+06); cpu_migrations: 3.483e+05 (245004-450164); fio_read_iops: 1.534e+05 (14498-320000); cache_misses: 1.776e+10 (1.59532e+10-1.967e+10)
 
 ### sched=p2dq, cfg=interactive (n=5)
   wake_p99_us: 1990 (1982-1998); wake_p99_9_us: 2996 (2948-3004); req_p99_us: 1.253e+04 (12368-12944); avg_rps: 234.5 (232.67-235.73); context_switches: 3.723e+05 (366169-372837); cpu_migrations: 2.534e+05 (246581-254192); fio_read_iops: 2.95e+05 (291000-295000); cache_misses: 1.597e+10 (1.58952e+10-1.6213e+10)

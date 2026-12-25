@@ -20,15 +20,23 @@ def pct(section, label):
 m = re.search(r"average rps:\s*([\d.]+)", blocks[-1])
 avg_rps = float(m.group(1)) if m else 0.0
 iops = 0.0
-fio_path = path + ".fio"
-if os.path.exists(fio_path):
-    ft = open(fio_path, errors="replace").read()
-    # fio prints per-job lines then a group (jobs=N) line; take the last (aggregate).
-    matches = re.findall(r"read:\s*IOPS=([\d.]+)([kKmM]?)", ft)
-    if matches:
-        val, suffix = matches[-1]
-        mult = {"k": 1e3, "m": 1e6}.get(suffix.lower(), 1.0)
-        iops = float(val) * mult
+fio_json = path + ".fio.json"
+if os.path.exists(fio_json):
+    import json
+    data = json.load(open(fio_json))
+    # Sum per-job read IOPS from the last (aggregate) job entry when present.
+    jobs = [j for j in data.get("jobs", []) if "read" in j]
+    if jobs:
+        iops = sum(float(j["read"].get("iops", 0)) for j in jobs)
+else:
+    fio_path = path + ".fio"
+    if os.path.exists(fio_path):
+        ft = open(fio_path, errors="replace").read()
+        matches = re.findall(r"read:\s*IOPS=([\d.]+)([kKmM]?)", ft)
+        if matches:
+            val, suffix = matches[-1]
+            mult = {"k": 1e3, "m": 1e6}.get(suffix.lower(), 1.0)
+            iops = float(val) * mult
 perf_path = path + ".perf"
 mig = cs = cm = 0
 if os.path.exists(perf_path):

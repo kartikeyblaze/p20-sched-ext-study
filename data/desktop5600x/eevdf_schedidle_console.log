@@ -1,0 +1,151 @@
+
+===== d5600x_eevdf_schedidle_sweep_h12_r1 =====
+# 2026-12-25T12:34:25+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=1 hog_mode=schedidle
+	  50.0th: 6200       (2713 samples)
+	  90.0th: 8104       (3647 samples)
+	* 99.0th: 9904       (803 samples)
+	  99.9th: 15056      (77 samples)
+	  min=4019, max=19443
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 269        (8 samples)
+	* 50.0th: 307        (10 samples)
+	  90.0th: 335        (10 samples)
+	  min=256, max=355
+average rps: 303.07
+sched delay: message 13 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_schedidle_sweep_h12_r2 =====
+# 2026-12-25T12:35:05+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=2 hog_mode=schedidle
+	  50.0th: 6072       (2685 samples)
+	  90.0th: 8168       (3622 samples)
+	* 99.0th: 10736      (806 samples)
+	  99.9th: 16336      (80 samples)
+	  min=4150, max=19763
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 291        (7 samples)
+	* 50.0th: 302        (9 samples)
+	  90.0th: 317        (12 samples)
+	  min=265, max=321
+average rps: 302.27
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_schedidle_sweep_h12_r3 =====
+# 2026-12-25T12:35:45+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=3 hog_mode=schedidle
+	  50.0th: 7496       (2462 samples)
+	  90.0th: 8336       (3179 samples)
+	* 99.0th: 9840       (680 samples)
+	  99.9th: 10544      (68 samples)
+	  min=4432, max=11040
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 257        (8 samples)
+	* 50.0th: 261        (9 samples)
+	  90.0th: 275        (11 samples)
+	  min=252, max=307
+average rps: 266.80
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_schedidle_sweep_h12_r4 =====
+# 2026-12-25T12:36:25+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=4 hog_mode=schedidle
+	  50.0th: 6520       (2617 samples)
+	  90.0th: 8304       (3552 samples)
+	* 99.0th: 9904       (746 samples)
+	  99.9th: 14480      (78 samples)
+	  min=4068, max=17206
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 264        (7 samples)
+	* 50.0th: 297        (9 samples)
+	  90.0th: 326        (12 samples)
+	  min=253, max=345
+average rps: 292.27
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_schedidle_sweep_h12_r5 =====
+# 2026-12-25T12:37:05+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=5 hog_mode=schedidle
+	  50.0th: 7480       (2457 samples)
+	  90.0th: 8432       (3175 samples)
+	* 99.0th: 9808       (695 samples)
+	  99.9th: 10736      (72 samples)
+	  min=4292, max=12027
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 257        (9 samples)
+	* 50.0th: 261        (7 samples)
+	  90.0th: 288        (14 samples)
+	  min=255, max=304
+average rps: 267.27
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_schedidle_sweep_h12_r6 =====
+# 2026-12-25T12:37:45+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=6 hog_mode=schedidle
+	  50.0th: 7320       (2551 samples)
+	  90.0th: 8272       (3385 samples)
+	* 99.0th: 10576      (730 samples)
+	  99.9th: 17120      (75 samples)
+	  min=4276, max=18720
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 257        (8 samples)
+	* 50.0th: 274        (8 samples)
+	  90.0th: 313        (12 samples)
+	  min=253, max=324
+average rps: 282.17
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_schedidle_sweep_h12_r7 =====
+# 2026-12-25T12:38:25+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=7 hog_mode=schedidle
+	  50.0th: 7304       (2591 samples)
+	  90.0th: 8208       (3374 samples)
+	* 99.0th: 11664      (748 samples)
+	  99.9th: 18464      (76 samples)
+	  min=4042, max=21854
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 260        (8 samples)
+	* 50.0th: 273        (8 samples)
+	  90.0th: 311        (12 samples)
+	  min=256, max=335
+average rps: 283.27
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_schedidle_sweep_h12_r8 =====
+# 2026-12-25T12:39:06+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=8 hog_mode=schedidle
+	  50.0th: 7192       (2572 samples)
+	  90.0th: 8208       (3463 samples)
+	* 99.0th: 10320      (736 samples)
+	  99.9th: 16672      (76 samples)
+	  min=4323, max=20441
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 261        (8 samples)
+	* 50.0th: 278        (8 samples)
+	  90.0th: 320        (12 samples)
+	  min=258, max=330
+average rps: 286.47
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_schedidle_sweep_h12_r9 =====
+# 2026-12-25T12:39:46+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=9 hog_mode=schedidle
+	  50.0th: 6552       (2651 samples)
+	  90.0th: 8208       (3554 samples)
+	* 99.0th: 10128      (780 samples)
+	  99.9th: 15344      (78 samples)
+	  min=4203, max=19697
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 267        (7 samples)
+	* 50.0th: 298        (9 samples)
+	  90.0th: 330        (12 samples)
+	  min=252, max=337
+average rps: 295.17
+sched delay: message 0 (usec) worker 0 (usec)
+
+===== d5600x_eevdf_schedidle_sweep_h12_r10 =====
+# 2026-12-25T12:40:26+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none hogs=12 repeat=10 hog_mode=schedidle
+	  50.0th: 7400       (2477 samples)
+	  90.0th: 8304       (3329 samples)
+	* 99.0th: 10384      (729 samples)
+	  99.9th: 17696      (74 samples)
+	  min=4133, max=21417
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 258        (8 samples)
+	* 50.0th: 265        (9 samples)
+	  90.0th: 310        (11 samples)
+	  min=249, max=323
+average rps: 276.67
+sched delay: message 0 (usec) worker 0 (usec)
+wrote 260 rows to sweep_summary.csv

@@ -505,4 +505,33 @@ User chose full integration. Completed:
   third-machine results subsection with `tab:third`, `fig:three`, `fig:gpu3`,
   updated selection table, threats/limitations/future work). Installed TeX
   packages on this machine, compiled `paper.pdf` with `latexmk -pdf`:
-  **6 pages, 0 overfull boxes, 0 LaTeX errors**. Updated `paper/README.md`.
+  **6 pages, 0 overfull boxes, 0 LaTeX errors** at that stage. Updated `paper/README.md`.
+
+### Review-response measurements and paper fixes — 2026-12-25
+Following the paper review, additional 5600X baselines and controls were run
+(load-gated, `perf_event_paranoid=-1`):
+- **Administrator hog-priority baselines (10 repeats, 12 hogs):** `nice -n 19`
+  wake p99 1610 (1610-1610), RPS 178, hog bogo 17870; `SCHED_IDLE`
+  wake p99 1610 (1610-1610), RPS 285, hog bogo 17130; EEVDF default
+  1912 / 191 / 18184. Neither reproduces bpfland 209 µs or lavd 13 µs.
+- **Oversubscribed imbalanced fairness (24 tasks on 12 CPUs, 10 repeats):**
+  normalized Jain (CPU time / observed lifetime) EEVDF 0.953016
+  (0.951757-0.956231) vs `scx_rusty` default 0.952435 (0.952382-0.952495);
+  exact Mann-Whitney p=0.0015 (Cliff's δ=0.80 favoring EEVDF, absolute gap
+  0.0006); perf migrations 784 -> 74316 (~95×), cache misses 89.5B -> 83.1B.
+- **Corrected disk-fio mixed workload (NVMe file + JSON output, 5 repeats):**
+  `/tmp` confirmed tmpfs by `findmnt -T /tmp`; patched `run_p2dq.sh` and
+  `run_energy.sh` to use `results_5600x/p2dq_fiofile` + `--output-format=json`,
+  and `parse_p2dq.py` to sum JSON read IOPS. EEVDF: wake p99 1306, req 11410,
+  RPS 318.5, fio **55280** IOPS, migrations 157k. p2dq default: 2476 / 13140 /
+  263.6 / **14650** / 447.9k. p2dq `--deadline`: 1550 / 8976 / 302.3 /
+  **15350** / 533k. Real disk I/O reveals ~72% fio loss under p2dq, invisible
+  in the earlier tmpfs runs (362k / 293k / 323k IOPS).
+- **Paper/report review fixes:** two-mode bpfland reporting with Wilson interval,
+  per-run plots, normalized Jain, NPB ranges table, qualified EAS energy claim,
+  Cosmos raw-FPS figure, EEVDF-relative selection table, verified new
+  references, real author emails, completed AI disclosure, setup facts table.
+  `paper.pdf` recompiled: **8 pages, 0 overfull boxes, 0 LaTeX errors**.
+- New helper scripts: `wait_gate.sh` fixed (`pgrep -x` avoids self-match),
+  `run_nice_one.sh`, `run_nice_baseline.sh`, `run_imbalanced_oversub.sh`,
+  `normalized_jain.py`, `interleaved_plan.py`, `tools/bpftrace_wakeup.bt`.

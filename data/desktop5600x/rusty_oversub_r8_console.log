@@ -1,0 +1,5 @@
+===== d5600x_rusty_oversub_r8 =====
+# 2026-12-25T14:26:12+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=rusty_1.1.5_x86_64_unknown_linux_gnu oversub=24
+            93,145      context-switches                                                      
+            74,466      cpu-migrations                                                        
+    90,363,325,240      cache-misses                                                          

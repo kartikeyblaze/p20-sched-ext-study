@@ -23,3 +23,5 @@ paper/*.synctex.gz
 perf.data
 *.swp
 .DS_Store
+p2dq_fiofile
+p2dq_energyfile

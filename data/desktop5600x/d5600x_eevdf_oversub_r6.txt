@@ -1,0 +1,1 @@
+# 2026-12-25T12:55:36+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none oversub=24

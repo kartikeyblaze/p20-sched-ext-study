@@ -1,0 +1,29 @@
+#!/usr/bin/env bpftrace
+// Microsecond-resolution wakeup-to-run latency for schbench threads.
+// Usage (root): bpftrace tools/bpftrace_wakeup.bt 60
+// Measures sched_wakeup -> sched_switch (next_pid) for schbench threads in us.
+BEGIN
+{
+  printf("tracing schbench wakeup-to-run latency (us), duration=%d s\n", $1);
+}
+
+tracepoint:sched:sched_wakeup
+/args->comm == "schbench"/
+{
+  @wake[args->pid] = nsecs;
+}
+
+tracepoint:sched:sched_switch
+/@wake[args->next_pid]/
+{
+  $us = (nsecs - @wake[args->next_pid]) / 1000;
+  @lat_us = hist($us);
+  @count++;
+  delete(@wake[args->next_pid]);
+}
+
+interval:s:$1
+{
+  printf("samples=%d\n", @count);
+  exit();
+}
