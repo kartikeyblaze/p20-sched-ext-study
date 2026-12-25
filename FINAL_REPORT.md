@@ -308,7 +308,8 @@ buckets are not Schbench-equivalent.
    request p99, RPS and fio. On the corrected NVMe/disk-fio control, both p2dq
    configs lose ~72% of fio IOPS relative to EEVDF. On the hybrid laptop, p2dq
    EAS saves 14.7% package energy relative to p2dq default with no latency/RPS
-   benefit; an EEVDF energy baseline on that machine is still needed.
+   benefit; an EEVDF energy baseline on that laptop could not be collected
+   because the machine is no longer available.
 5. **Uniform / imbalanced batch and low-rank MPI:** kernel EEVDF suffices on
    all three; rusty adds migration churn without throughput/fairness benefit,
    and single-CCX machines have no 4-rank sched_ext penalty.
