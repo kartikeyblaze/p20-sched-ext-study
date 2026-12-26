@@ -179,8 +179,8 @@ corrected metric below normalizes CPU time by each task's observed lifetime:
 
 | Machine / metric | EEVDF | rusty default | rusty `--no-load-balance` |
 |---|---:|---:|---:|
-| Laptop 210H, normalized Jain | 0.9520 | 0.9521 | 0.9520 |
-| Desktop 5600X, normalized Jain | 0.9521 | 0.9522 | 0.9521 |
+| Laptop 210H, trimmed normalized Jain | 1.0000 | 1.0000 | 1.0000 |
+| Desktop 5600X, trimmed normalized Jain | 1.0000 | 1.0000 | 1.0000 |
 
 The earlier ~0.952 normalized index was a sampling artifact (line-index vs
 seconds and fixed startup/teardown offsets). With proper per-second sample

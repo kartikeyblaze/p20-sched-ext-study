@@ -556,7 +556,7 @@ scx\_eevdf & 12 / 24 hogs & 1912 / 3212 & 3916 / 5640 & 191 / 175 \\
 lavd default & 12 hogs & 1912 & 13 (13--14) & 191 / 330 \\
 lavd default & 24 hogs & 3212 & 11 (11--11) & 128 / 319 \\
 rusty default & uniform eps & 12771 & 12789 & --- \\
-rusty default & norm.\ Jain & 0.9521 & 0.9522 & --- \\
+rusty default & trimmed Jain & 1.000 & 1.0000 & --- \\
 p2dq default & mixed wake / req & 1622 / 16420 & 1994 / 12750 & 253 / 234 \\
 p2dq --deadline & mixed wake / req & 1622 / 16420 & 2002 / 10450 & 253 / 245 \\
 lavd default & mixed wake / req & 1622 / 16420 & 30 / 8720 & 257 / 343 \\
@@ -797,8 +797,9 @@ Claims are limited to the measured systems and workloads.
 
 \section{Future Work}
 
-Future work should interleave and randomize scheduler order within repeat
-blocks, add a same-version kernel/scheduler comparison and a same-desktop
+Future work should extend randomized interleaved scheduler order beyond the
+5600X energy campaign to latency sweeps, add a same-version kernel/scheduler
+comparison and a same-desktop
 single-L3 cpuset ablation, obtain per-thread \texttt{schedstat} for all
 schbench workers in the tracer captures, move the remaining fio targets off tmpfs and parse JSON output, test
 cgroup-weight baselines and runtime idle-state disabling, verify short-slice application to all worker

@@ -37,7 +37,7 @@ laptop/desktop CSVs, `final_results/`, and `paper/` were not modified.
 | Lowest wake tail at 24 hogs | `scx_lavd` default **11 µs** | kernel EEVDF **3212 µs**, bpfland **5896 µs**, `scx_eevdf` **5640 µs** | **New bpfland 1.1.5 overload regression**, absent on both earlier machines |
 | Overload mechanism | bpfland `--no-preempt`: p99 **2996 µs** | bpfland default 5896 µs, `--no-vtime-borrowing` 6136 µs, `-m all` 4424 µs | `--no-preempt` destroys p50 (8→1001 µs) and RPS (229→105) |
 | Short-slice EEVDF control | 100 µs slice wake p99 **859 µs** | default 1912 µs, 500 µs 1622, 1000 µs 3044 | RPS 191→104 and request p99 12560→42820; no slice reproduces lavd/bpfland |
-| Rusty uniform / imbalanced / oversubscribed | null | EEVDF 12771 events/s, normalized Jain 0.9520–0.9530 vs rusty 12789, 0.9521–0.9524 | 86× perf migrations on uniform, ~95× on 24-task oversubscribed burst; `--no-load-balance` changes nothing |
+| Rusty uniform / imbalanced / oversubscribed | null | EEVDF 12771 events/s, trimmed normalized Jain 1.0000 vs rusty 12789, 1.0000 | 86× perf migrations on uniform, ~95× on 24-task oversubscribed burst; `--no-load-balance` changes nothing |
 | Best p2dq config (tmpfs fio) | `--deadline`: request p99 **10450 µs**, fio **323k**, RPS **245** | default 12750 / 293k / 234; EEVDF 16420 / 362k / 253 | wake p99 2002 µs > EEVDF 1622 µs; tmpfs fio measured RAM, see corrected NVMe control in §3.4 |
 | Energy (RAPL `energy-pkg`) | all schedulers ~328–329 J vs EEVDF 329.3 J | lavd 328.3–328.5, p2dq 328.1–328.3, cosmos 329.1 | neutral; `energy-cores` absent on this CPU |
 | Reference-paper controls | NPB BT.A identical across all schedulers; ping-pong p2dq best | EEVDF `perf bench` 1.653 µs/op vs p2dq 1.054, lavd 1.452, cosmos 2.719, rusty 3.878 | no 4-rank sched_ext penalty (single CCX), unlike machine 1 |
@@ -200,10 +200,9 @@ per-thread CPU-time diagnosis (12 hogs) gives:
 | glmark2 thread CPU time | 7.61 s | 2.18 s (−71%) |
 | threads seen | 11 | 14 |
 | mean AMD GPU busy | 10.1% | 5.0% |
-| CPU time per frame | 1.40 ms | 1.89 ms |
+| CPU time per frame (20 s scene) | 0.070 ms | 0.095 ms (+35%) |
 
-Over the 20 s glmark2 scene this is 0.070 vs 0.095 ms CPU per rendered frame
-(+35%); the earlier 1.40 → 1.89 ms figure mistakenly treated FPS as total
+The earlier 1.40 → 1.89 ms figure mistakenly treated FPS as total
 frames (a 1 s window). Cosmos's general placement/policy gives the render
 threads ~3× less CPU and halves GPU utilization, with `gpu_dispatches=0` and
 `overload_events=0`.
