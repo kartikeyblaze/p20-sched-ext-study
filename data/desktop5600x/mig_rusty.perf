@@ -1,0 +1,9 @@
+# started on Sat Dec 26 11:37:55 2026
+
+
+ Performance counter stats for 'system wide':
+
+            52,321      cpu-migrations                                                        
+
+      30.001152821 seconds time elapsed
+

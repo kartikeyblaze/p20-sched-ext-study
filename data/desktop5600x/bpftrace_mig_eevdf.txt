@@ -1,0 +1,18 @@
+Attached 3 probes
+PID-filtered sched_migrate_task, 14 TIDs
+
+
+@mig[15528]: 2
+@mig[15532]: 18
+@mig[15539]: 20
+@mig[15541]: 24
+@mig[15531]: 24
+@mig[15536]: 27
+@mig[15537]: 28
+@mig[15530]: 29
+@mig[15535]: 30
+@mig[15540]: 36
+@mig[15534]: 40
+@mig[15533]: 42
+@mig[15538]: 53
+@total: 372

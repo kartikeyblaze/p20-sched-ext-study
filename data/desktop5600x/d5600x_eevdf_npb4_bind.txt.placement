@@ -1,0 +1,211 @@
+  15243  11 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   7 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   4 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   9 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   0 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   5 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   5 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   5 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   5 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   5 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   5 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   5 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   8 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   2 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   2 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15243   2 prterun --use-hwthread-cpus --display-map --bind-to core -np 4 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15249   6 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15250   1 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15251   2 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4
+  15252   3 /home/kartikey/Documents/p20/Desktop project folder/tools/NPB3.3.1/NPB3.3-MPI/bin/bt.A.4

@@ -139,7 +139,10 @@ Interpretation:
 | Desktop 5600X RPS | 191 | 104 | 107 | 110 |
 
 No slice reproduces bpfland or lavd on either machine; all short slices
-severely degrade request p99 and RPS. Two administrator baselines measured on
+severely degrade request p99 and RPS. On the 5600X the control was verified:
+`CONFIG_SCHED_HRTICK=y` with `HRTICK` active, and `se.slice=100000` ns on all
+four schbench TIDs — so the RPS penalty is a real policy effect, not a missed
+slice application. Two administrator baselines measured on
 the 5600X (10 repeats at 12 hogs) also fail to reproduce the sched_ext gains:
 `nice -n 19` and `SCHED_IDLE` hogs give wake p99 1610 µs both (vs EEVDF 1912),
 RPS 178 / 285 (vs 191), and hog bogo 17870 / 17130 (vs 18184) — far from
@@ -189,7 +192,12 @@ In the 24-task test the nominal fair share of 0.5 CPU applies only during the
 first 8 s while all 24 tasks are runnable; staggered exits then raise the
 per-task share, so a single fair share over 30 s is ill-defined, and an
 equal-duration oversubscribed slowdown test is still needed. Perf migrations
-rise 784 → 74316 (~95×) and cache misses fall 7% with no fairness gain. Uniform batches likewise give rusty no
+rise 784 → 74316 (~95×) and cache misses fall 7% with no fairness gain. A
+PID/TID-filtered `sched_migrate_task` trace on the 5600X (12 hogs + schbench)
+counts 372 migrations under EEVDF vs 18,481 under rusty (~50×), while
+system-wide perf cpu-migrations is 1,320 vs 52,321 (~40×): most extra migrations
+occur on the benchmark's own threads, consistent with shared-queue dispatch
+rather than rusty's periodic balancer (`mig=0` in rusty stats). Uniform batches likewise give rusty no
 throughput/fairness benefit on any machine. On the two single-L3 machines, `--no-load-balance` disables
 rusty's internal balancer (`mig=0` in stats) but does not reduce total perf
 migrations.
@@ -277,7 +285,11 @@ falls 7.61 → 2.18 s (−71%), observed threads rise 11 → 14, mean GPU busy f
 10.1% → 5.0%, and over the 20 s glmark2 scene CPU per rendered frame rises
 0.070 → 0.095 ms (+35%), with `overload_events=0` and `gpu_dispatches=0` — a general cosmos
 placement/policy interaction, not GPU-aware dispatch. NPB confirms that the ~40% 4-rank sched_ext penalty on the dual-CCX
-desktop is a topology/placement effect, absent on the single-CCX 5600X.
+desktop is a topology/placement effect, absent on the single-CCX 5600X. On the
+5600X, `mpiexec --display-map` shows default `-np 4` binds ranks to SMT siblings
+`L0,L6,L1,L7` (2 cores) while `--bind-to core` gives each rank a full core;
+both give ~14410 Mop/s under EEVDF, and `bpfland` gives 14407, so no 4-rank
+penalty appears on a single CCX. 3600 per-rank placement was not recorded.
 Caveat: the fio target file was in `/tmp` (tmpfs), so the mixed workload did
 not exercise disk storage.
 

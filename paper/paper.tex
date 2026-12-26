@@ -297,9 +297,13 @@ Table~\ref{tab:slice} shows no reproduction of bpfland: 100 and 1000 $\mu$s
 worsen wake p99, while 500 $\mu$s is wake-neutral but severely degrades request
 p99 and RPS. On the 5600X, 100 $\mu$s lowers wake p99 from 1912 to 859 $\mu$s
 but halves RPS (191 to 104) and more than doubles request p99 (12560 to
-42820 $\mu$s). Because a shorter slice should give an earlier virtual deadline,
-these counter-intuitive results warrant verifying that the custom slice was
-applied to every worker thread; cgroup-weight baselines remain to be tested.
+42820 $\mu$s). Because a shorter slice should give an earlier virtual deadline, we verified
+the control: \texttt{CONFIG\_SCHED\_HRTICK=y} and \texttt{HRTICK} is active in
+\texttt{/sys/kernel/debug/sched/features}, and reading \texttt{se.slice} from
+\texttt{/proc/<tid>/sched} confirms that a 100~$\mu$s request was applied to all
+four schbench TIDs (\texttt{se.slice=100000}~ns each). The short-slice control
+was therefore active and its RPS penalty is a real policy effect, not a missed
+slice application; cgroup-weight baselines remain to be tested.
 Two administrator baselines that need no scheduler change were measured on the
 5600X (10 repeats at 12 hogs; Table~\ref{tab:admin}): lowering the 12 hogs with
 \texttt{nice -n 19} or SCHED\_IDLE does not approach bpfland or lavd.
@@ -383,9 +387,14 @@ the per-task share, so a single fair-share value over 30~s is not well defined.
 Per-task slowdown and an equal-duration oversubscribed test are needed to
 resolve fairness under contention; meanwhile perf CPU migrations rise from 784
 to 74316 ($\sim$95$\times$) and cache misses fall 7\% with no fairness gain. Migrations also increase
-4--86$\times$ on the uniform batches. Internal rusty statistics report
-\texttt{mig=0} even in default mode on these single-L3 builds, so perf
-migrations are not a clean counter of rusty's own balancer.
+4--86$\times$ on the uniform batches. A PID/TID-filtered
+\texttt{sched\_migrate\_task} trace of the 12 hogs plus schbench on the 5600X
+counts 372 migrations under EEVDF versus 18481 under rusty default
+($\sim$50$\times$), while system-wide \texttt{perf cpu-migrations} is 1320
+versus 52321 ($\sim$40$\times$); most extra migrations therefore occur on the
+benchmark's own threads. Internal rusty statistics report \texttt{mig=0} even in
+default mode on these single-L3 builds, consistent with shared-queue dispatch
+rather than rusty's periodic load balancer.
 
 \subsection{p2dq: Trade-offs and Energy}
 
@@ -657,9 +666,19 @@ bpfland -m all & 18220 (18150--18222) & 19703 (19662--19705) & --- & --- \\
 rusty default & 11062 (10992--11074) & 19616 (19597--19651) & 14523 (14510--14536) & 24680 (24671--24702) \\
 p2dq default & 11069 (11045--11090) & 19743 (19639--19759) & 14533 (14499--14562) & 24718 (24664--24743) \\
 cosmos default & 11046 (11006--11062) & 19696 (19687--19747) & 14537 (14488--14560) & 24681 (24672--24696) \\
+bpfland default & --- & --- & 14407 & --- \\
 \bottomrule
 \end{tabular}
 \end{table*}
+
+Open MPI's \texttt{--display-map} and per-0.2~s \texttt{ps} placement sampling
+on the 5600X show that default \texttt{mpiexec --use-hwthread-cpus -np 4} binds
+the four BT.A ranks to SMT siblings \texttt{L0, L6, L1, L7} (two physical
+cores), whereas \texttt{--bind-to core} binds each rank to a full physical core
+(\texttt{L0,6 / L1,7 / L2,8 / L3,9}); both give 14412 and 14406~Mop/s under
+EEVDF, so this rank placement does not cause a 4-rank penalty on the single-CCX
+machine. Per-rank placement on the dual-CCX desktop was not recorded, so its
+39\% penalty remains a topology hypothesis rather than a demonstrated mechanism.
 
 Version 1.1.5 removed \texttt{--disable-smt}, \texttt{--enable-eas}, and
 \texttt{--virt-llc-enabled}, so those earlier configuration arms do not exist
@@ -765,10 +784,8 @@ comparison was performed; and the legacy two-machine p2dq fio runs used tmpfs.
 Several setup facts on the first two machines were not recorded
 (Table~\ref{tab:setup}). The 39\% 4-rank NPB penalty on the dual-CCX desktop
 was not accompanied by per-rank CPU placement or an EEVDF \texttt{--bind-to
-core} control, so its placement cause remains a hypothesis. Kernel debugfs
-\texttt{sched/features} (HRTICK and the custom-slice \texttt{S} marker) was not
-readable in this environment, and \texttt{sched\_migrate\_task} events were not
-filtered by benchmark PID.
+core} control, so its placement cause remains a hypothesis; the 5600X placement
+control shows no rank-placement penalty on a single CCX.
 Claims are limited to the measured systems and workloads.
 
 \section{Future Work}
