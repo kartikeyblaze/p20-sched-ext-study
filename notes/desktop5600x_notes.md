@@ -557,3 +557,28 @@ Following the paper review, additional 5600X baselines and controls were run
   latency on bpfland/lavd; report with qualification.
 - Paper/report updated with both findings; `paper.pdf` 8 pages, 0 overfull,
   0 LaTeX errors; pushed to `kartikeyblaze/p20-sched-ext-study`.
+
+### Second-round review fixes — 2026-12-26
+- **Figure 2 fixed**: `analyze_three_machines.py` `gpu_three()` now filters
+  `mode=glmark` (previously medians mixed CUDA ~138 FPS with glmark ~22847 FPS,
+  giving a spurious −98% bar). Corrected: +9.5% RTX 2070 Super, −82.0% RX 6800 XT.
+- **Figure 1 fixed**: per-run scatter only, no median line connecting bimodal
+  laptop bpfland points.
+- **Hog cost corrected**: 5600X bpfland −7.5% at 12 hogs (18184→16824),
+  −3.7% at 24 hogs; lavd −6.0% at 12 hogs (17090). Admin baseline table with
+  request p99 added.
+- **Fairness metric corrected**: `/proc/<tid>/schedstat` fields are CPU time,
+  run_delay, pcount; earlier ~0.952 normalized Jain was a line-index-vs-seconds
+  artifact. With trimmed windows and proper sample boundaries, normalized share
+  is 1.0000 (Jain 1.0000) for EEVDF/rusty in 12- and 24-task designs.
+- **glmark CPU/frame unit fixed**: 20 s scene → 0.070 vs 0.095 ms CPU/frame
+  (+35%), not 1.40→1.89 ms.
+- **TID-filtered `bpftrace` + real `run_delay`** (`sched_schedstats=1` enabled
+  by user): `run_tid_trace.sh`, `parse_tid_trace.py`, `fairness_recompute.py`.
+  Six cases (EEVDF/bpfland/lavd × 12/24 hogs) separate main/message/2 workers.
+  Workers: EEVDF 70–88% of wakeups ≥500 µs, run_delay 104–110 ms/0.2 s;
+  bpfland 12 0.26–0.38%, 2.5 ms; bpfland 24 0.10%, 74.4 ms (fresh wakeups
+  4–7 µs but re-enqueue/preemption wait grows); lavd 23–25%, 25–27 ms
+  (4× below EEVDF). Lead with RPS/request p99 and qualify schbench p99.
+- Paper/report/AI disclosure updated (AI agent models named, no false "no other
+  AI" claim), process language removed; `paper.pdf` 9 pages, 0 overfull/errors.

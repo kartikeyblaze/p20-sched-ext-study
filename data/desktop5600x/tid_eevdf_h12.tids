@@ -1,0 +1,5 @@
+# TIDs ordered by starttime (main, message, worker1, worker2):
+role=T0 tid=10982
+role=T1 tid=10984
+role=T2 tid=10985
+role=T3 tid=10986

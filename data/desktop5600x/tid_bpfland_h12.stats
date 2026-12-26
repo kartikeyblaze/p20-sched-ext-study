@@ -1,0 +1,61 @@
+11:00:10 [INFO] scx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+11:00:10 [INFO] scheduler options: /usr/bin/scx_bpfland --stats 5
+11:00:10 [INFO] kernel features: arena_fetch_bitops=no prog_stream_fds=no
+11:00:10 [INFO] scheduler flags: 0x137
+11:00:10 [INFO] CPU ranking: by packing priority, 5 tiers, performance order
+11:00:10 [INFO] scx_bpfland attached
+[scx_bpfland] direct: 4      borrowed: 0      moved: 0      missed: 0      preempts: 0      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1356   borrowed: 109    moved: 0      missed: 0      preempts: 34     steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1603   borrowed: 111    moved: 0      missed: 0      preempts: 27     steals: 1      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1274   borrowed: 54     moved: 0      missed: 0      preempts: 3      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1548   borrowed: 92     moved: 0      missed: 0      preempts: 9      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1219   borrowed: 81     moved: 0      missed: 0      preempts: 10     steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1476   borrowed: 76     moved: 0      missed: 0      preempts: 11     steals: 1      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1291   borrowed: 66     moved: 0      missed: 0      preempts: 3      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1507   borrowed: 94     moved: 0      missed: 0      preempts: 6      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1113   borrowed: 69     moved: 0      missed: 0      preempts: 6      steals: 1      balanced: 2      rotated: 0     
+[scx_bpfland] direct: 1312   borrowed: 73     moved: 0      missed: 0      preempts: 3      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1137   borrowed: 52     moved: 0      missed: 0      preempts: 4      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1379   borrowed: 53     moved: 0      missed: 0      preempts: 2      steals: 0      balanced: 3      rotated: 0     
+[scx_bpfland] direct: 1368   borrowed: 93     moved: 0      missed: 0      preempts: 11     steals: 0      balanced: 5      rotated: 0     
+[scx_bpfland] direct: 1363   borrowed: 96     moved: 0      missed: 0      preempts: 6      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1387   borrowed: 64     moved: 0      missed: 0      preempts: 7      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1316   borrowed: 92     moved: 0      missed: 0      preempts: 3      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1193   borrowed: 75     moved: 0      missed: 0      preempts: 9      steals: 0      balanced: 4      rotated: 0     
+[scx_bpfland] direct: 1347   borrowed: 64     moved: 0      missed: 0      preempts: 2      steals: 0      balanced: 2      rotated: 0     
+[scx_bpfland] direct: 1300   borrowed: 69     moved: 0      missed: 0      preempts: 1      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1566   borrowed: 84     moved: 0      missed: 0      preempts: 4      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1330   borrowed: 82     moved: 0      missed: 0      preempts: 6      steals: 0      balanced: 5      rotated: 0     
+[scx_bpfland] direct: 1156   borrowed: 85     moved: 0      missed: 0      preempts: 8      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1144   borrowed: 59     moved: 0      missed: 0      preempts: 1      steals: 0      balanced: 2      rotated: 0     
+[scx_bpfland] direct: 1572   borrowed: 65     moved: 0      missed: 0      preempts: 1      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1383   borrowed: 114    moved: 0      missed: 0      preempts: 12     steals: 1      balanced: 5      rotated: 0     
+[scx_bpfland] direct: 1584   borrowed: 86     moved: 0      missed: 0      preempts: 3      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1317   borrowed: 63     moved: 0      missed: 0      preempts: 2      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1326   borrowed: 85     moved: 0      missed: 0      preempts: 9      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1199   borrowed: 88     moved: 0      missed: 0      preempts: 8      steals: 0      balanced: 3      rotated: 0     
+[scx_bpfland] direct: 1476   borrowed: 57     moved: 0      missed: 0      preempts: 4      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1119   borrowed: 88     moved: 0      missed: 0      preempts: 3      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1523   borrowed: 78     moved: 0      missed: 0      preempts: 4      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1336   borrowed: 81     moved: 0      missed: 0      preempts: 4      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1155   borrowed: 73     moved: 0      missed: 0      preempts: 4      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1192   borrowed: 60     moved: 0      missed: 0      preempts: 7      steals: 0      balanced: 2      rotated: 0     
+[scx_bpfland] direct: 1584   borrowed: 70     moved: 0      missed: 0      preempts: 4      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1165   borrowed: 95     moved: 0      missed: 0      preempts: 7      steals: 1      balanced: 6      rotated: 0     
+[scx_bpfland] direct: 1517   borrowed: 79     moved: 0      missed: 0      preempts: 7      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1182   borrowed: 65     moved: 0      missed: 0      preempts: 9      steals: 0      balanced: 1      rotated: 0     
+[scx_bpfland] direct: 1118   borrowed: 84     moved: 0      missed: 0      preempts: 3      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1183   borrowed: 87     moved: 0      missed: 0      preempts: 10     steals: 0      balanced: 2      rotated: 0     
+[scx_bpfland] direct: 1570   borrowed: 76     moved: 0      missed: 0      preempts: 6      steals: 0      balanced: 2      rotated: 0     
+[scx_bpfland] direct: 1331   borrowed: 88     moved: 0      missed: 0      preempts: 1      steals: 0      balanced: 0      rotated: 0     
+[scx_bpfland] direct: 1555   borrowed: 83     moved: 0      missed: 0      preempts: 7      steals: 1      balanced: 2      rotated: 0     
+[scx_bpfland] direct: 568    borrowed: 976    moved: 181    missed: 1      preempts: 785    steals: 202    balanced: 3      rotated: 0     
+[scx_bpfland] direct: 28     borrowed: 5152   moved: 1469   missed: 72     preempts: 4921   steals: 6976   balanced: 0      rotated: 0     
+[scx_bpfland] direct: 38     borrowed: 7229   moved: 2096   missed: 52     preempts: 7108   steals: 11612  balanced: 0      rotated: 0     
+[scx_bpfland] direct: 19     borrowed: 7170   moved: 2046   missed: 62     preempts: 7051   steals: 11420  balanced: 0      rotated: 0     
+[scx_bpfland] direct: 46     borrowed: 7345   moved: 2195   missed: 54     preempts: 7214   steals: 11646  balanced: 0      rotated: 0     
+[scx_bpfland] direct: 39     borrowed: 7376   moved: 2189   missed: 81     preempts: 7239   steals: 11590  balanced: 0      rotated: 0     
+[scx_bpfland] direct: 34     borrowed: 7290   moved: 2152   missed: 51     preempts: 7183   steals: 11452  balanced: 0      rotated: 0     
+[scx_bpfland] direct: 23     borrowed: 4126   moved: 1100   missed: 29     preempts: 3868   steals: 5150   balanced: 0      rotated: 0     
+EXIT: unregistered from user space
+11:04:34 [INFO] Unregister scx_bpfland scheduler

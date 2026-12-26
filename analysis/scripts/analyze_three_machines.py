@@ -152,7 +152,7 @@ def get(study, machine, sched, cfg, hogs=None, metric="wake_p99_us"):
 
 
 def three_sweep():
-    """Per-run points (small dots) plus median line for each series."""
+    """Per-run points only; no line connecting bimodal medians."""
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.5), sharey=True)
     import numpy as np
     series = [("eevdf", "default", "kernel EEVDF", "black"),
@@ -161,7 +161,7 @@ def three_sweep():
               ("eevdf", "scx-eevdf", "scx_eevdf", "tab:red")]
     for ax, m in zip(axes, MACHINES):
         for sched, cfg, label, color in series:
-            xs, ys, medians = [], [], []
+            xs, ys = [], []
             for h in (0, 6, 12, 24):
                 vals = [float(r["wake_p99_us"]) for r in clean["sweep"]
                         if r["machine"] == m and r["scheduler"] == sched
@@ -170,18 +170,16 @@ def three_sweep():
                 if vals:
                     xs.extend([h] * len(vals))
                     ys.extend(vals)
-                    medians.append((h, st.median(vals)))
             if xs:
                 rng = np.random.default_rng(7)
                 ax.scatter(np.array(xs) + rng.uniform(-0.22, 0.22, len(xs)), ys,
-                           s=8, alpha=0.45, color=color, edgecolors="none")
-                ax.plot([p[0] for p in medians], [p[1] for p in medians],
-                        marker="o", markersize=5, color=color, label=label, linewidth=1.5)
+                           s=14, alpha=0.75, color=color, edgecolors="none",
+                           label=label)
         axes_style(ax, m, log=True)
         ax.set_xlabel("stress-ng CPU hogs")
         ax.set_ylabel("schbench wake p99 (us)")
         ax.legend(fontsize=7)
-    fig.suptitle("Wakeup p99 per run and medians across three machines")
+    fig.suptitle("Per-run schbench wake p99 across three machines (no median lines)")
     return fig
 
 
@@ -249,15 +247,23 @@ def gpu_three():
     import numpy as np
     labels, vals = [], []
     for m in ["desktop3600", "desktop5600X"]:
-        base = get("cosmos", m, "eevdf", "default", metric="fps")
-        cos = get("cosmos", m, "cosmos", "default", metric="fps")
+        base_rows = [r for r in clean["cosmos"] if r["machine"] == m
+                     and r["scheduler"] == "eevdf" and r.get("mode") == "glmark"]
+        cos_rows = [r for r in clean["cosmos"] if r["machine"] == m
+                    and r["scheduler"] == "cosmos" and r.get("config") == "default"
+                    and r.get("mode") == "glmark"]
+        base = med(base_rows, "fps")
+        cos = med(cos_rows, "fps")
         if base and cos:
             labels.append(m)
             vals.append(100 * (cos / base - 1))
-    ax.bar(labels, vals, color="tab:red")
+    ax.bar(labels, vals, color=["tab:green" if v >= 0 else "tab:red" for v in vals])
     ax.axhline(0, color="black", linewidth=0.8)
+    for x, v in zip(range(len(vals)), vals):
+        ax.text(x, v + (2 if v >= 0 else -4), f"{v:+.1f}%", ha="center",
+                fontsize=9, color="black")
     ax.set_ylabel("Cosmos glmark2 FPS change vs EEVDF (%)")
-    ax.set_title("Cosmos GPU policy: positive on RTX 2070 Super, -82% on RX 6800 XT")
+    ax.set_title("Cosmos glmark2 FPS change: RTX 2070 Super desktop vs RX 6800 XT desktop")
     ax.grid(alpha=0.3)
     return fig
 

@@ -1,0 +1,63 @@
+/tmp/opencode/tid_bpfland_h24.bt:8:19-24: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+  $us = ((uint64)(nsecs - @wake[args->next_pid])) / 1000;
+                  ~~~~~
+/tmp/opencode/tid_bpfland_h24.bt:8:27-48: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+  $us = ((uint64)(nsecs - @wake[args->next_pid])) / 1000;
+                          ~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/tid_bpfland_h24.bt:11:3-32: WARNING: Return value discarded.
+  delete(@wake[args->next_pid]);
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Attached 4 probes
+TID-filtered schbench wakeup-to-run (us)
+
+
+@count[12777]: 31
+@count[12780]: 6777
+@count[12781]: 6828
+@count[12779]: 7001
+@lat_us[12777]:
+[4, 8)                29 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[8, 16)                0 |                                                    |
+[16, 32)               0 |                                                    |
+[32, 64)               1 |@                                                   |
+[64, 128)              0 |                                                    |
+[128, 256)             0 |                                                    |
+[256, 512)             0 |                                                    |
+[512, 1K)              1 |@                                                   |
+
+@lat_us[12780]:
+[2, 4)               183 |@                                                   |
+[4, 8)              6581 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[8, 16)                6 |                                                    |
+[16, 32)               0 |                                                    |
+[32, 64)               0 |                                                    |
+[64, 128)              0 |                                                    |
+[128, 256)             0 |                                                    |
+[256, 512)             0 |                                                    |
+[512, 1K)              1 |                                                    |
+[1K, 2K)               6 |                                                    |
+
+@lat_us[12781]:
+[2, 4)               207 |@                                                   |
+[4, 8)              6596 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[8, 16)               15 |                                                    |
+[16, 32)               0 |                                                    |
+[32, 64)               0 |                                                    |
+[64, 128)              1 |                                                    |
+[128, 256)             1 |                                                    |
+[256, 512)             1 |                                                    |
+[512, 1K)              0 |                                                    |
+[1K, 2K)               7 |                                                    |
+
+@lat_us[12779]:
+[2, 4)               417 |@@@                                                 |
+[4, 8)              6565 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[8, 16)               12 |                                                    |
+[16, 32)               1 |                                                    |
+[32, 64)               1 |                                                    |
+[64, 128)              0 |                                                    |
+[128, 256)             0 |                                                    |
+[256, 512)             0 |                                                    |
+[512, 1K)              0 |                                                    |
+[1K, 2K)               5 |                                                    |
+

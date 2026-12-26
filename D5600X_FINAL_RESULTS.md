@@ -113,18 +113,22 @@ set by the workload design (ideal 0.7875 for 12 tasks each getting one full CPU
 for its duration); the corrected metric below normalizes CPU time by each
 task's observed lifetime:
 
-| Case | Normalized Jain | Hog bogo/s | Perf cpu-migrations |
+| Case | Jain (trimmed CPU / lifetime) | Hog bogo/s | Perf cpu-migrations |
 |---|---:|---:|---:|
-| kernel EEVDF | 0.9521 (0.95201–0.95220) | 22090 | 391 |
-| `scx_rusty` default | 0.9522 (0.95202–0.95239) | 20460 | 3316 |
-| `scx_rusty --no-load-balance` | 0.9521 (0.95208–0.95236) | 20030 | 3305 |
+| kernel EEVDF | 1.0000 | 22090 | 391 |
+| `scx_rusty` default | 1.0000 | 20460 | 3316 |
+| `scx_rusty --no-load-balance` | 1.0000 | 20030 | 3305 |
 
-A genuinely oversubscribed 24-task/12-CPU burst (8×30 s matrixprod, 8×15 s
-prime, 8×8 s fft; 10 repeats) gives normalized Jain **0.9530
-(0.9518–0.9562)** for EEVDF vs **0.9524 (0.9524–0.9525)** for rusty default
-(exact Mann-Whitney p=0.0015, Cliff's δ=0.80 favoring EEVDF, absolute gap
-0.0006), while perf migrations rise 784 → 74316 (~95×) and cache misses fall
-7%. Rusty provides no fairness benefit even under 2× oversubscription.
+The earlier ~0.952 value was a sampling artifact (line-index vs seconds and
+fixed startup/teardown offsets). With correct per-second sample boundaries and
+the first/last two seconds trimmed, every CPU-burning worker receives 1.000 core
+whenever runnable, so Jain on CPU time / runnable lifetime is **1.0000** for
+EEVDF, rusty, and rusty `--no-load-balance` in both the 12-task and the
+24-task/12-CPU oversubscribed burst (8×30 s matrixprod, 8×15 s prime, 8×8 s
+fft; 10 repeats). In the 24-task test the nominal fair share of 0.5 CPU applies
+only during the first 8 s while all 24 tasks are runnable, so an
+equal-duration oversubscribed slowdown test is still needed. Perf migrations
+rise 784 → 74316 (~95×) and cache misses fall 7% with no fairness gain.
 Stats show a single `DOM[00] mask=fff` and internal `mig=0` in all intervals
 even in default mode, so perf cpu-migrations is not a clean counter of rusty's
 own balancer here.
@@ -198,8 +202,11 @@ per-thread CPU-time diagnosis (12 hogs) gives:
 | mean AMD GPU busy | 10.1% | 5.0% |
 | CPU time per frame | 1.40 ms | 1.89 ms |
 
-Cosmos's general placement/policy gives the render threads ~3× less CPU and
-halves GPU utilization, with `gpu_dispatches=0` and `overload_events=0`.
+Over the 20 s glmark2 scene this is 0.070 vs 0.095 ms CPU per rendered frame
+(+35%); the earlier 1.40 → 1.89 ms figure mistakenly treated FPS as total
+frames (a 1 s window). Cosmos's general placement/policy gives the render
+threads ~3× less CPU and halves GPU utilization, with `gpu_dispatches=0` and
+`overload_events=0`.
 CUDA frame-time and Nsight studies are not applicable.
 
 ### 3.7 Reference-paper controls (5 repeats)
@@ -251,23 +258,26 @@ p99 1610 µs for both (vs EEVDF default 1912), RPS 178 / 285 (vs 191), and hog
 bogo 17870 / 17130 (vs 18184) — neither reproduces bpfland (209 µs) or lavd
 (13 µs).
 
-`bpftrace` microsecond `sched_wakeup`→`sched_switch` capture for threads named
-`schbench` (45 s overlapping one 40 s sweep per case):
+With `sched_schedstats=1`, TID-filtered `bpftrace` (`sched_wakeup`→`sched_switch`,
+32 s overlapping one 40 s sweep) plus per-TID `/proc/<tid>/schedstat` `run_delay`
+(field 2, sampled every 0.2 s) separate the main, message, and two worker
+threads. RPS and request p99 lead the headline because they moved consistently:
 
-| Case | Samples | p50 / p90 / p99 / p99.9 (µs buckets) | schbench p99 µs |
-|---|---:|---|---:|
-| EEVDF 12 hogs | 3285 | 1024–2047 / 1024–2047 / 1024–2047 / 2048–4095 | 1970 |
-| EEVDF 24 hogs | 1434 | 1024–2047 / 1024–2047 / 2048–4095 / 2048–4095 | 3212 |
-| bpfland 12 hogs | 31883 | 4–7 / 4–7 / 4–7 / 512–1023 | 326 |
-| bpfland 24 hogs | 21548 | **4–7 / 4–7 / 4–7 / 8–15** | **3828** |
-| lavd 24 hogs | 28576 | 4–7 / 512–1023 / 2048–4095 / 2048–4095 | **12** |
+| Case | worker wake ≥500 µs | worker p99 bucket µs | `run_delay`/0.2 s | schbench p99 µs | RPS / req p99 µs |
+|---|---:|---|---:|---:|---:|
+| EEVDF 12 hogs | 86.8–88.2% | 2048–4095 | 104.1 ms | 2006 | 191 / 19104 |
+| EEVDF 24 hogs | 69.6–72.6% | 2048–4095 | 109.9 ms | 3212 | 122 / 43712 |
+| bpfland 12 hogs | 0.26–0.38% | 4–15 | 2.5 ms | 382 | 368 / 8688 |
+| bpfland 24 hogs | 0.10% | 4–7 | 74.4 ms | 4092 | 242 / 41920 |
+| lavd 12 hogs | 23.2–23.7% | 1024–2047 | 25.1 ms | 16 | 325 / 9968 |
+| lavd 24 hogs | 24.5–24.6% | 2048–4095 | 27.3 ms | 17 | 321 / 10060 |
 
-EEVDF agrees with schbench, but bpfland at 24 hogs has ≤15 µs kernel
-wakeup-to-run latency for 99.9% of traced wakeups while schbench reports ms-scale
-p99 — and lavd shows the reverse. The ms-scale schbench plateaus therefore
-cannot be read as kernel wakeup-to-run latency without qualification; only
-sleep→runnable transitions are captured, so tracer thread populations differ
-from schbench's own per-worker accounting.
+EEVDF agrees across tools. bpfland 12 hogs is confirmed low-latency by all tools;
+at 24 hogs fresh wakeups stay 4–7 µs but `run_delay` rises 2.5 → 74.4 ms per
+0.2 s, consistent with re-enqueue/preemption waits and the schbench overload
+regression. lavd cuts worker `run_delay` ~4× versus EEVDF and raises RPS +73%/
++149%, but ~24% of worker wakeups still exceed 500 µs, so its 16/17 µs schbench
+p99 is not the whole wakeup distribution.
 
 ## 4. Exclusions and limitations
 
