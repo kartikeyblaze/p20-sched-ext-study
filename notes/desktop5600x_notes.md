@@ -593,6 +593,13 @@ Following the paper review, additional 5600X baselines and controls were run
   (`run_migrate_trace.sh`) 372 (EEVDF) vs 18481 (rusty) ~50×, system-wide perf
   1320 vs 52321 ~40× — shared-queue dispatch on benchmark threads, not rusty's
   internal balancer (`mig=0`).
+- **Equal-duration oversubscribed fairness test (closes item 5):** 24 identical
+  15 s matrixprod tasks on 12 CPUs (fair share 0.5, ideal slowdown 2.0×;
+  5 repeats each). EEVDF: Jain 0.9990 (0.9936–0.9997), 0.493 core, 2.18×
+  slowdown, 451 migrations; rusty: Jain 0.9998 (0.9994–0.9999), 0.496 core,
+  2.16× slowdown, 83686 migrations (~186×). Scripts:
+  `run_equal_fairness.sh`, `parse_equal_fairness.py`. No meaningful fairness
+  or slowdown benefit despite 186× churn.
 - **Item 13 (interleaved energy):** first attempt had a `->` parser bug and was
   discarded; fixed `run_interleaved_energy.sh`, ran 2 randomized repeats × 4
   configs: EEVDF 320.12 J / RPS 321 / req 11200; p2dq default 321.54 / 266 /

@@ -358,3 +358,273 @@ direct/idle/keep 83/5879/0
 	dsq same/migrate 5919/42
 	enq cpu/llc/intr 0/0/0
 	wake prev 0
+direct/idle/keep 520/13135/0
+	dsq same/migrate 13387/384
+	enq cpu/llc/intr 0/12/0
+	wake prev 0
+direct/idle/keep 146/6149/0
+	dsq same/migrate 6235/56
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 301/7696/0
+	dsq same/migrate 7855/196
+	enq cpu/llc/intr 0/8/0
+	wake prev 0
+direct/idle/keep 88/5777/0
+	dsq same/migrate 5842/24
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 112/8387/0
+	dsq same/migrate 8363/134
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 110/2552/0
+	dsq same/migrate 2632/31
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 137/2155/0
+	dsq same/migrate 2275/24
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 60/2289/0
+	dsq same/migrate 2321/27
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 85/2425/0
+	dsq same/migrate 2489/23
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 79/1305/0
+	dsq same/migrate 1376/9
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 126/1332/0
+	dsq same/migrate 1458/16
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 64/1288/0
+	dsq same/migrate 1336/16
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 75/1353/0
+	dsq same/migrate 1409/20
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 64/1361/0
+	dsq same/migrate 1391/34
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 98/1506/0
+	dsq same/migrate 1572/32
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 64/1141/0
+	dsq same/migrate 1195/10
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 103/1454/0
+	dsq same/migrate 1560/11
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 91/1331/0
+	dsq same/migrate 1413/10
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 63/1309/0
+	dsq same/migrate 1359/13
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 90/1271/0
+	dsq same/migrate 1336/27
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 92/1663/0
+	dsq same/migrate 1724/33
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 73/1365/0
+	dsq same/migrate 1420/18
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 109/1313/0
+	dsq same/migrate 1427/9
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 95/1327/0
+	dsq same/migrate 1408/15
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 62/1142/0
+	dsq same/migrate 1186/18
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 66/1338/0
+	dsq same/migrate 1375/28
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 106/2335/0
+	dsq same/migrate 2382/62
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 82/1359/0
+	dsq same/migrate 1422/18
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 118/1232/0
+	dsq same/migrate 1355/11
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 94/1301/0
+	dsq same/migrate 1379/16
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 55/1360/0
+	dsq same/migrate 1394/20
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 68/1280/0
+	dsq same/migrate 1321/27
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 85/1793/0
+	dsq same/migrate 1854/26
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 99/1332/0
+	dsq same/migrate 1420/14
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 132/1143/0
+	dsq same/migrate 1276/14
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 95/1678/0
+	dsq same/migrate 1723/52
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 64/1361/0
+	dsq same/migrate 1403/22
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 86/1309/0
+	dsq same/migrate 1377/18
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 77/1409/0
+	dsq same/migrate 1455/31
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 89/1329/0
+	dsq same/migrate 1407/12
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 166/1322/0
+	dsq same/migrate 1492/14
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 103/1320/0
+	dsq same/migrate 1416/13
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 61/1136/0
+	dsq same/migrate 1183/14
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 66/1266/0
+	dsq same/migrate 1304/28
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 99/1651/0
+	dsq same/migrate 1719/35
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 67/1129/0
+	dsq same/migrate 1180/14
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 131/1327/0
+	dsq same/migrate 1456/18
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 90/1306/0
+	dsq same/migrate 1386/12
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 131/1205/0
+	dsq same/migrate 1321/21
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 66/1301/0
+	dsq same/migrate 1340/27
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 107/1496/0
+	dsq same/migrate 1576/28
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 67/1116/0
+	dsq same/migrate 1175/8
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 109/1137/0
+	dsq same/migrate 1244/17
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 112/1307/0
+	dsq same/migrate 1405/17
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 76/1334/0
+	dsq same/migrate 1390/21
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 69/1372/0
+	dsq same/migrate 1412/28
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 83/4201/0
+	dsq same/migrate 4248/40
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 115/8345/0
+	dsq same/migrate 8434/26
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 160/5965/0
+	dsq same/migrate 6117/25
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 247/2015/0
+	dsq same/migrate 2230/45
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 206/5128/0
+	dsq same/migrate 5226/111
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 144/2565/0
+	dsq same/migrate 2625/85
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 102/2248/0
+	dsq same/migrate 2315/36
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 72/1556/0
+	dsq same/migrate 1602/26
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 236/4375/0
+	dsq same/migrate 4574/56
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 247/1676/0
+	dsq same/migrate 1890/46
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+direct/idle/keep 425/2285/0
+	dsq same/migrate 2618/184
+	enq cpu/llc/intr 0/0/0
+	wake prev 0
+EXIT: unregistered from user space
+[2m2026-12-26T08:38:42.238195Z[0m [32m INFO[0m ThreadId(01) [2mscx_p2dq[0m[2m:[0m [2mscheds/rust/scx_p2dq/src/main.rs[0m[2m:[0m[2m347:[0m Unregister scx_p2dq scheduler

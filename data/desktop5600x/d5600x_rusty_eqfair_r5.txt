@@ -1,0 +1,1 @@
+# 2026-12-26T15:05:35+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=rusty_1.1.5_x86_64_unknown_linux_gnu tasks=24 dur=15 fair_share=0.5

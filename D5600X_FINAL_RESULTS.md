@@ -125,9 +125,14 @@ the first/last two seconds trimmed, every CPU-burning worker receives 1.000 core
 whenever runnable, so Jain on CPU time / runnable lifetime is **1.0000** for
 EEVDF, rusty, and rusty `--no-load-balance` in both the 12-task and the
 24-task/12-CPU oversubscribed burst (8×30 s matrixprod, 8×15 s prime, 8×8 s
-fft; 10 repeats). In the 24-task test the nominal fair share of 0.5 CPU applies
-only during the first 8 s while all 24 tasks are runnable, so an
-equal-duration oversubscribed slowdown test is still needed. Perf migrations
+fft; 10 repeats). Because the staggered 24-task design has a well-defined 0.5 fair share only
+during its first 8 s, an **equal-duration oversubscribed test** was added:
+24 identical 15 s `matrixprod` tasks on 12 CPUs (fair share 0.5, ideal
+slowdown 2.0×; 5 repeats each). EEVDF: normalized-share Jain **0.9990**
+(0.9936–0.9997), 0.493 allocated core, median slowdown **2.18×**, 451
+migrations; `scx_rusty`: Jain **0.9998** (0.9994–0.9999), 0.496 core,
+**2.16×** slowdown, 83,686 migrations (~186×). No meaningful fairness or
+slowdown benefit despite 186× migration churn. Perf migrations
 rise 784 → 74316 (~95×) and cache misses fall 7% with no fairness gain.
 Stats show a single `DOM[00] mask=fff` and internal `mig=0` in all intervals
 even in default mode, so perf cpu-migrations is not a clean counter of rusty's

@@ -384,9 +384,16 @@ startup/teardown offsets (and a line-index vs seconds unit error), consistent
 consistent with a fixed per-task startup/teardown offset dominating the index. In the 24-task test, the nominal fair share of 0.5 CPU applies only
 during the first 8~s while all 24 tasks are runnable; staggered exits then raise
 the per-task share, so a single fair-share value over 30~s is not well defined.
-Per-task slowdown and an equal-duration oversubscribed test are needed to
-resolve fairness under contention; meanwhile perf CPU migrations rise from 784
-to 74316 ($\sim$95$\times$) and cache misses fall 7\% with no fairness gain. Migrations also increase
+To resolve fairness under genuine contention, we ran an equal-duration
+oversubscribed design on the 5600X: 24 identical 15~s \texttt{matrixprod} tasks
+on 12~CPUs (fair share 0.5~CPU/task, ideal slowdown 2.0$\times$; five repeats
+per scheduler). EEVDF gives normalized-share Jain 0.9990
+(0.9936--0.9997), median per-task CPU allocation 0.493~core, median slowdown
+2.18$\times$, and 451~perf CPU migrations; rusty default gives Jain 0.9998
+(0.9994--0.9999), 0.496~core, 2.16$\times$ slowdown, and 83686 migrations
+($\sim$186$\times$). The 0.0008 Jain and 0.02$\times$ slowdown differences are
+negligible, so rusty provides no meaningful fairness or slowdown benefit even
+when properly oversubscribed. Migrations also increase
 4--86$\times$ on the uniform batches. A PID/TID-filtered
 \texttt{sched\_migrate\_task} trace of the 12 hogs plus schbench on the 5600X
 counts 372 migrations under EEVDF versus 18481 under rusty default

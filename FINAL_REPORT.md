@@ -188,10 +188,16 @@ boundaries and the first/last two seconds trimmed, every CPU-burning worker
 receives 1.000 core whenever runnable, so Jain on CPU time / runnable lifetime
 is **1.0000 for EEVDF, rusty, and rusty `--no-load-balance`** in both the
 12-task and the 24-task/12-CPU oversubscribed burst on the 5600X (10 repeats).
-In the 24-task test the nominal fair share of 0.5 CPU applies only during the
-first 8 s while all 24 tasks are runnable; staggered exits then raise the
-per-task share, so a single fair share over 30 s is ill-defined, and an
-equal-duration oversubscribed slowdown test is still needed. Perf migrations
+In the staggered 24-task test the nominal fair share of 0.5 CPU applies only
+during the first 8 s while all 24 tasks are runnable, so we added a properly
+oversubscribed **equal-duration** test on the 5600X: 24 identical 15 s
+`matrixprod` tasks on 12 CPUs (fair share 0.5 CPU/task, ideal slowdown 2.0×;
+5 repeats each). EEVDF gives normalized-share Jain **0.9990** (0.9936–0.9997),
+0.493 allocated core, median slowdown **2.18×**, and 451 perf migrations;
+`scx_rusty` gives Jain **0.9998** (0.9994–0.9999), 0.496 core, **2.16×**
+slowdown, and 83,686 migrations (~186×). The small differences are negligible
+despite 186× migration churn — closing the fairness question under genuine
+contention. Perf migrations
 rise 784 → 74316 (~95×) and cache misses fall 7% with no fairness gain. A
 PID/TID-filtered `sched_migrate_task` trace on the 5600X (12 hogs + schbench)
 counts 372 migrations under EEVDF vs 18,481 under rusty (~50×), while

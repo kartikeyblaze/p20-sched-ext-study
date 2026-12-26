@@ -1,0 +1,4 @@
+===== d5600x_eevdf_eqfair_r1 =====
+# 2026-12-26T14:58:41+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none tasks=24 dur=15 fair_share=0.5
+               784      cpu-migrations                                                        
+    56,682,059,917      cache-misses                                                          
