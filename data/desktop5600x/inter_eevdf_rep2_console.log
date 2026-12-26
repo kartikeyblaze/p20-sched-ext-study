@@ -1,0 +1,5 @@
+
+===== d5600x_inter_eevdf_rep2 =====
+# 2026-12-26T13:55:10+05:30 kernel=7.3.9-1-cachyos sched_ext=disabled ops=none
+          2,320.46 Joules power/energy-pkg/                                                     
+      30.003454495 seconds time elapsed

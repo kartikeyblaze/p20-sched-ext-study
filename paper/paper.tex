@@ -437,7 +437,14 @@ interleaved and fixed 30~s windows measure average power rather than joules per
 unit of work; the 12-point gap between package energy ($-14.7\%$) and core
 energy ($-2.0\%$) may reflect thermal or background drift. On the 5600X, where
 EEVDF energy was measured, all schedulers fall within 328--329~J (under 0.5\%).
-We therefore do not claim an energy advantage over EEVDF. Virtual-LLC
+We therefore do not claim an energy advantage over EEVDF. A randomized
+interleaved campaign on the 5600X (two repeats, shuffled order per repeat:
+p2dq default $\to$ EEVDF $\to$ p2dq --deadline $\to$ lavd, then
+lavd $\to$ p2dq default $\to$ EEVDF $\to$ p2dq --deadline) confirms this:
+package energy is 320.12~J (EEVDF), 321.54~J (p2dq default), 319.87~J
+(p2dq --deadline), and 321.63~J (lavd), all within 0.55\%, while RPS and
+request p99 retain their ordering (EEVDF 321/11200, p2dq default 266/13200,
+p2dq --deadline 302/9040, lavd 347/8170). Virtual-LLC
 partitioning was excluded: the 4$\times$2-core form triggered the sched\_ext
 watchdog after a 25~s runnable-task stall, demonstrating the safety mechanism;
 the 2$\times$4-core form ran but was highly variable.

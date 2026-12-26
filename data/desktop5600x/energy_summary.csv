@@ -19,6 +19,14 @@ d5600x_eevdf_energy_r6,eevdf,default,7.3.9-1-cachyos,disabled,1622,15888,257.77,
 d5600x_eevdf_energy_r7,eevdf,default,7.3.9-1-cachyos,disabled,1622,16144,256.7,329.56,,30.002749914
 d5600x_eevdf_energy_r8,eevdf,default,7.3.9-1-cachyos,disabled,1622,16048,256.23,329.63,,30.001095937
 d5600x_eevdf_energy_r9,eevdf,default,7.3.9-1-cachyos,disabled,1622,16112,259.67,329.63,,30.004317314
+d5600x_inter_eevdf_rep1,eevdf,default,7.3.9-1-cachyos,disabled,1170,11184,323.07,319.78,,30.000667673
+d5600x_inter_eevdf_rep2,eevdf,default,7.3.9-1-cachyos,disabled,1230,11440,319.6,320.46,,30.003454495
+d5600x_inter_lavd_rep1,lavd,default,7.3.9-1-cachyos,enabled,185,8136,347.6,321.61,,30.00163994
+d5600x_inter_lavd_rep2,lavd,default,7.3.9-1-cachyos,enabled,222,8208,345.93,321.65,,30.001130819
+d5600x_inter_p2dq_deadline_rep1,p2dq,deadline,7.3.9-1-cachyos,enabled,1626,9008,302.2,319.2,,30.002026088
+d5600x_inter_p2dq_deadline_rep2,p2dq,deadline,7.3.9-1-cachyos,enabled,1554,9072,301.47,320.53,,30.001561233
+d5600x_inter_p2dq_default_rep1,p2dq,default,7.3.9-1-cachyos,enabled,2292,13328,265.67,321.88,,30.005372522
+d5600x_inter_p2dq_default_rep2,p2dq,default,7.3.9-1-cachyos,enabled,2372,13008,265.9,321.2,,30.006496268
 d5600x_lavd_energy_r1,lavd,default,7.3.9-1-cachyos,enabled,29,8656,346.1,327.25,,30.00121921
 d5600x_lavd_energy_r10,lavd,default,7.3.9-1-cachyos,enabled,31,8752,341.7,328.69,,30.001336261
 d5600x_lavd_energy_r2,lavd,default,7.3.9-1-cachyos,enabled,29,8816,342.83,327.43,,30.001332077

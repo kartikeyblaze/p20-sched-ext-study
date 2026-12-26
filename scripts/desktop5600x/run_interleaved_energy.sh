@@ -17,11 +17,12 @@ start_sched() {
       sudo -n /usr/bin/scx_p2dq --deadline --stats 5 > "${res}/inter_p2dq_deadline.stats" 2>&1 & ;;
     lavd) sudo -n /usr/bin/pkill -x 'scx_.*' 2>/dev/null || true
       sudo -n /usr/bin/scx_lavd --stats 5 > "${res}/inter_lavd.stats" 2>&1 & ;;
+    *) echo "unknown config: $1" >&2; exit 2 ;;
   esac
   sleep 3
 }
 
-mapfile -t orders < <("$dir/interleaved_plan.py" "$reps" eevdf p2dq_default p2dq_deadline lavd | sed 's/^repeat [0-9]*: //')
+mapfile -t orders < <("$dir/interleaved_plan.py" "$reps" eevdf p2dq_default p2dq_deadline lavd | sed 's/^repeat [0-9]*: //; s/ -> / /g')
 for rep in $(seq 1 "$reps"); do
   order=${orders[$((rep-1))]}
   echo "=== repeat $rep order: $order ==="

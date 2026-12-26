@@ -1,5 +1,5 @@
 
 ===== d5600x_inter_->_rep1 =====
-# 2026-12-26T11:49:56+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
-          2,320.81 Joules power/energy-pkg/                                                     
-      30.009511204 seconds time elapsed
+# 2026-12-26T12:09:51+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,318.19 Joules power/energy-pkg/                                                     
+      30.003956005 seconds time elapsed

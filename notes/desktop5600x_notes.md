@@ -582,3 +582,19 @@ Following the paper review, additional 5600X baselines and controls were run
   (4× below EEVDF). Lead with RPS/request p99 and qualify schbench p99.
 - Paper/report/AI disclosure updated (AI agent models named, no false "no other
   AI" claim), process language removed; `paper.pdf` 9 pages, 0 overfull/errors.
+- **Item 8 (NPB placement):** `run_npb_placement.sh` + `--display-map` on 5600X:
+  default `-np 4` binds ranks to SMT siblings L0/L6/L1/L7 (2 cores),
+  `--bind-to core` gives full cores; EEVDF 14412 / 14406 Mop/s, bpfland 14407.
+  3600 placement unavailable.
+- **Item 10 (HRTICK/slice):** `CONFIG_SCHED_HRTICK=y`, `HRTICK` + `HRTICK_DL`
+  active; `se.slice=100000` ns verified on all 4 schbench TIDs
+  (`check_slice_apply.sh`) — control was applied correctly.
+- **Item 11 (migration mechanism):** PID/TID-filtered `sched_migrate_task`
+  (`run_migrate_trace.sh`) 372 (EEVDF) vs 18481 (rusty) ~50×, system-wide perf
+  1320 vs 52321 ~40× — shared-queue dispatch on benchmark threads, not rusty's
+  internal balancer (`mig=0`).
+- **Item 13 (interleaved energy):** first attempt had a `->` parser bug and was
+  discarded; fixed `run_interleaved_energy.sh`, ran 2 randomized repeats × 4
+  configs: EEVDF 320.12 J / RPS 321 / req 11200; p2dq default 321.54 / 266 /
+  13200; p2dq --deadline 319.87 / 302 / 9040; lavd 321.63 / 347 / 8170. All
+  energies within 0.55% — no scheduler energy advantage on 5600X.

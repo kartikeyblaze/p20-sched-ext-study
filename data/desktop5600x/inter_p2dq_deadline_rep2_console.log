@@ -1,0 +1,5 @@
+
+===== d5600x_inter_p2dq_deadline_rep2 =====
+# 2026-12-26T14:00:04+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=p2dq_1.1.5_x86_64_unknown_linux_gnu
+          2,320.53 Joules power/energy-pkg/                                                     
+      30.001561233 seconds time elapsed

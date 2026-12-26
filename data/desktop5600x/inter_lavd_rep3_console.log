@@ -1,0 +1,5 @@
+
+===== d5600x_inter_lavd_rep3 =====
+# 2026-12-26T12:55:56+05:30 kernel=7.3.9-1-cachyos sched_ext=enabled ops=lavd_1.1.5_x86_64_unknown_linux_gnu
+          2,321.78 Joules power/energy-pkg/                                                     
+      30.001657681 seconds time elapsed

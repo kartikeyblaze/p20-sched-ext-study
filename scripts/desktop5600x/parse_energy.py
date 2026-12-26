@@ -6,7 +6,7 @@ import re
 
 results = Path("/home/kartikey/Documents/p20/results_5600x")
 rows = []
-for path in sorted(results.glob("*_energy_*.txt")):
+for path in sorted(set(results.glob("*_energy_*.txt")) | set(results.glob("d5600x_inter_*_rep*.txt"))):
     name = path.stem
     if "warmup" in name:
         continue

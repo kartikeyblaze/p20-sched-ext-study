@@ -1,6 +1,6 @@
 # Ryzen 5 5600X third-machine results summary
 
-Total result rows: 525 from 8 CSVs.
+Total result rows: 533 from 8 CSVs.
 
 ## sweep_summary.csv (265 rows)
 
@@ -157,16 +157,16 @@ Total result rows: 525 from 8 CSVs.
 ### sched=rusty, cfg=no-load-balance (n=10)
   hog_total_bogo_ops_s: 2.003e+04 (18573-21273); context_switches: 1.988e+04 (18716-21043); cpu_migrations: 3305 (3119-3706); jain_cpu_time: 0.7677 (0.767658-0.768023)
 
-## energy_summary.csv (70 rows)
+## energy_summary.csv (78 rows)
 
 ### sched=cosmos, cfg=default (n=10)
   wake_p99_us: 29.5 (27-57); req_p99_us: 8848 (8688-9008); avg_rps: 335 (332.13-336.4); energy_pkg_J: 329.1 (327.97-329.47)
 
-### sched=eevdf, cfg=default (n=10)
-  wake_p99_us: 1622 (1622-1622); req_p99_us: 1.613e+04 (15600-16736); avg_rps: 256.6 (252.4-259.67); energy_pkg_J: 329.3 (328.99-329.63)
+### sched=eevdf, cfg=default (n=12)
+  wake_p99_us: 1622 (1170-1622); req_p99_us: 1.611e+04 (11184-16736); avg_rps: 256.8 (252.4-323.07); energy_pkg_J: 329.2 (319.78-329.63)
 
-### sched=lavd, cfg=default (n=10)
-  wake_p99_us: 30.5 (29-35); req_p99_us: 8720 (8560-8816); avg_rps: 342.6 (341.3-346.1); energy_pkg_J: 328.5 (327.25-328.89)
+### sched=lavd, cfg=default (n=12)
+  wake_p99_us: 31.5 (29-222); req_p99_us: 8672 (8136-8816); avg_rps: 342.8 (341.3-347.6); energy_pkg_J: 328.4 (321.61-328.89)
 
 ### sched=lavd, cfg=performance (n=10)
   wake_p99_us: 39 (31-56); req_p99_us: 8944 (8848-9040); avg_rps: 338.6 (336.03-340.2); energy_pkg_J: 328.3 (327-328.82)
@@ -174,11 +174,11 @@ Total result rows: 525 from 8 CSVs.
 ### sched=lavd, cfg=powersave (n=10)
   wake_p99_us: 37.5 (31-51); req_p99_us: 8880 (8784-9072); avg_rps: 340.9 (337.67-342.2); energy_pkg_J: 328.3 (326.59-328.96)
 
-### sched=p2dq, cfg=deadline (n=10)
-  wake_p99_us: 2000 (1998-2002); req_p99_us: 1.038e+04 (10128-10640); avg_rps: 245 (243.63-245.5); energy_pkg_J: 328.3 (327.71-328.8)
+### sched=p2dq, cfg=deadline (n=12)
+  wake_p99_us: 1998 (1554-2002); req_p99_us: 1.034e+04 (9008-10640); avg_rps: 245.3 (243.63-302.2); energy_pkg_J: 328.2 (319.2-328.8)
 
-### sched=p2dq, cfg=default (n=10)
-  wake_p99_us: 1994 (1982-1998); req_p99_us: 1.267e+04 (12400-12944); avg_rps: 233.4 (230.3-236.4); energy_pkg_J: 328.1 (327.52-328.85)
+### sched=p2dq, cfg=default (n=12)
+  wake_p99_us: 1994 (1982-2372); req_p99_us: 1.27e+04 (12400-13328); avg_rps: 233.5 (230.3-265.9); energy_pkg_J: 328 (321.2-328.85)
 
 ## perfbench_summary.csv (40 rows)
 

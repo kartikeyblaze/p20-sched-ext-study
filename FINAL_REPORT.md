@@ -233,7 +233,11 @@ Because the legacy fio file was in `/tmp` (tmpfs), earlier mixed-workload fio
 IOPS measured RAM rather than disk (362k vs 55.3k for EEVDF). With real disk
 I/O, p2dq default nearly doubles wake p99 and both p2dq configs lose ~72% of
 fio IOPS; `--deadline` recovers wake/request/RPS relative to default but not
-disk throughput.
+disk throughput. A randomized interleaved energy campaign (2 repeats, shuffled
+scheduler order per repeat) confirms no scheduler energy advantage on the 5600X:
+EEVDF 320.12 J, p2dq default 321.54 J, p2dq `--deadline` 319.87 J, lavd
+321.63 J (all within 0.55%), while RPS/request p99 keep their ordering
+(321/11200, 266/13200, 302/9040, 347/8170).
 EAS (laptop, 1.1.4) reduces churn and package energy 194.1 → 165.6 J (−14.7%)
 relative to p2dq default without latency/RPS gain, but no kernel-EEVDF energy
 baseline was measured on the laptop and runs were not interleaved, so no energy
